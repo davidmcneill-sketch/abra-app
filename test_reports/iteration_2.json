@@ -1,0 +1,52 @@
+{
+  "summary": "Re-tested Abra dental Spanish app focused on previously unverified flows. Session-complete fix is CONFIRMED working: testID=session-done renders, abra:lessonComplete contains {lesson_01:true}, returns to Learn, Lesson 2 becomes active. Tutorial shows on first lesson_01 first card after a fresh reset and does NOT show on Lesson 2; abra:tutorialComplete becomes 'true' after dismiss. All-categories lock works. Long-press suspend works (i_02_001 suspended via 900ms press). Zone-good/zone-again testIDs render. Browse, Progress, Review tab content all verified by direct-URL navigation (browse: search, filter-btn, browse-card-{id}, detail modal with 'Appears in', suspend toggle persists; progress: all 5 status labels render, 19 prog-* bars, reset-progress button present; review: caught-up element + 'You're all caught up' + 'Day 0 · 0 cards today'). Found one MEDIUM data/visual bug (Lesson 2 first card shows 'You say' instead of 'Patient says') and one MEDIUM testability bug (tab-bar buttons have no testID — automation must navigate by URL).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "app/(tabs)/learn.tsx Lesson 2 first card / dataset",
+        "issue": "Lesson 2 (id=lesson_02, type=patient) first card (i_02_001) renders front as 'You say / Hello' instead of 'Patient says' + Spanish on terracotta tint as the spec requires. The card type is being read from card.type (not lesson.type), so either i_02_001's type attribute in /app/frontend/src/data/dataset is mistakenly 'provider', or the card-front renderer needs to fall back to the parent lesson.type when in study mode. Spec quote: 'The front of the card should show Patient says label and Spanish text on a faintly terracotta-tinted background (#FBF1EC).'",
+        "testID": "flashcard-front-tap",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "app/(tabs)/_layout.tsx",
+        "issue": "Tabs.Screen entries don't expose a tabBarButtonTestID. The testIDs learn-tab/browse-tab/progress-tab/review-tab are on each screen's SafeAreaView root, which only exists when the tab is active. Automated tab navigation via [data-testid=browse-tab] therefore fails. Add tabBarButtonTestID (or wrap with tabBarButton that forwards testID) on each Tabs.Screen so tests can switch tabs without resorting to URL navigation.",
+        "testID": "(missing on tab bar buttons)",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "app/study.tsx undo-btn",
+        "issue": "After rating via the gesture zone-good (Lesson 2, second card), the undo-btn did not appear in our test. The handleRate path is shared with the rating buttons and DOES setPrevious before calling rateCard, so this may have been a timing artifact — but worth a quick manual re-verify by main agent: tap card → flip → tap zone-good → confirm undo-btn becomes visible.",
+        "testID": "undo-btn",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Review", "issues": ["Streak shows 'Day 0 · 0 cards today' before any lesson is completed — spec expects 'Day 1' after the user finishes their first lesson the same day. Verify streak counter increments to Day 1 on first completion of the day."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_2.json", "/app/test_reports/iteration_1.json"],
+  "action_items": [
+    "FIX MEDIUM: Investigate Lesson 2 first card type. Either correct dataset (i_02_001 should have type='patient') or update Flashcard rendering to use lesson.type when card.type is missing/mismatched, so all Lesson-2 cards show 'Patient says' + terracotta tint front.",
+    "FIX MEDIUM: Add tabBarButtonTestID to each Tabs.Screen in app/(tabs)/_layout.tsx (e.g. tabBarButtonTestID: 'browse-tab-btn'). Without this, automation cannot switch tabs and any future regression tests will be forced to use direct URLs.",
+    "VERIFY LOW: Confirm undo-btn appears after rating via zone-good gesture (not just via the bottom rating buttons). If reproducible, ensure handleRate's setPrevious fires synchronously before queue mutation.",
+    "VERIFY: Streak indicator on Review tab — should jump from Day 0 to Day 1 after the user completes their first lesson today.",
+    "Carry-over from iter 1 (still applicable): replace router.back() in study.tsx exit() with router.replace('/(tabs)/learn') for learn mode; clean up shadow*/pointerEvents deprecation warnings."
+  ],
+  "critical_code_review_comments": [
+    "Tabs.Screen registrations in app/(tabs)/_layout.tsx have no automation hooks (no tabBarButtonTestID, no aria-label). The on-screen testIDs are scoped to per-screen root SafeAreaViews and only exist when active — automation will continue to fail without this fix.",
+    "Lesson 2 first card visual mismatch suggests the data layer and the visual rendering layer derive 'patient' vs 'provider' independently. Pick a single source of truth (recommend lesson.type for the lesson's cards by default, with optional card-level override).",
+    "study.tsx now correctly merges the end-of-session into a single screen with testID=session-done + router.replace — the prior iter-1 critical bug is fully fixed. The dual lesson-completion effect (on records change AND on sessionEnded) is robust against stale closures.",
+    "Tutorial flow correctly gates on tutorialComplete and the Pressable wraps the dismiss handler; verified abra:tutorialComplete='true' after step-4 dismiss."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "~92% — 13 of 14 spec scenarios verified end-to-end; 1 visual data bug (Lesson 2 'You say' instead of 'Patient says'), 1 minor undo timing question, plus a testability gap on tab-bar testIDs."},
+  "seed_data_creation": "None. Cleared abra:* localStorage between independent runs.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "TAB NAV: bottom tab bar buttons render as <a role='tab' href='/browse'> with NO data-testid. Testers must navigate tabs via direct URL (page.goto(URL+'browse'|'progress'|'review')) until tabBarButtonTestID is added. SPA also keeps you on the previous route after reload, so always page.goto(URL) → localStorage.clear() → page.goto(URL) again. Lesson 2 first card type mismatch confirmed visually (screenshot at /tmp/lesson2.png from this run shows 'You say / Hello'). All other testIDs are reliable. Use page.evaluate to click duplicated testIDs (Expo web renders breakpoint variants) by filtering on getBoundingClientRect().width>0.",
+  "rca_of_issue": "Lesson 2 'Patient says' miss: Lesson definition lesson_02 has type=patient and the lesson card lists it as 'Patient · 5 cards', but its first card (i_02_001) renders 'You say' on the study front. Root cause is almost certainly that Flashcard.tsx selects the front-label and tint from card.type (per-card), not lesson.type, AND i_02_001 in the dataset has type='provider' (or no type defaulting to provider). Fix options: (a) flip i_02_001.type='patient' in the dataset if it's truly a patient utterance, or (b) pass lessonType down to Flashcard and use it as a fallback / override when in learn mode. Tab-bar testID gap: app/(tabs)/_layout.tsx Tabs.Screen options lack tabBarButtonTestID — Expo Router/RN-tabs will then render the tab button without any testID, so [data-testid='browse-tab'] only resolves to the (currently inactive) screen container."
+}

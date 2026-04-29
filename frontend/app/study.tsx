@@ -162,7 +162,10 @@ export default function StudyScreen() {
   }, []);
 
   // After session ends, mark lesson complete if applicable.
-  const sessionEnded = currentIdx === null;
+  const sessionEnded =
+    currentIdx === null ||
+    queue.length === 0 ||
+    !queue[currentIdx];
   const sessionEndedRef = useRef(false);
   useEffect(() => {
     if (sessionEnded && !sessionEndedRef.current) {
@@ -218,6 +221,14 @@ export default function StudyScreen() {
     [currentIdx, queue, records, rateCard, tutorialStep]
   );
 
+  // Mark lesson complete whenever all cards are seen (re-evaluated on every
+  // records change so it never misses the final rating commit).
+  useEffect(() => {
+    if (mode === 'learn' && lessonId) {
+      markLessonCompleteIfDone(lessonId);
+    }
+  }, [records, mode, lessonId, markLessonCompleteIfDone]);
+
   // Auto-advance tutorial step 2 → 3 after a brief delay.
   useEffect(() => {
     if (tutorialStep !== 2) return;
@@ -269,26 +280,11 @@ export default function StudyScreen() {
     }
   }, [tutorialStep, finishTutorial]);
 
-  if (queue.length === 0) {
+  if (sessionEnded) {
+    // Single end-of-session screen — covers both empty-from-start and
+    // queue-drained-after-rating cases.
     return (
-      <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-        <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>Nothing to study</Text>
-          <Text style={styles.emptySub}>
-            All cards in this session have been completed.
-          </Text>
-          <Pressable onPress={exit} style={styles.cta}>
-            <Text style={styles.ctaLabel}>Done</Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  if (currentIdx === null) {
-    // Session ended.
-    return (
-      <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <SafeAreaView style={styles.container} edges={['top', 'bottom']} testID="study-screen">
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>Session complete</Text>
           <Text style={styles.emptySub}>
@@ -296,7 +292,11 @@ export default function StudyScreen() {
               ? 'Lesson finished — come back tomorrow for review.'
               : 'Reviews are done for now.'}
           </Text>
-          <Pressable onPress={exit} style={styles.cta} testID="session-done">
+          <Pressable
+            onPress={() => router.replace('/(tabs)/learn')}
+            style={styles.cta}
+            testID="session-done"
+          >
             <Text style={styles.ctaLabel}>Done</Text>
           </Pressable>
         </View>
@@ -304,9 +304,9 @@ export default function StudyScreen() {
     );
   }
 
-  const currentItem = queue[currentIdx];
-  const card = getCardById(currentItem.cardId);
-  if (!card) return null;
+  const currentItem = queue[currentIdx as number];
+  const card = currentItem ? getCardById(currentItem.cardId) : null;
+  if (!card || !currentItem) return null;
   const rec =
     records[card.id] ?? newRecord(card.id, Date.now());
 
@@ -404,7 +404,10 @@ function TutorialOverlay({
   // action being suggested. Only step 4 dims and intercepts.
   const blocking = step === 4;
   return (
-    <View
+    <Pressable
+      onPress={() => {
+        if (step === 4) onAcknowledge();
+      }}
       pointerEvents={blocking ? 'auto' : 'box-none'}
       style={[
         styles.tutorialWrap,
@@ -421,17 +424,12 @@ function TutorialOverlay({
           m.align === 'bottom' && { justifyContent: 'flex-end', paddingBottom: 180 },
         ]}
       >
-        <Pressable
-          onPress={() => {
-            if (step === 4) onAcknowledge();
-          }}
-          style={styles.tutorialBubble}
-        >
+        <View style={styles.tutorialBubble}>
           <Text style={styles.tutorialText}>{m.text}</Text>
           {step === 4 && <Text style={styles.tutorialHint}>Tap to dismiss</Text>}
-        </Pressable>
+        </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 

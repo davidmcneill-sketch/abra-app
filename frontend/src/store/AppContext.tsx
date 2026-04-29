@@ -95,6 +95,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const persistRecords = useRef<Record<string, SM2Record>>({});
   persistRecords.current = records;
+  const lessonCompleteRef = useRef<Record<string, boolean>>({});
+  lessonCompleteRef.current = lessonComplete;
 
   const applyRecord = useCallback(async (rec: SM2Record) => {
     setRecords((prev) => {
@@ -154,13 +156,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const lessons = getAllLessons();
     const lesson = lessons.find((l) => l.id === lessonId);
     if (!lesson) return;
+    // Always read the latest records and lessonComplete via refs to avoid
+    // stale-closure bugs when this fires from a study-screen effect.
+    const latestRecords = persistRecords.current;
+    const latestLC = lessonCompleteRef.current;
     const allSeen = lesson.cards.every((c) => {
-      const r = records[c.id];
+      const r = latestRecords[c.id];
       return r && r.firstSeenAt > 0;
     });
     if (!allSeen) return;
-    if (lessonComplete[lessonId]) return;
-    const nextLC = { ...lessonComplete, [lessonId]: true };
+    if (latestLC[lessonId]) return;
+    const nextLC = { ...latestLC, [lessonId]: true };
     setLessonComplete(nextLC);
     await Storage.setLessonComplete(nextLC);
 
@@ -171,7 +177,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setIntroComplete(true);
       await Storage.setIntroComplete(true);
     }
-  }, [records, lessonComplete, introComplete]);
+  }, [introComplete]);
 
   const setProfile = useCallback(async (p: string) => {
     setProfileType(p);
