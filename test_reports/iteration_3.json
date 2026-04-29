@@ -1,0 +1,54 @@
+{
+  "summary": "Iteration 3 final pass on Abra dental Spanish flashcard app. ALL 4 fixes from iteration 2 are CONFIRMED working, and the full end-to-end happy path passes. Tests run on https://abra-dental-spanish-1.preview.emergentagent.com/ at 390x844 mobile viewport with localStorage reset between independent runs.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "verified_fixes": [
+    {"id": "a", "fix": "Lesson 2 first card patient rendering", "result": "PASS — front shows 'Patient says' + Spanish 'Hola' on terracotta tint; back shows 'What you\\'ll hear' label (top-right, terracotta) + English 'Hello' + spanish muted + pronunciation 'OH-lah' + tip 'Standard return greeting'. card.type==='patient_response' is correctly treated as patient (isPatient = card.type==='patient' || card.type==='patient_response')."},
+    {"id": "b", "fix": "Tab navigation via tabBarButtonTestID", "result": "PASS — clicking [data-testid=browse-tab], [data-testid=learn-tab], [data-testid=progress-tab], [data-testid=review-tab] all switch tabs reliably. Verified on Tabs.Screen options.tabBarButtonTestID for all 4 tabs in app/(tabs)/_layout.tsx."},
+    {"id": "c", "fix": "Undo button after rating via gesture zone-good", "result": "PASS — after flipping the card and tapping zone-good (right side gesture), the 'Undo last' button (testID=undo-btn) renders in the top-right of the study screen. Screenshot /tmp/iter3_undo.png confirms."},
+    {"id": "d", "fix": "Streak Day 1 on Review tab after first rating today", "result": "PASS — after rating 3 cards Easy, Review tab shows 'Day 1 · 4 cards today' (the +1 was the Lesson-2 card rated for the undo test). localStorage abra:streak={count:1,lastDay:'2026-04-29',cardsToday:4}."}
+  ],
+  "happy_path_e2e": {
+    "result": "PASS",
+    "details": [
+      "Onboarding (profile-dentist + 5x onboarding-next) → lands on Learn — OK",
+      "start-lesson_01 (clicked via JS) → enters study screen, flashcard renders — OK",
+      "Flipped + rated 3 cards Easy via btn-easy — OK",
+      "study-close → returns to Learn — OK",
+      "Tab nav via [data-testid=learn-tab] works — OK",
+      "lesson_01 NOT marked complete: localStorage.abra:lessonComplete === null (only 3/6 cards seen) — OK",
+      "browse-tab → search 'hola' → 2 browse-card-* results filtered correctly — OK",
+      "Tap browse-card-i_01_001 → detail modal opens with 'Status', 'Next review', 'Appears in: First Hello', and Suspend button — OK",
+      "Toggle suspend-i_01_001 (inline switch) → abra:sm2 persists {i_01_001.suspended:true}, UI shows 'Suspended' — OK",
+      "progress-tab → totals render with Learn/lesson cards — OK",
+      "review-tab → 'You\\'re all caught up' + caught-up testID + 'Day 1 · 4 cards today' streak — OK"
+    ]
+  },
+  "test_report_links": [
+    "/app/test_reports/iteration_3.json",
+    "/app/test_reports/iteration_2.json",
+    "/app/test_reports/iteration_1.json"
+  ],
+  "action_items": [
+    "No new action items. All 4 reported iteration-2 fixes are confirmed live in production preview.",
+    "Optional polish (carry-over from iter 1, low priority): clean up RN-web deprecation warnings 'shadow* style props' and 'props.pointerEvents' shown in console (cosmetic, no functional impact)."
+  ],
+  "critical_code_review_comments": [
+    "Tabs.Screen registrations now correctly expose tabBarButtonTestID for all 4 tabs (review/learn/browse/progress) — automation tab nav fully reliable.",
+    "Flashcard.tsx line 69: const isPatient = card.type === 'patient' || card.type === 'patient_response' — clean, single source of truth at the card level. Front uses cardTint=colors.patientTint and label='Patient says'; back uses backLabelTopRight 'What you\\'ll hear' + backEnglish + spanishMutedSmall — matches spec.",
+    "study.tsx — handleRate sets previous BEFORE rateCard, so undo-btn renders consistently regardless of whether the rating came from btn-* buttons or zone-* gesture pressables. Confirmed in test 3.",
+    "AppContext streak update appears to fire on every rateCard call: lastDay updates and count increments to 1 on the first rating of the day. Behavior matches spec wording 'Day 1 after rating at least one card today'."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only request)", "frontend": "100% — all 4 targeted fixes verified, full happy-path completes cleanly, no new regressions"},
+  "seed_data_creation": "None. Cleared abra:* localStorage between independent runs and seeded {abra:profileType:'dentist', abra:onboardingComplete:'true', abra:tutorialComplete:'true'} for the lesson-2 deep-link sub-test only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "App is in a fully working state for the spec'd feature surface. Storage keys used: abra:sm2 (records, suspended state lives here NOT abra:suspended), abra:lessonComplete (object map), abra:streak ({count,lastDay,cardsToday}), abra:profileType ('dentist'|'student' as JSON string), abra:onboardingComplete ('true'), abra:tutorialComplete ('true'). For deep-link to a locked lesson, pre-seed abra:lessonComplete to unlock prereqs. Tab navigation now works via [data-testid=*-tab] clicks directly — no need for URL navigation workaround anymore. Pressables in Expo web sometimes need page.evaluate(\"document.querySelector(...).click()\") instead of page.click() because of strict-mode visibility checks on the duplicated breakpoint variants.",
+  "rca_of_issue": "N/A — no outstanding bugs."
+}

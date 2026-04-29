@@ -66,7 +66,7 @@ export default function Flashcard({
     };
   });
 
-  const isPatient = card.type === 'patient';
+  const isPatient = card.type === 'patient' || card.type === 'patient_response';
   const cardTint = isPatient ? colors.patientTint : colors.cardBg;
 
   const handleLongPress = () => {

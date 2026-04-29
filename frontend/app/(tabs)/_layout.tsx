@@ -29,6 +29,7 @@ export default function TabsLayout() {
         name="review"
         options={{
           title: 'Review',
+          tabBarButtonTestID: 'review-tab',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="time-outline" size={size} color={color} />
           ),
@@ -38,6 +39,7 @@ export default function TabsLayout() {
         name="learn"
         options={{
           title: 'Learn',
+          tabBarButtonTestID: 'learn-tab',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="book-outline" size={size} color={color} />
           ),
@@ -47,6 +49,7 @@ export default function TabsLayout() {
         name="browse"
         options={{
           title: 'Browse',
+          tabBarButtonTestID: 'browse-tab',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="search-outline" size={size} color={color} />
           ),
@@ -56,6 +59,7 @@ export default function TabsLayout() {
         name="progress"
         options={{
           title: 'Progress',
+          tabBarButtonTestID: 'progress-tab',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="stats-chart-outline" size={size} color={color} />
           ),

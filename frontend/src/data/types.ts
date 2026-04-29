@@ -1,4 +1,4 @@
-export type CardType = 'provider' | 'patient';
+export type CardType = 'provider' | 'patient' | 'patient_response';
 
 export interface WhatYouHearItem {
   spanish: string;
