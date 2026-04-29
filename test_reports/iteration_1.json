@@ -1,0 +1,63 @@
+{
+  "summary": "Tested Abra dental Spanish Expo web app. Onboarding, Learn tab, Study screen flip/rating/tutorials, undo, gesture zones, Lora fonts all work. Found 1 CRITICAL bug in session-complete flow that prevents automated detection of lesson completion and shows the wrong screen copy. Browse/Progress/Review tabs and Lesson-2 patient flow were not fully verified due to browser-session URL persistence, but code review shows they are implemented. No red-screen, no pageerrors, no console errors beyond deprecation warnings.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "app/study.tsx (queue.length===0 branch)",
+        "issue": "When all cards successfully graduate, queue becomes empty and the app renders the 'Nothing to study / All cards in this session have been completed' screen WITHOUT testID='session-done' — the Done button has no testID. Spec explicitly requires 'Session complete' copy + testID='session-done' for the successful completion path. Current code only shows that screen when queue has items but none are currently pickable — which is unreachable via normal Good ratings (Good keeps a card in Learning with availableAt in the future, but the fallback wrap-up logic picks the soonest card anyway, so the queue drains to 0 before currentIdx would be null with items remaining).",
+        "testID": "session-done (missing)",
+        "priority": "CRITICAL"
+      },
+      {
+        "component": "app/study.tsx TutorialOverlay",
+        "issue": "testID={`tutorial-${step}`} is placed on the full-screen backdrop View. Only the inner bubble Pressable has the onPress dismiss handler. Tapping the 'dim' area of step 4 (outside the bubble) does nothing. UX reads 'Tap to dismiss' implying anywhere; tests trying to click [data-testid=tutorial-4] may not dismiss. Move the onPress to the outer pressable OR keep the dimmed backdrop non-dismissive but document it.",
+        "testID": "tutorial-4",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "app/study.tsx exit()",
+        "issue": "exit uses router.back(). After onboarding -> router.replace('/(tabs)/learn') -> push('/study'), back() correctly returns to Learn in normal flow. BUT if the user ever deep-links to /study or the navigation stack is thin (e.g. after reload on /study), back() can leave the app. Safer: router.replace('/(tabs)/learn') when mode==='learn', else router.back().",
+        "testID": "study-close",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Study",
+        "issues": [
+          "Undo button position overlaps with the card top-right area (top: 60) on smaller viewports; verify it doesn't cover card text on narrow devices."
+        ]
+      }
+    ],
+    "react_native_issues": [
+      {
+        "component": "Global",
+        "issue": "Two deprecation warnings in console: 'shadow* style props are deprecated. Use boxShadow' and 'props.pointerEvents is deprecated. Use style.pointerEvents'. Non-blocking but should be cleaned up for SDK 54."
+      }
+    ]
+  },
+  "test_report_links": ["/app/test_reports/iteration_1.json"],
+  "action_items": [
+    "FIX CRITICAL: Merge the two end-of-session branches in study.tsx. When a learn-mode session finishes (regardless of whether the queue is truly empty or currentIdx null with only future items), render a SINGLE 'Session complete' screen with testID='session-done' and a Done button that router.replace('/(tabs)/learn').",
+    "FIX: Always call markLessonCompleteIfDone on session end (already done via effect watching sessionEnded = currentIdx === null; verify this ALSO fires when queue hits length 0 — it does because currentIdx is set to null in that case — but add an explicit test).",
+    "Consider adding testID to the Done button in the 'Nothing to study' branch as a fallback until the merge above is done.",
+    "Move tutorial-4 onPress to the outer wrapper (or add a dedicated testID to the bubble) so tapping the backdrop dismisses — matches the 'Tap to dismiss' hint.",
+    "Replace router.back() with router.replace('/(tabs)/learn') in study.tsx exit() for learn mode.",
+    "Clean up shadow* -> boxShadow and props.pointerEvents -> style.pointerEvents deprecation warnings."
+  ],
+  "critical_code_review_comments": [
+    "study.tsx has two 'end screens' (Nothing to study / Session complete) with divergent copy & testIDs for essentially the same user state — dedupe.",
+    "TutorialOverlay's testID is on the backdrop; dismiss handler is on the bubble. testID should sit on the interactive element.",
+    "sm2.ts not reviewed for edge cases (again→lapsed behavior) — main agent should confirm Good learning steps correctly graduate after 2 iterations.",
+    "StyleSheet.create used everywhere, Text wraps text properly, testIDs present on key interactive elements. Good structure."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "N/A (frontend-only test)", "frontend": "~70% (5 of 18 listed scenarios could not be fully verified due to session URL persistence across test runs; core onboarding + study + tutorial + rating flows verified end-to-end)" },
+  "seed_data_creation": "None. Cleared localStorage between runs.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "To reset state reliably, navigate to root URL BEFORE each test (await page.goto('https://abra-dental-spanish-1.preview.emergentagent.com/')) and also clear localStorage — reload() alone will keep you on /study if that was the last URL. Tutorial-4 backdrop has testID but the onPress is on the inner bubble (click by text 'Tap to dismiss' or the bubble itself). Not yet verified: Browse tab (search, modal, suspend toggle), Progress tab (totals + per-lesson bars + reset), Review tab (caught-up empty state), Lesson-2 patient-type card visuals, long-press suspend, reset-progress flow, all-categories lock message.",
+  "rca_of_issue": "BUG (Session complete shows wrong copy / no testID): Reproduce: complete onboarding, tap Start Lesson on Lesson 1, rate all 6 cards 'Good' repeatedly (~10 total taps because first Good keeps card in learning with 10m interval, and wrap-up batch presents cards immediately since all availableAt are in the future; subsequent Good eventually graduates). After last card graduates, queue array length becomes 0. study.tsx first branch `if (queue.length === 0)` returns the 'Nothing to study' JSX whose Done button lacks testID='session-done'. The intended 'Session complete' branch `if (currentIdx === null)` is only reachable when queue has items but picker returns null — which cannot happen because the current picker always sets currentIdx to bestI when queue has any items. Fix: Collapse the two branches into one 'Session complete' screen (testID='session-done') keyed off sessionEnded and mode. Also mark lesson complete (already handled via effect)."
+}

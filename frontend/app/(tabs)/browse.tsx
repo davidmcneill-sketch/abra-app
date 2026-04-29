@@ -1,0 +1,492 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  Switch,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useApp } from '../../src/store/AppContext';
+import { colors, fonts, radius, spacing } from '../../src/theme';
+import { getCardIndex, getDataset } from '../../src/data/dataset';
+import { newRecord, statusLabel, timeUntilDueLabel } from '../../src/store/sm2';
+import { CardIndexEntry, RawCard } from '../../src/data/types';
+
+export default function BrowseTab() {
+  const { records, toggleSuspend } = useApp();
+  const [search, setSearch] = useState('');
+  const [filterLessonId, setFilterLessonId] = useState<string | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [detail, setDetail] = useState<CardIndexEntry | null>(null);
+
+  const allEntries = useMemo(() => {
+    const arr: CardIndexEntry[] = [];
+    getCardIndex().forEach((e) => arr.push(e));
+    return arr;
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return allEntries.filter((e) => {
+      if (q) {
+        const m =
+          e.card.english.toLowerCase().includes(q) ||
+          e.card.spanish.toLowerCase().includes(q);
+        if (!m) return false;
+      }
+      if (filterLessonId) {
+        const has = e.occurrences.some((o) => o.lessonId === filterLessonId);
+        if (!has) return false;
+      }
+      return true;
+    });
+  }, [allEntries, search, filterLessonId]);
+
+  const ds = getDataset();
+  const allLessons = useMemo(() => {
+    const out: { id: string; label: string }[] = [];
+    ds.intro.lessons.forEach((l) =>
+      out.push({ id: l.id, label: `Intro · ${l.title}` })
+    );
+    ds.library.categories.forEach((cat) =>
+      cat.sections.forEach((sec) =>
+        sec.lessons.forEach((l) =>
+          out.push({ id: l.id, label: `${sec.title} · ${l.title}` })
+        )
+      )
+    );
+    return out;
+  }, [ds]);
+
+  const filterLabel = filterLessonId
+    ? allLessons.find((l) => l.id === filterLessonId)?.label
+    : 'All lessons';
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']} testID="browse-tab">
+      <View style={styles.header}>
+        <Text style={styles.title}>Browse</Text>
+      </View>
+
+      <View style={styles.searchRow}>
+        <Ionicons name="search" size={16} color={colors.inkFaint} />
+        <TextInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search English or Spanish"
+          placeholderTextColor={colors.inkFaint}
+          style={styles.searchInput}
+          testID="browse-search"
+        />
+      </View>
+
+      <Pressable
+        onPress={() => setPickerOpen(true)}
+        style={styles.filterBtn}
+        testID="filter-btn"
+      >
+        <Text style={styles.filterLabel} numberOfLines={1}>
+          {filterLabel}
+        </Text>
+        <Ionicons name="chevron-down" size={14} color={colors.inkMuted} />
+      </Pressable>
+
+      <ScrollView
+        contentContainerStyle={styles.list}
+        showsVerticalScrollIndicator={false}
+      >
+        {filtered.length === 0 && (
+          <Text style={styles.empty}>No cards match.</Text>
+        )}
+        {filtered.map((e) => {
+          const rec = records[e.card.id] ?? newRecord(e.card.id, Date.now());
+          return (
+            <View key={e.card.id} style={styles.row} testID={`browse-card-${e.card.id}`}>
+              <Pressable
+                style={{ flex: 1 }}
+                onPress={() => setDetail(e)}
+              >
+                <Text style={styles.rowEn} numberOfLines={1}>
+                  {e.card.english}
+                </Text>
+                <Text style={styles.rowEs} numberOfLines={1}>
+                  {e.card.spanish}
+                </Text>
+                <View style={styles.rowMeta}>
+                  <Text style={styles.statusPill}>{statusLabel(rec)}</Text>
+                  <Text style={styles.metaDot}>·</Text>
+                  <Text style={styles.timeText}>
+                    {timeUntilDueLabel(rec, Date.now())}
+                  </Text>
+                </View>
+              </Pressable>
+              <View style={styles.suspendCol}>
+                <Text style={styles.suspendLabel}>
+                  {rec.suspended ? 'Suspended' : 'Active'}
+                </Text>
+                <Switch
+                  value={!rec.suspended}
+                  onValueChange={() => toggleSuspend(e.card.id)}
+                  trackColor={{ false: colors.divider, true: colors.terracottaSoft }}
+                  thumbColor={rec.suspended ? colors.inkFaint : colors.terracotta}
+                  testID={`suspend-${e.card.id}`}
+                />
+              </View>
+            </View>
+          );
+        })}
+      </ScrollView>
+
+      <Modal
+        visible={pickerOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setPickerOpen(false)}
+      >
+        <Pressable style={styles.modalBack} onPress={() => setPickerOpen(false)}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>Filter</Text>
+            <ScrollView style={{ maxHeight: 360 }}>
+              <Pressable
+                onPress={() => {
+                  setFilterLessonId(null);
+                  setPickerOpen(false);
+                }}
+                style={styles.filterRow}
+              >
+                <Text style={styles.filterRowLabel}>All lessons</Text>
+                {filterLessonId === null && (
+                  <Ionicons name="checkmark" size={18} color={colors.terracotta} />
+                )}
+              </Pressable>
+              {allLessons.map((l) => (
+                <Pressable
+                  key={l.id}
+                  onPress={() => {
+                    setFilterLessonId(l.id);
+                    setPickerOpen(false);
+                  }}
+                  style={styles.filterRow}
+                >
+                  <Text style={styles.filterRowLabel} numberOfLines={1}>
+                    {l.label}
+                  </Text>
+                  {filterLessonId === l.id && (
+                    <Ionicons name="checkmark" size={18} color={colors.terracotta} />
+                  )}
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        </Pressable>
+      </Modal>
+
+      <CardDetailModal entry={detail} onClose={() => setDetail(null)} />
+    </SafeAreaView>
+  );
+}
+
+function CardDetailModal({
+  entry,
+  onClose,
+}: {
+  entry: CardIndexEntry | null;
+  onClose: () => void;
+}) {
+  const { records, toggleSuspend } = useApp();
+  if (!entry) return null;
+  const rec = records[entry.card.id] ?? newRecord(entry.card.id, Date.now());
+  return (
+    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+      <Pressable style={styles.modalBack} onPress={onClose}>
+        <Pressable style={styles.detailCard} onPress={() => {}}>
+          <Text style={styles.detailType}>
+            {entry.card.type === 'provider' ? 'You say' : 'Patient says'}
+          </Text>
+          <Text style={styles.detailSpanish}>{entry.card.spanish}</Text>
+          <Text style={styles.detailEnglish}>{entry.card.english}</Text>
+          {!!entry.card.pronunciation && (
+            <Text style={styles.detailPron}>{entry.card.pronunciation}</Text>
+          )}
+          {!!entry.card.tip && <Text style={styles.detailTip}>{entry.card.tip}</Text>}
+          {entry.card.what_you_hear && entry.card.what_you_hear.length > 0 && (
+            <View style={{ marginTop: spacing.md }}>
+              <Text style={styles.detailSectionLabel}>What you'll hear</Text>
+              {entry.card.what_you_hear.map((it, i) => (
+                <View key={i} style={styles.wyhRow}>
+                  <Text style={styles.wyhSp}>{it.spanish}</Text>
+                  <Text style={{ color: colors.inkFaint }}> · </Text>
+                  <Text style={styles.wyhEn}>{it.english}</Text>
+                </View>
+              ))}
+            </View>
+          )}
+          <View style={styles.detailMeta}>
+            <Text style={styles.detailMetaLabel}>Status</Text>
+            <Text style={styles.detailMetaValue}>{statusLabel(rec)}</Text>
+          </View>
+          <View style={styles.detailMeta}>
+            <Text style={styles.detailMetaLabel}>Next review</Text>
+            <Text style={styles.detailMetaValue}>
+              {timeUntilDueLabel(rec, Date.now())}
+            </Text>
+          </View>
+          <View style={styles.detailMeta}>
+            <Text style={styles.detailMetaLabel}>Appears in</Text>
+            <Text style={styles.detailMetaValue} numberOfLines={2}>
+              {entry.occurrences.map((o) => o.lessonTitle).join(', ')}
+            </Text>
+          </View>
+          <Pressable
+            onPress={() => toggleSuspend(entry.card.id)}
+            style={styles.suspendBtn}
+          >
+            <Text style={styles.suspendBtnLabel}>
+              {rec.suspended ? 'Unsuspend' : 'Suspend'}
+            </Text>
+          </Pressable>
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg },
+  header: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
+  },
+  title: { fontFamily: fonts.bold, fontSize: 30, color: colors.ink },
+  searchRow: {
+    marginHorizontal: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.cardBg,
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: spacing.sm,
+    fontFamily: fonts.regular,
+    fontSize: 15,
+    color: colors.ink,
+  },
+  filterBtn: {
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  filterLabel: {
+    fontFamily: fonts.italic,
+    fontSize: 13,
+    color: colors.inkMuted,
+  },
+  list: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xxl,
+  },
+  empty: {
+    fontFamily: fonts.italic,
+    color: colors.inkMuted,
+    textAlign: 'center',
+    marginTop: spacing.xl,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: spacing.md,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.divider,
+  },
+  rowEn: {
+    fontFamily: fonts.medium,
+    fontSize: 15,
+    color: colors.ink,
+  },
+  rowEs: {
+    fontFamily: fonts.italic,
+    fontSize: 13,
+    color: colors.terracotta,
+    marginTop: 2,
+  },
+  rowMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 4,
+  },
+  statusPill: {
+    fontFamily: fonts.medium,
+    fontSize: 11,
+    color: colors.inkMuted,
+    letterSpacing: 0.3,
+  },
+  metaDot: { color: colors.inkFaint },
+  timeText: {
+    fontFamily: fonts.italic,
+    fontSize: 11,
+    color: colors.inkMuted,
+  },
+  suspendCol: {
+    alignItems: 'flex-end',
+    gap: 4,
+  },
+  suspendLabel: {
+    fontFamily: fonts.italic,
+    fontSize: 10,
+    color: colors.inkFaint,
+    letterSpacing: 0.3,
+  },
+  modalBack: {
+    flex: 1,
+    backgroundColor: 'rgba(20,12,4,0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.lg,
+  },
+  modalCard: {
+    backgroundColor: colors.cardBg,
+    borderRadius: radius.lg,
+    width: '100%',
+    maxWidth: 480,
+    padding: spacing.md,
+  },
+  modalTitle: {
+    fontFamily: fonts.semibold,
+    fontSize: 16,
+    color: colors.ink,
+    marginBottom: spacing.sm,
+    paddingHorizontal: spacing.sm,
+  },
+  filterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.divider,
+  },
+  filterRowLabel: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.ink,
+    flex: 1,
+    marginRight: spacing.md,
+  },
+  detailCard: {
+    backgroundColor: colors.cardBg,
+    borderRadius: radius.lg,
+    width: '100%',
+    maxWidth: 480,
+    padding: spacing.lg,
+  },
+  detailType: {
+    fontFamily: fonts.italic,
+    fontSize: 12,
+    color: colors.terracotta,
+    letterSpacing: 0.5,
+    marginBottom: spacing.sm,
+  },
+  detailSpanish: {
+    fontFamily: fonts.semibold,
+    fontSize: 24,
+    color: colors.ink,
+    lineHeight: 32,
+  },
+  detailEnglish: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.inkSoft,
+    marginTop: spacing.xs,
+  },
+  detailPron: {
+    fontFamily: fonts.medium,
+    color: colors.terracotta,
+    fontSize: 14,
+    marginTop: spacing.sm,
+  },
+  detailTip: {
+    fontFamily: fonts.italic,
+    color: colors.inkMuted,
+    fontSize: 13,
+    marginTop: spacing.sm,
+    lineHeight: 19,
+  },
+  detailSectionLabel: {
+    fontFamily: fonts.italic,
+    color: colors.inkMuted,
+    fontSize: 11,
+    letterSpacing: 0.5,
+    marginBottom: spacing.sm,
+  },
+  wyhRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingVertical: 4,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.divider,
+  },
+  wyhSp: {
+    fontFamily: fonts.medium,
+    color: colors.ink,
+    fontSize: 13,
+  },
+  wyhEn: {
+    fontFamily: fonts.italic,
+    color: colors.inkMuted,
+    fontSize: 13,
+    flexShrink: 1,
+  },
+  detailMeta: {
+    marginTop: spacing.md,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 6,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.divider,
+    gap: spacing.md,
+  },
+  detailMetaLabel: {
+    fontFamily: fonts.italic,
+    color: colors.inkMuted,
+    fontSize: 12,
+  },
+  detailMetaValue: {
+    fontFamily: fonts.medium,
+    color: colors.ink,
+    fontSize: 13,
+    flexShrink: 1,
+    textAlign: 'right',
+  },
+  suspendBtn: {
+    marginTop: spacing.lg,
+    backgroundColor: colors.bg,
+    paddingVertical: spacing.md,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+  },
+  suspendBtnLabel: {
+    fontFamily: fonts.semibold,
+    color: colors.terracotta,
+    fontSize: 14,
+  },
+});

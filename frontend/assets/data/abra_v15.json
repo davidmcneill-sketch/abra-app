@@ -1,0 +1,1500 @@
+{
+  "meta": {
+    "dataVersion": 1,
+    "paywallEnabled": false
+  },
+  "intro": {
+    "id": "high_yield_intro",
+    "title": "High Yield Introduction",
+    "subtitle": "16 lessons · 95 cards",
+    "description": "Complete this path to unlock the full library.",
+    "free": true,
+    "lessons": [
+      {
+        "id": "lesson_01",
+        "number": 1,
+        "title": "First Hello",
+        "type": "provider",
+        "free": true,
+        "description": "Greeting words for the first ten seconds with a patient.",
+        "cards": [
+          {
+            "id": "i_01_001",
+            "type": "provider",
+            "english": "Hello",
+            "spanish": "Hola",
+            "pronunciation": "OH-lah",
+            "tip": "Universal — use any time of day",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_01_002",
+            "type": "provider",
+            "english": "Good morning / Good afternoon",
+            "spanish": "Buenos días / Buenas tardes",
+            "pronunciation": "BWEH-nohs · DEE-ahs / BWEH-nahs · TAR-dehs",
+            "tip": "Días until noon, tardes until dark",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_01_003",
+            "type": "provider",
+            "english": "Nice to meet you",
+            "spanish": "Mucho gusto",
+            "pronunciation": "MOO-choh · GOOS-toh",
+            "tip": "Warm and natural right after introducing yourself",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_01_004",
+            "type": "provider",
+            "english": "How are you?",
+            "spanish": "¿Cómo está?",
+            "pronunciation": "KOH-moh · ehs-TAH",
+            "tip": "Always formal — never estás with patients",
+            "what_you_hear": [
+              {
+                "spanish": "Bien",
+                "english": "Fine"
+              },
+              {
+                "spanish": "Bien, gracias",
+                "english": "Fine, thank you"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "So-so"
+              },
+              {
+                "spanish": "Un poco nervioso/a",
+                "english": "A little nervous"
+              }
+            ]
+          },
+          {
+            "id": "i_01_005",
+            "type": "provider",
+            "english": "Follow me, please",
+            "spanish": "Sígame, por favor",
+            "pronunciation": "SEE-gah-meh · por · fah-VOR",
+            "tip": "Use when walking the patient back from the waiting room",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_01_006",
+            "type": "provider",
+            "english": "Please sit down",
+            "spanish": "Por favor, siéntese",
+            "pronunciation": "por · fah-VOR · SYEN-teh-seh",
+            "tip": "Gesture toward the chair while saying it",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_02",
+        "number": 2,
+        "title": "Patient Greetings",
+        "type": "patient",
+        "free": true,
+        "description": "What you'll hear back when you greet them.",
+        "cards": [
+          {
+            "id": "i_02_001",
+            "type": "patient_response",
+            "english": "Hello",
+            "spanish": "Hola",
+            "pronunciation": "OH-lah",
+            "tip": "Standard return greeting",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_02_002",
+            "type": "patient_response",
+            "english": "Good morning / Good afternoon",
+            "spanish": "Buenos días / Buenas tardes",
+            "pronunciation": "BWEH-nohs · DEE-ahs / BWEH-nahs · TAR-dehs",
+            "tip": "They're matching your formality — good sign",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_02_003",
+            "type": "patient_response",
+            "english": "Thank you",
+            "spanish": "Gracias",
+            "pronunciation": "GRAH-syahs",
+            "tip": "Often said while sitting down or after you hold the door",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_02_004",
+            "type": "patient_response",
+            "english": "Please",
+            "spanish": "Por favor",
+            "pronunciation": "por · fah-VOR",
+            "tip": "May precede a request — listen for what follows",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_02_005",
+            "type": "patient_response",
+            "english": "See you later / Goodbye",
+            "spanish": "Hasta luego / Adiós",
+            "pronunciation": "AHS-tah · LWEH-goh / ah-DYOHS",
+            "tip": "Hasta luego is warmer; adiós is neutral",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_03",
+        "number": 3,
+        "title": "Introducing Yourself",
+        "type": "provider",
+        "free": true,
+        "description": "Who you are and what you can (and can't) do linguistically.",
+        "cards": [
+          {
+            "id": "i_03_001",
+            "type": "provider",
+            "english": "My name is ___",
+            "spanish": "Me llamo ___",
+            "pronunciation": "meh · YAH-moh",
+            "tip": "Me llamo Dr. Martínez.",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_002",
+            "type": "provider",
+            "english": "I'm Dr. ___",
+            "spanish": "Soy el doctor / la doctora ___",
+            "pronunciation": "soy · el · dok-TOR / lah · dok-TOH-rah",
+            "tip": "Use doctor if male, doctora if female",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_003",
+            "type": "provider",
+            "english": "I am a dental student",
+            "spanish": "Soy estudiante de odontología",
+            "pronunciation": "soy · ehs-too-DYAN-teh · deh · oh-don-toh-loh-HEE-ah",
+            "tip": "Patients respond well to it — often warmer than they would to a full provider",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_004",
+            "type": "provider",
+            "english": "I speak a little Spanish",
+            "spanish": "Hablo un poco de español",
+            "pronunciation": "AH-bloh · oon · POH-koh · deh · ehs-pah-NYOL",
+            "tip": "Sets honest expectations — patients appreciate the effort",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_005",
+            "type": "provider",
+            "english": "I don't speak Spanish well",
+            "spanish": "No hablo español bien",
+            "pronunciation": "noh · AH-bloh · ehs-pah-NYOL · byen",
+            "tip": "Pair with the phrase above for warmth",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_006",
+            "type": "provider",
+            "english": "Do you speak English?",
+            "spanish": "¿Habla inglés?",
+            "pronunciation": "AH-blah · een-GLEHS",
+            "tip": "Ask early, before you need to know",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Un poco",
+                "english": "A little"
+              },
+              {
+                "spanish": "Muy poco",
+                "english": "Very little"
+              },
+              {
+                "spanish": "No mucho",
+                "english": "Not much"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lesson_04",
+        "number": 4,
+        "title": "Yes, No, Maybe",
+        "type": "patient",
+        "free": true,
+        "description": "The shortest answers, used constantly. Your ear has to catch these instantly.",
+        "cards": [
+          {
+            "id": "i_04_001",
+            "type": "patient_response",
+            "english": "Yes",
+            "spanish": "Sí",
+            "pronunciation": "see",
+            "tip": "The clearest yes — proceed",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_04_002",
+            "type": "patient_response",
+            "english": "No",
+            "spanish": "No",
+            "pronunciation": "noh",
+            "tip": "The clearest no — stop and clarify before continuing",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_04_003",
+            "type": "patient_response",
+            "english": "Good / Fine",
+            "spanish": "Bien",
+            "pronunciation": "byen",
+            "tip": "Genuine I'm okay — but listen for tone",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_04_004",
+            "type": "patient_response",
+            "english": "So-so / Kind of",
+            "spanish": "Más o menos",
+            "pronunciation": "mahs · oh · MEH-nohs",
+            "tip": "A soft no — patient is uncomfortable but not stopping you",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_04_005",
+            "type": "patient_response",
+            "english": "Okay / Agreed",
+            "spanish": "De acuerdo",
+            "pronunciation": "deh · ah-KWER-doh",
+            "tip": "Active consent — patient is on board with what you proposed",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_05",
+        "number": 5,
+        "title": "Bridging the Language Gap",
+        "type": "provider",
+        "free": true,
+        "description": "What to say when you've hit your limit and need help.",
+        "cards": [
+          {
+            "id": "SHARED_entiende",
+            "type": "provider",
+            "english": "Do you understand?",
+            "spanish": "¿Entiende?",
+            "pronunciation": "en-TYEN-deh",
+            "tip": "Short, clear — use often, not just at the end",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "No entiendo",
+                "english": "I don't understand"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "Sort of"
+              },
+              {
+                "spanish": "Repita, por favor",
+                "english": "Repeat, please"
+              }
+            ]
+          },
+          {
+            "id": "i_05_002",
+            "type": "provider",
+            "english": "I'm going to call an interpreter",
+            "spanish": "Voy a llamar a un intérprete",
+            "pronunciation": "boy · ah · yah-MAR · ah · oon · een-TER-preh-teh",
+            "tip": "Say this before stepping out — don't just disappear",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_05_003",
+            "type": "provider",
+            "english": "One moment",
+            "spanish": "Un momento",
+            "pronunciation": "oon · moh-MEN-toh",
+            "tip": "Buys you time without requiring an explanation",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_05_004",
+            "type": "provider",
+            "english": "Excuse me / Pardon me",
+            "spanish": "Disculpe",
+            "pronunciation": "dees-KOOL-peh",
+            "tip": "For asking to repeat or to get attention",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_05_005",
+            "type": "provider",
+            "english": "Let me / Allow me",
+            "spanish": "Permítame",
+            "pronunciation": "per-MEE-tah-meh",
+            "tip": "Useful before reaching across or adjusting position",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_06",
+        "number": 6,
+        "title": "I Didn't Catch That",
+        "type": "patient",
+        "free": true,
+        "description": "The signals that the patient needs you to slow down or repeat.",
+        "cards": [
+          {
+            "id": "i_06_001",
+            "type": "patient_response",
+            "english": "Pardon?",
+            "spanish": "¿Mande?",
+            "pronunciation": "MAHN-deh",
+            "tip": "Mexican what — won't be in most textbooks, will be in nearly every visit",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_002",
+            "type": "patient_response",
+            "english": "What?",
+            "spanish": "¿Qué? / ¿Cómo?",
+            "pronunciation": "keh / KOH-moh",
+            "tip": "Less formal than mande — same meaning",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_003",
+            "type": "patient_response",
+            "english": "I don't understand",
+            "spanish": "No entiendo",
+            "pronunciation": "noh · en-TYEN-doh",
+            "tip": "Stop, slow down, get the interpreter",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_004",
+            "type": "patient_response",
+            "english": "I don't speak English",
+            "spanish": "No hablo inglés",
+            "pronunciation": "noh · AH-bloh · een-GLEHS",
+            "tip": "Often said early, sometimes apologetically",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_005",
+            "type": "patient_response",
+            "english": "Excuse me / Sorry",
+            "spanish": "Disculpe",
+            "pronunciation": "dees-KOOL-peh",
+            "tip": "Patient interrupting politely — listen for what follows",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_07",
+        "number": 7,
+        "title": "The Small Words That Matter",
+        "type": "provider",
+        "free": true,
+        "description": "Five courtesies that cost nothing and signal everything.",
+        "cards": [
+          {
+            "id": "i_07_001",
+            "type": "provider",
+            "english": "Thank you",
+            "spanish": "Gracias",
+            "pronunciation": "GRAH-syahs",
+            "tip": "Use after every cooperative moment, not just at the end",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_07_002",
+            "type": "provider",
+            "english": "Please",
+            "spanish": "Por favor",
+            "pronunciation": "por · fah-VOR",
+            "tip": "Add to any command to soften it",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_07_003",
+            "type": "provider",
+            "english": "You're welcome",
+            "spanish": "De nada",
+            "pronunciation": "deh · NAH-dah",
+            "tip": "The natural response to gracias",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_07_004",
+            "type": "provider",
+            "english": "I'm sorry",
+            "spanish": "Lo siento",
+            "pronunciation": "loh · SYEN-toh",
+            "tip": "For discomfort, delays, or bad news",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_07_005",
+            "type": "provider",
+            "english": "Yes / No",
+            "spanish": "Sí / No",
+            "pronunciation": "see / noh",
+            "tip": "Note the accent on sí — without it, si means if",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_08",
+        "number": 8,
+        "title": "It Hurts",
+        "type": "patient",
+        "free": true,
+        "description": "The core pain vocabulary — recognize these instantly, every time.",
+        "cards": [
+          {
+            "id": "i_08_001",
+            "type": "patient_response",
+            "english": "It hurts",
+            "spanish": "Me duele",
+            "pronunciation": "meh · DWEH-leh",
+            "tip": "General — acknowledge it, may not require stopping",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_08_002",
+            "type": "patient_response",
+            "english": "It's hurting right now",
+            "spanish": "Me está doliendo",
+            "pronunciation": "meh · ehs-TAH · doh-LYEN-doh",
+            "tip": "Present progressive — they're hurting in this moment. Stop and check",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_08_003",
+            "type": "patient_response",
+            "english": "Ow!",
+            "spanish": "¡Ay!",
+            "pronunciation": "eye",
+            "tip": "Reflexive — pause, check in, then decide",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_08_004",
+            "type": "patient_response",
+            "english": "Here",
+            "spanish": "Aquí",
+            "pronunciation": "ah-KEE",
+            "tip": "Almost always paired with pointing",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_08_005",
+            "type": "patient_response",
+            "english": "A lot",
+            "spanish": "Mucho",
+            "pronunciation": "MOO-choh",
+            "tip": "Severity marker — pair with whatever came before",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_08_006",
+            "type": "patient_response",
+            "english": "A little",
+            "spanish": "Un poco / Poquito",
+            "pronunciation": "oon · POH-koh / poh-KEE-toh",
+            "tip": "Tolerable but worth noting",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_09",
+        "number": 9,
+        "title": "The Safety Contract",
+        "type": "provider",
+        "free": true,
+        "description": "Setting and maintaining the patient's ability to stop you.",
+        "cards": [
+          {
+            "id": "i_09_001",
+            "type": "provider",
+            "english": "Raise your hand if it hurts",
+            "spanish": "Levante la mano si le duele",
+            "pronunciation": "leh-BAN-teh · lah · MAH-noh · see · leh · DWEH-leh",
+            "tip": "Establish at the start of every appointment",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_09_002",
+            "type": "provider",
+            "english": "Are you okay?",
+            "spanish": "¿Está bien?",
+            "pronunciation": "ehs-TAH · byen",
+            "tip": "Quick check — use often, not just when something seems wrong",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "Sí, estoy bien",
+                "english": "Yes, I'm fine"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "So-so"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              }
+            ]
+          },
+          {
+            "id": "i_09_003",
+            "type": "provider",
+            "english": "Does it hurt?",
+            "spanish": "¿Le duele?",
+            "pronunciation": "leh · DWEH-leh",
+            "tip": "Direct check — expect sí, no, or un poco",
+            "what_you_hear": [
+              {
+                "spanish": "Sí, me duele",
+                "english": "Yes, it hurts"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Un poco",
+                "english": "A little"
+              },
+              {
+                "spanish": "Solo presión",
+                "english": "Just pressure"
+              }
+            ]
+          },
+          {
+            "id": "i_09_004",
+            "type": "provider",
+            "english": "This doesn't hurt",
+            "spanish": "Esto no duele",
+            "pronunciation": "EHS-toh · noh · DWEH-leh",
+            "tip": "Proactive reassurance before something benign — a probe, a mirror, a radiograph",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_09_005",
+            "type": "provider",
+            "english": "Do you need a break?",
+            "spanish": "¿Necesita un descanso?",
+            "pronunciation": "neh-seh-SEE-tah · oon · dehs-KAN-soh",
+            "tip": "Offer proactively, especially for long procedures",
+            "what_you_hear": [
+              {
+                "spanish": "Sí, por favor",
+                "english": "Yes, please"
+              },
+              {
+                "spanish": "No, gracias",
+                "english": "No, thank you"
+              },
+              {
+                "spanish": "Un momento",
+                "english": "One moment"
+              },
+              {
+                "spanish": "Sí, un poco",
+                "english": "Yes, a little"
+              }
+            ]
+          },
+          {
+            "id": "i_09_006",
+            "type": "provider",
+            "english": "Do you want to continue?",
+            "spanish": "¿Quiere continuar?",
+            "pronunciation": "KYEH-reh · kon-tee-NWAR",
+            "tip": "After a pause — re-establish consent before resuming",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "Sí, continúe",
+                "english": "Yes, continue"
+              },
+              {
+                "spanish": "No, espere",
+                "english": "No, wait"
+              },
+              {
+                "spanish": "Un momento más",
+                "english": "One more moment"
+              }
+            ]
+          },
+          {
+            "id": "i_09_007",
+            "type": "provider",
+            "english": "It's okay / Relax",
+            "spanish": "Tranquilo / Tranquila",
+            "pronunciation": "tran-KEE-loh / tran-KEE-lah",
+            "tip": "-o for men, -a for women",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_09_008",
+            "type": "provider",
+            "english": "You can rest now",
+            "spanish": "Puede descansar",
+            "pronunciation": "PWEH-deh · dehs-kan-SAR",
+            "tip": "Pairs with Do you need a break — gives permission",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_10",
+        "number": 10,
+        "title": "Stop Signals",
+        "type": "patient",
+        "free": true,
+        "description": "The phrases that mean pause the procedure now.",
+        "cards": [
+          {
+            "id": "i_10_001",
+            "type": "patient_response",
+            "english": "Stop",
+            "spanish": "Pare",
+            "pronunciation": "PAH-reh",
+            "tip": "Direct command — stop immediately, don't ask why first",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_10_002",
+            "type": "patient_response",
+            "english": "Wait",
+            "spanish": "Espere",
+            "pronunciation": "ehs-PEH-reh",
+            "tip": "Slightly softer than pare — pause and check in",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_10_003",
+            "type": "patient_response",
+            "english": "I can't",
+            "spanish": "No puedo",
+            "pronunciation": "noh · PWEH-doh",
+            "tip": "They've reached their limit — stop and reassess",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_10_004",
+            "type": "patient_response",
+            "english": "I can't anymore",
+            "spanish": "Ya no puedo",
+            "pronunciation": "yah · noh · PWEH-doh",
+            "tip": "Stronger — they were managing, but no longer",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_10_005",
+            "type": "patient_response",
+            "english": "I'm scared",
+            "spanish": "Tengo miedo",
+            "pronunciation": "TEN-goh · MYEH-doh",
+            "tip": "Not pain — fear. Different response: reassure first, then offer a break",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_11",
+        "number": 11,
+        "title": "Open, Close, Bite",
+        "type": "provider",
+        "free": true,
+        "description": "The mouth commands you'll say a hundred times.",
+        "cards": [
+          {
+            "id": "i_11_001",
+            "type": "provider",
+            "english": "Open (your mouth)",
+            "spanish": "Abra (la boca)",
+            "pronunciation": "AH-brah · lah · BOH-kah",
+            "tip": "La boca is optional — context makes it clear",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_11_002",
+            "type": "provider",
+            "english": "Close",
+            "spanish": "Cierre",
+            "pronunciation": "SYEH-rreh",
+            "tip": "Short, single word — easy to deliver crisply",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_11_003",
+            "type": "provider",
+            "english": "Bite",
+            "spanish": "Muerda",
+            "pronunciation": "MWER-dah",
+            "tip": "For checking occlusion or holding gauze",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_11_004",
+            "type": "provider",
+            "english": "More / Wider",
+            "spanish": "Más / Más abierto",
+            "pronunciation": "mahs / mahs · ah-BYER-toh",
+            "tip": "Stack with abra: Abra más",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_11_005",
+            "type": "provider",
+            "english": "Close just a little",
+            "spanish": "Cierre un poco",
+            "pronunciation": "SYEH-rreh · oon · POH-koh",
+            "tip": "When you need partial closure — common during impressions",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_11_006",
+            "type": "provider",
+            "english": "Gently",
+            "spanish": "Suavemente",
+            "pronunciation": "swah-veh-MEN-teh",
+            "tip": "Pair with bite or rinse: Muerda suavemente",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_12",
+        "number": 12,
+        "title": "Position the Head",
+        "type": "provider",
+        "free": true,
+        "description": "Moving the patient where the light needs them.",
+        "cards": [
+          {
+            "id": "i_12_001",
+            "type": "provider",
+            "english": "Turn your head",
+            "spanish": "Voltee la cabeza",
+            "pronunciation": "bohl-TEH-eh · lah · kah-BEH-sah",
+            "tip": "General turn command",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_002",
+            "type": "provider",
+            "english": "Turn toward me",
+            "spanish": "Gire hacia mí",
+            "pronunciation": "HEE-reh · AH-syah · MEE",
+            "tip": "More specific than voltee — used when you need them facing you",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_003",
+            "type": "provider",
+            "english": "Toward me",
+            "spanish": "Hacia mí",
+            "pronunciation": "AH-syah · MEE",
+            "tip": "Shorthand — gesture provides direction",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_004",
+            "type": "provider",
+            "english": "Up / Down",
+            "spanish": "Arriba / Abajo",
+            "pronunciation": "ah-RREE-bah / ah-BAH-hoh",
+            "tip": "For chin position: Mentón arriba",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_005",
+            "type": "provider",
+            "english": "Here",
+            "spanish": "Aquí",
+            "pronunciation": "ah-KEE",
+            "tip": "Paired with pointing — Mire aquí",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_006",
+            "type": "provider",
+            "english": "Don't move",
+            "spanish": "No se mueva",
+            "pronunciation": "noh · seh · MWEH-bah",
+            "tip": "Use sparingly — sounds harsh; reserve for when stillness is critical",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_13",
+        "number": 13,
+        "title": "What You'll Feel",
+        "type": "provider",
+        "free": true,
+        "description": "Pre-warnings that prevent flinches, plus the check-in that follows.",
+        "cards": [
+          {
+            "id": "i_13_001",
+            "type": "provider",
+            "english": "You'll feel pressure",
+            "spanish": "Va a sentir presión",
+            "pronunciation": "bah · ah · sen-TEER · preh-SYOHN",
+            "tip": "The most important pre-warning — pressure is the most common surprise",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_13_002",
+            "type": "provider",
+            "english": "You'll feel cold water",
+            "spanish": "Va a sentir agua fría",
+            "pronunciation": "bah · ah · sen-TEER · AH-gwah · FREE-ah",
+            "tip": "Use before air-water syringe",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_13_003",
+            "type": "provider",
+            "english": "You'll feel vibration",
+            "spanish": "Va a sentir vibración",
+            "pronunciation": "bah · ah · sen-TEER · vee-brah-SYOHN",
+            "tip": "Use before handpiece or ultrasonic",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_13_004",
+            "type": "provider",
+            "english": "This might make some noise",
+            "spanish": "Esto puede hacer ruido",
+            "pronunciation": "EHS-toh · PWEH-deh · ah-SER · RWEE-doh",
+            "tip": "Use before suction or handpiece startup",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_13_005",
+            "type": "provider",
+            "english": "That part's over",
+            "spanish": "Ya pasó",
+            "pronunciation": "yah · pah-SOH",
+            "tip": "Closure — patient knows to relax",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_13_006",
+            "type": "provider",
+            "english": "Does it hurt a lot?",
+            "spanish": "¿Le duele mucho?",
+            "pronunciation": "leh · DWEH-leh · MOO-choh",
+            "tip": "Follow-up after a flinch",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Un poco",
+                "english": "A little"
+              },
+              {
+                "spanish": "Sí, mucho",
+                "english": "Yes, a lot"
+              }
+            ]
+          },
+          {
+            "id": "i_13_007",
+            "type": "provider",
+            "english": "Is the pain sharp?",
+            "spanish": "¿Es punzante el dolor?",
+            "pronunciation": "ehs · poon-SAN-teh · el · doh-LOR",
+            "tip": "Quality check — distinguishes nerve from pressure",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Es presión",
+                "english": "It's pressure"
+              },
+              {
+                "spanish": "No sé",
+                "english": "I don't know"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lesson_14",
+        "number": 14,
+        "title": "Through the Procedure",
+        "type": "provider",
+        "free": true,
+        "description": "Things you say while the work is actually happening.",
+        "cards": [
+          {
+            "id": "i_14_001",
+            "type": "provider",
+            "english": "Ready?",
+            "spanish": "¿Listo? / ¿Lista?",
+            "pronunciation": "LEES-toh / LEES-tah",
+            "tip": "-o for men, -a for women",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "Sí, listo/a",
+                "english": "Yes, ready"
+              },
+              {
+                "spanish": "Un momento",
+                "english": "One moment"
+              },
+              {
+                "spanish": "No, espere",
+                "english": "No, wait"
+              }
+            ]
+          },
+          {
+            "id": "SHARED_entiende",
+            "type": "provider",
+            "english": "Do you understand?",
+            "spanish": "¿Entiende?",
+            "pronunciation": "en-TYEN-deh",
+            "tip": "Mid-procedure check — use as often as you need to, not just at transitions",
+            "what_you_hear": [
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "No entiendo",
+                "english": "I don't understand"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "Sort of"
+              },
+              {
+                "spanish": "Repita, por favor",
+                "english": "Repeat, please"
+              }
+            ]
+          },
+          {
+            "id": "i_14_003",
+            "type": "provider",
+            "english": "I'm going to start",
+            "spanish": "Voy a empezar",
+            "pronunciation": "boy · ah · em-peh-SAR",
+            "tip": "Final cue before instrument touches the patient",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_004",
+            "type": "provider",
+            "english": "Breathe through your nose",
+            "spanish": "Respire por la nariz",
+            "pronunciation": "rrehs-PEE-reh · por · lah · nah-REES",
+            "tip": "Critical when working in the back of the mouth",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_005",
+            "type": "provider",
+            "english": "I'll suction for you",
+            "spanish": "Le aspiro",
+            "pronunciation": "leh · ahs-PEE-roh",
+            "tip": "Reassures patient that you're managing the water",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_006",
+            "type": "provider",
+            "english": "Wait",
+            "spanish": "Espere",
+            "pronunciation": "ehs-PEH-reh",
+            "tip": "Hold position — useful between steps",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_007",
+            "type": "provider",
+            "english": "Again",
+            "spanish": "Otra vez",
+            "pronunciation": "OH-trah · behs",
+            "tip": "Enjuague otra vez — rinse again",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_008",
+            "type": "provider",
+            "english": "I'll be right back",
+            "spanish": "Ya regreso",
+            "pronunciation": "yah · rreh-GREH-soh",
+            "tip": "Critical when stepping out — patients otherwise wonder if you've forgotten them",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_15",
+        "number": 15,
+        "title": "Patient Questions",
+        "type": "patient",
+        "free": true,
+        "description": "The questions you'll be asked over and over.",
+        "cards": [
+          {
+            "id": "i_15_001",
+            "type": "patient_response",
+            "english": "Will it hurt?",
+            "spanish": "¿Va a doler?",
+            "pronunciation": "bah · ah · doh-LER",
+            "tip": "The most common question — answer honestly but reassuringly",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_15_002",
+            "type": "patient_response",
+            "english": "How long?",
+            "spanish": "¿Cuánto tiempo?",
+            "pronunciation": "KWAN-toh · TYEM-poh",
+            "tip": "Patient wants a timeline — give a real answer",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_15_003",
+            "type": "patient_response",
+            "english": "Can I go to the bathroom?",
+            "spanish": "¿Puedo ir al baño?",
+            "pronunciation": "PWEH-doh · eer · al · BAH-nyoh",
+            "tip": "Pause anything reversible and let them go",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_15_004",
+            "type": "patient_response",
+            "english": "It's okay",
+            "spanish": "Está bien",
+            "pronunciation": "ehs-TAH · byen",
+            "tip": "Patient consent or I'm fine — proceed",
+            "what_you_hear": null
+          }
+        ]
+      },
+      {
+        "id": "lesson_16",
+        "number": 16,
+        "title": "Wrapping Up",
+        "type": "provider",
+        "free": true,
+        "description": "Closing the visit on a warm note.",
+        "cards": [
+          {
+            "id": "i_16_001",
+            "type": "provider",
+            "english": "You're doing great",
+            "spanish": "Lo está haciendo muy bien",
+            "pronunciation": "loh · ehs-TAH · ah-SYEN-doh · mooy · byen",
+            "tip": "Mid-procedure or at the end — both work",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_002",
+            "type": "provider",
+            "english": "Very good",
+            "spanish": "Muy bien",
+            "pronunciation": "mooy · byen",
+            "tip": "Short version — use after specific cooperative moments",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_003",
+            "type": "provider",
+            "english": "Good job",
+            "spanish": "Buen trabajo",
+            "pronunciation": "bwen · trah-BAH-hoh",
+            "tip": "Especially good with kids and anxious adults",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_004",
+            "type": "provider",
+            "english": "Don't worry",
+            "spanish": "No se preocupe",
+            "pronunciation": "noh · seh · preh-oh-KOO-peh",
+            "tip": "Reassurance — pair with what you're about to do next",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_005",
+            "type": "provider",
+            "english": "Almost done",
+            "spanish": "Casi terminamos",
+            "pronunciation": "KAH-see · tehr-mee-NAH-mohs",
+            "tip": "One of the most useful phrases in the chair",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_006",
+            "type": "provider",
+            "english": "We're finished",
+            "spanish": "Terminamos",
+            "pronunciation": "tehr-mee-NAH-mohs",
+            "tip": "Clean signal that the procedure is over",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_007",
+            "type": "provider",
+            "english": "See you later / Goodbye",
+            "spanish": "Hasta luego / Adiós",
+            "pronunciation": "AHS-tah · LWEH-goh / ah-DYOHS",
+            "tip": "Hasta luego is warmer; adiós is neutral",
+            "what_you_hear": [
+              {
+                "spanish": "Hasta luego",
+                "english": "See you later"
+              },
+              {
+                "spanish": "Adiós",
+                "english": "Goodbye"
+              },
+              {
+                "spanish": "Gracias",
+                "english": "Thank you"
+              },
+              {
+                "spanish": "Que tenga buen día",
+                "english": "Have a good day"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "library": {
+    "title": "Full Library",
+    "locked_until_intro_complete": true,
+    "categories": [
+      {
+        "id": "cat_improving_fluency",
+        "title": "Improving Fluency",
+        "description": "Go beyond basics — more natural, more confident clinical Spanish.",
+        "free": false,
+        "coming_soon": true,
+        "sections": []
+      },
+      {
+        "id": "cat_exams",
+        "title": "Exams",
+        "description": "Language for the clinical exam, from entry to findings.",
+        "free": false,
+        "coming_soon": false,
+        "sections": [
+          {
+            "id": "sec_radiographs",
+            "title": "Radiographs",
+            "description": "Everything you need to take X-rays with a Spanish-speaking patient.",
+            "free": false,
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "rad_setup",
+                "number": 1,
+                "title": "Setting Up the X-ray",
+                "type": "provider",
+                "free": false,
+                "description": "Getting the patient ready and into position before the exposure.",
+                "cards": [
+                  {
+                    "id": "rad_001",
+                    "type": "provider",
+                    "english": "We need to take X-rays",
+                    "spanish": "Necesitamos tomar radiografías",
+                    "pronunciation": "neh-seh-see-TAH-mohs · toh-MAR · rah-dyoh-grah-FEE-ahs",
+                    "tip": "Often the first thing said when the patient sits down.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_002",
+                    "type": "provider",
+                    "english": "It doesn't hurt",
+                    "spanish": "No duele",
+                    "pronunciation": "noh · DWEH-leh",
+                    "tip": "The most common patient concern — say it proactively.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_003",
+                    "type": "provider",
+                    "english": "Please remove ___",
+                    "spanish": "Por favor, quítese ___",
+                    "pronunciation": "por · fah-VOR · KEE-teh-seh",
+                    "tip": "Fill in: los lentes (glasses), los aretes (earrings), la dentadura (dentures).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_004",
+                    "type": "provider",
+                    "english": "Bite on this",
+                    "spanish": "Muerda esto",
+                    "pronunciation": "MWER-dah · EHS-toh",
+                    "tip": "Standard direction for sensor placement — pair with showing the device.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "SHARED_no_se_mueva",
+                    "type": "provider",
+                    "english": "Don't move",
+                    "spanish": "No se mueva",
+                    "pronunciation": "noh · seh · MWEH-bah",
+                    "tip": "Say right before stepping away for exposure.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_capture",
+                "number": 2,
+                "title": "Getting the Shot",
+                "type": "provider",
+                "free": false,
+                "description": "Fine-tuning position, capturing the image, handling retakes.",
+                "cards": [
+                  {
+                    "id": "rad_005",
+                    "type": "provider",
+                    "english": "Bite gently",
+                    "spanish": "Muerda suavemente",
+                    "pronunciation": "MWER-dah · swah-veh-MEN-teh",
+                    "tip": "When you don't want them clamping down on the sensor.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "SHARED_un_poco_mas",
+                    "type": "provider",
+                    "english": "A little more",
+                    "spanish": "Un poco más",
+                    "pronunciation": "oon · POH-koh · mahs",
+                    "tip": "Fine-tuning command — stacks with any other: Mentón arriba — un poco más.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_006",
+                    "type": "provider",
+                    "english": "Perfect",
+                    "spanish": "Perfecto",
+                    "pronunciation": "per-FEK-toh",
+                    "tip": "Confirms position is correct — use generously.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_007",
+                    "type": "provider",
+                    "english": "Just like that",
+                    "spanish": "Así",
+                    "pronunciation": "ah-SEE",
+                    "tip": "Holds the position once it's correct.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_008",
+                    "type": "provider",
+                    "english": "It didn't come out well",
+                    "spanish": "No salió bien",
+                    "pronunciation": "noh · sah-LYOH · byen",
+                    "tip": "Honest framing for retakes — doesn't imply the patient did anything wrong.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_009",
+                    "type": "provider",
+                    "english": "One more",
+                    "spanish": "Una más",
+                    "pronunciation": "OO-nah · mahs",
+                    "tip": "When one retake will do it.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_010",
+                    "type": "provider",
+                    "english": "A few more",
+                    "spanish": "Unas más",
+                    "pronunciation": "OO-nahs · mahs",
+                    "tip": "When you know multiple retakes are coming.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_discomfort",
+                "number": 3,
+                "title": "Sensor Discomfort",
+                "type": "patient",
+                "free": false,
+                "description": "The complaints you'll hear when the sensor isn't sitting right.",
+                "cards": [
+                  {
+                    "id": "rad_011",
+                    "type": "patient_response",
+                    "english": "It's too big",
+                    "spanish": "Es muy grande",
+                    "pronunciation": "ehs · mooy · GRAHN-deh",
+                    "tip": "Most common sensor complaint — acknowledge and reposition if you can.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_012",
+                    "type": "patient_response",
+                    "english": "It's poking me",
+                    "spanish": "Me está picando",
+                    "pronunciation": "meh · ehs-TAH · pee-KAHN-doh",
+                    "tip": "Sharp sensation from sensor edge — reposition before exposing.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_013",
+                    "type": "patient_response",
+                    "english": "How many?",
+                    "spanish": "¿Cuántas?",
+                    "pronunciation": "KWAN-tahs",
+                    "tip": "Patient wants to know how many X-rays — give a real number.",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_exams_coming_soon",
+            "title": "More coming soon",
+            "description": "Full oral exam vocabulary and more.",
+            "free": false,
+            "coming_soon": true,
+            "lessons": []
+          }
+        ]
+      },
+      {
+        "id": "cat_procedures",
+        "title": "Procedures",
+        "description": "Procedure-specific language for common clinical situations.",
+        "free": false,
+        "coming_soon": false,
+        "sections": [
+          {
+            "id": "sec_srp",
+            "title": "Scaling & Root Planing",
+            "description": "Language for explaining and performing SRP.",
+            "free": false,
+            "coming_soon": true,
+            "lessons": []
+          }
+        ]
+      },
+      {
+        "id": "cat_communicating",
+        "title": "Communicating with Patients",
+        "description": "Taking history, understanding symptoms, giving instructions.",
+        "free": false,
+        "coming_soon": false,
+        "sections": [
+          {
+            "id": "sec_mph",
+            "title": "Medical & Dental History",
+            "description": "Taking a complete health history in Spanish.",
+            "free": false,
+            "coming_soon": true,
+            "lessons": []
+          },
+          {
+            "id": "sec_hpi",
+            "title": "History of Present Illness",
+            "description": "Building a full HPI — location, quality, severity, timing.",
+            "free": false,
+            "coming_soon": true,
+            "lessons": []
+          },
+          {
+            "id": "sec_ohi",
+            "title": "Oral Hygiene Instructions",
+            "description": "Brushing, flossing, diet, and home care in Spanish.",
+            "free": false,
+            "coming_soon": true,
+            "lessons": []
+          }
+        ]
+      },
+      {
+        "id": "cat_specialties",
+        "title": "Specialties",
+        "description": "Specialty-specific language for endo, perio, oral surgery, and more.",
+        "free": false,
+        "coming_soon": true,
+        "sections": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,566 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import Flashcard from '../src/components/Flashcard';
+import RatingButtons from '../src/components/RatingButtons';
+import { useApp } from '../src/store/AppContext';
+import {
+  newRecord,
+  Rating,
+  SM2Record,
+} from '../src/store/sm2';
+import {
+  getCardById,
+  getCardIndex,
+  getLessonById,
+} from '../src/data/dataset';
+import { colors, fonts, radius, spacing } from '../src/theme';
+
+type Mode = 'review' | 'learn';
+
+interface QueueItem {
+  cardId: string;
+  // For session re-insertion: when the card becomes available again (ms epoch).
+  availableAt: number;
+  // True if this card was first introduced in the current learn session.
+  isNewInSession: boolean;
+}
+
+const POLL_MS = 1000;
+
+export default function StudyScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ mode?: string; lessonId?: string }>();
+  const mode = (params.mode as Mode) ?? 'review';
+  const lessonId = params.lessonId;
+
+  const {
+    records,
+    rateCard,
+    applyRecord,
+    toggleSuspend,
+    markLessonCompleteIfDone,
+    tutorialComplete,
+    finishTutorial,
+  } = useApp();
+  const insets = useSafeAreaInsets();
+
+  // Build initial queue. Lock it once at mount — session is its own world.
+  const initialQueue = useMemo<QueueItem[]>(() => {
+    const now = Date.now();
+    if (mode === 'learn' && lessonId) {
+      const lesson = getLessonById(lessonId);
+      if (!lesson) return [];
+      // For shared cards: skip card IDs that already have an SM-2 record (i.e.
+      // already in the user's queue from a previous lesson). Treat as already
+      // "seen" for completion purposes.
+      const items: QueueItem[] = [];
+      lesson.cards.forEach((c) => {
+        const existing = records[c.id];
+        if (existing && !existing.suspended && existing.firstSeenAt > 0) {
+          // Already in user's SM-2 queue from another lesson — skip as a NEW
+          // card in this lesson but allow review if due.
+          if (existing.dueAt <= now) {
+            items.push({ cardId: c.id, availableAt: now, isNewInSession: false });
+          }
+          return;
+        }
+        if (existing?.suspended) return;
+        items.push({ cardId: c.id, availableAt: now, isNewInSession: true });
+      });
+      return items;
+    }
+    // Review mode: every due review/mature card across the whole index.
+    const out: QueueItem[] = [];
+    getCardIndex().forEach((entry, id) => {
+      const rec = records[id];
+      if (!rec || rec.suspended || rec.firstSeenAt === 0) return;
+      if (
+        (rec.status === 'review' || rec.status === 'mature') &&
+        rec.dueAt <= now
+      ) {
+        out.push({ cardId: id, availableAt: now, isNewInSession: false });
+      }
+    });
+    return out;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
+  const [currentIdx, setCurrentIdx] = useState<number | null>(null);
+  const [flipped, setFlipped] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  const [previous, setPrevious] = useState<{
+    cardId: string;
+    rec: SM2Record | undefined;
+    queueSnapshot: QueueItem[];
+  } | null>(null);
+  const [tutorialStep, setTutorialStep] = useState<number>(
+    mode === 'learn' && !tutorialComplete ? 1 : 0
+  );
+
+  // Session counts for top progress bar.
+  const counts = useMemo(() => {
+    let learning = 0;
+    let review = 0;
+    let newCt = 0;
+    queue.forEach((q) => {
+      const rec = records[q.cardId];
+      if (!rec || rec.firstSeenAt === 0) newCt += 1;
+      else if (rec.status === 'learning') learning += 1;
+      else review += 1;
+    });
+    return { learning, review, newCt };
+  }, [queue, records]);
+
+  // Pick next index whenever queue or now changes.
+  useEffect(() => {
+    if (queue.length === 0) {
+      setCurrentIdx(null);
+      return;
+    }
+    // Cards available now: availableAt <= now.
+    const ready = queue
+      .map((q, i) => ({ q, i }))
+      .filter(({ q }) => q.availableAt <= now);
+    if (ready.length > 0) {
+      // Stable order: keep insertion order for determinism.
+      setCurrentIdx(ready[0].i);
+      return;
+    }
+    // No cards ready yet — but per spec: when all remaining session cards are
+    // waiting on short intervals, present them immediately as a wrap-up batch.
+    // Pick the soonest-due card and serve it now.
+    let bestI = 0;
+    let bestT = queue[0].availableAt;
+    for (let i = 1; i < queue.length; i++) {
+      if (queue[i].availableAt < bestT) {
+        bestT = queue[i].availableAt;
+        bestI = i;
+      }
+    }
+    setCurrentIdx(bestI);
+  }, [queue, now]);
+
+  // Reset flip whenever current card changes.
+  const currentCardId =
+    currentIdx !== null ? queue[currentIdx]?.cardId : null;
+  useEffect(() => {
+    setFlipped(false);
+  }, [currentCardId]);
+
+  // Tick.
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), POLL_MS);
+    return () => clearInterval(id);
+  }, []);
+
+  // After session ends, mark lesson complete if applicable.
+  const sessionEnded = currentIdx === null;
+  const sessionEndedRef = useRef(false);
+  useEffect(() => {
+    if (sessionEnded && !sessionEndedRef.current) {
+      sessionEndedRef.current = true;
+      if (mode === 'learn' && lessonId) {
+        markLessonCompleteIfDone(lessonId);
+      }
+    }
+  }, [sessionEnded, mode, lessonId, markLessonCompleteIfDone]);
+
+  const handleRate = useCallback(
+    (rating: Rating) => {
+      if (currentIdx === null) return;
+      const item = queue[currentIdx];
+      if (!item) return;
+      const cardId = item.cardId;
+      const cur = records[cardId] ?? newRecord(cardId, Date.now());
+
+      // Snapshot for undo BEFORE mutation.
+      setPrevious({
+        cardId,
+        rec: records[cardId] ? { ...records[cardId] } : undefined,
+        queueSnapshot: queue.slice(),
+      });
+
+      const next = rateCard(cardId, rating);
+
+      // Decide if card stays in active session.
+      // Stays if: rating put it back to learning, or rating is again on a
+      // graduated card (lapsed → learning).
+      setQueue((prev) => {
+        const newQueue = prev.slice();
+        // Remove current card.
+        newQueue.splice(currentIdx, 1);
+        if (next.status === 'learning') {
+          // Re-add with availableAt = next.dueAt
+          newQueue.push({
+            cardId,
+            availableAt: next.dueAt,
+            isNewInSession: item.isNewInSession,
+          });
+        }
+        return newQueue;
+      });
+
+      // After mutation, currentIdx will be recomputed by effect.
+      // Tutorial step progression on first card flow:
+      if (tutorialStep === 2 || tutorialStep === 3) {
+        // After rating in tutorial, advance to step 4.
+        setTutorialStep(4);
+      }
+    },
+    [currentIdx, queue, records, rateCard, tutorialStep]
+  );
+
+  // Auto-advance tutorial step 2 → 3 after a brief delay.
+  useEffect(() => {
+    if (tutorialStep !== 2) return;
+    const id = setTimeout(() => {
+      setTutorialStep((s) => (s === 2 ? 3 : s));
+    }, 2500);
+    return () => clearTimeout(id);
+  }, [tutorialStep]);
+
+  const handleFlip = useCallback(() => {
+    if (flipped) return;
+    setFlipped(true);
+    if (tutorialStep === 1) setTutorialStep(2);
+  }, [flipped, tutorialStep]);
+
+  const handleSuspend = useCallback(() => {
+    if (currentIdx === null) return;
+    const item = queue[currentIdx];
+    if (!item) return;
+    toggleSuspend(item.cardId);
+    // Remove from session immediately.
+    setQueue((prev) => prev.filter((_, i) => i !== currentIdx));
+    setPrevious(null);
+  }, [currentIdx, queue, toggleSuspend]);
+
+  const handleUndo = useCallback(() => {
+    if (!previous) return;
+    // Restore SM-2 record.
+    if (previous.rec) {
+      applyRecord(previous.rec);
+    } else {
+      // The card had no record before — set a fresh new record.
+      applyRecord(newRecord(previous.cardId, Date.now()));
+    }
+    setQueue(previous.queueSnapshot);
+    setPrevious(null);
+    setFlipped(false);
+  }, [previous, applyRecord]);
+
+  const exit = useCallback(() => {
+    router.back();
+  }, [router]);
+
+  // Acknowledge tutorial step 4 dismiss (after rating, last tooltip about Review tab).
+  const acknowledgeTutorial = useCallback(() => {
+    if (tutorialStep === 4) {
+      setTutorialStep(0);
+      finishTutorial();
+    }
+  }, [tutorialStep, finishTutorial]);
+
+  if (queue.length === 0) {
+    return (
+      <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+        <View style={styles.empty}>
+          <Text style={styles.emptyTitle}>Nothing to study</Text>
+          <Text style={styles.emptySub}>
+            All cards in this session have been completed.
+          </Text>
+          <Pressable onPress={exit} style={styles.cta}>
+            <Text style={styles.ctaLabel}>Done</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (currentIdx === null) {
+    // Session ended.
+    return (
+      <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+        <View style={styles.empty}>
+          <Text style={styles.emptyTitle}>Session complete</Text>
+          <Text style={styles.emptySub}>
+            {mode === 'learn'
+              ? 'Lesson finished — come back tomorrow for review.'
+              : 'Reviews are done for now.'}
+          </Text>
+          <Pressable onPress={exit} style={styles.cta} testID="session-done">
+            <Text style={styles.ctaLabel}>Done</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const currentItem = queue[currentIdx];
+  const card = getCardById(currentItem.cardId);
+  if (!card) return null;
+  const rec =
+    records[card.id] ?? newRecord(card.id, Date.now());
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']} testID="study-screen">
+      {/* Header */}
+      <View style={styles.header}>
+        <Pressable onPress={exit} hitSlop={12} testID="study-close">
+          <Ionicons name="close" size={24} color={colors.inkSoft} />
+        </Pressable>
+        <View style={styles.progressBar}>
+          <Counter color={colors.inkFaint} value={counts.newCt} label="New" />
+          <Counter color={colors.hardInk} value={counts.learning} label="Learning" />
+          <Counter color={colors.terracotta} value={counts.review} label="Review" />
+        </View>
+        <View style={{ width: 24 }} />
+      </View>
+
+      {/* Card */}
+      <View style={styles.cardArea}>
+        <Flashcard
+          card={card}
+          flipped={flipped}
+          onTapToFlip={handleFlip}
+          onAgain={() => flipped && handleRate('again')}
+          onGood={() => flipped && handleRate('good')}
+          onLongPress={handleSuspend}
+        />
+      </View>
+
+      {/* Undo button */}
+      {previous && (
+        <Pressable
+          onPress={handleUndo}
+          style={styles.undoBtn}
+          testID="undo-btn"
+        >
+          <Ionicons name="arrow-undo" size={14} color={colors.inkMuted} />
+          <Text style={styles.undoLabel}>Undo last</Text>
+        </Pressable>
+      )}
+
+      {/* Rating buttons — always visible */}
+      <View style={[styles.bottomBar, { paddingBottom: insets.bottom + spacing.md }]}>
+        <RatingButtons
+          record={rec}
+          onRate={(r) => {
+            if (!flipped) {
+              setFlipped(true);
+              if (tutorialStep === 1) setTutorialStep(2);
+              return;
+            }
+            handleRate(r);
+          }}
+        />
+      </View>
+
+      {/* Tutorial overlays */}
+      {tutorialStep > 0 && (
+        <TutorialOverlay
+          step={tutorialStep}
+          onAcknowledge={acknowledgeTutorial}
+        />
+      )}
+    </SafeAreaView>
+  );
+}
+
+function Counter({ color, value, label }: { color: string; value: number; label: string }) {
+  return (
+    <View style={styles.counter}>
+      <View style={[styles.counterDot, { backgroundColor: color }]} />
+      <Text style={styles.counterValue}>{value}</Text>
+      <Text style={styles.counterLabel}>{label}</Text>
+    </View>
+  );
+}
+
+function TutorialOverlay({
+  step,
+  onAcknowledge,
+}: {
+  step: number;
+  onAcknowledge: () => void;
+}) {
+  const messages: Record<number, { text: string; align: 'top' | 'middle' | 'bottom' }> = {
+    1: { text: 'Tap the card to reveal the Spanish.', align: 'top' },
+    2: { text: 'Rate how well you knew it — be honest.', align: 'bottom' },
+    3: { text: 'Or tap the left side of the card for Again.', align: 'top' },
+    4: { text: "Cards you've studied will appear in Review each day.", align: 'bottom' },
+  };
+  const m = messages[step];
+  if (!m) return null;
+  // For steps 1-3 we let touches pass through so the user can perform the
+  // action being suggested. Only step 4 dims and intercepts.
+  const blocking = step === 4;
+  return (
+    <View
+      pointerEvents={blocking ? 'auto' : 'box-none'}
+      style={[
+        styles.tutorialWrap,
+        blocking ? styles.tutorialDim : styles.tutorialClear,
+      ]}
+      testID={`tutorial-${step}`}
+    >
+      <View
+        pointerEvents="box-none"
+        style={[
+          styles.tutorialAlign,
+          m.align === 'top' && { justifyContent: 'flex-start', paddingTop: 90 },
+          m.align === 'middle' && { justifyContent: 'center' },
+          m.align === 'bottom' && { justifyContent: 'flex-end', paddingBottom: 180 },
+        ]}
+      >
+        <Pressable
+          onPress={() => {
+            if (step === 4) onAcknowledge();
+          }}
+          style={styles.tutorialBubble}
+        >
+          <Text style={styles.tutorialText}>{m.text}</Text>
+          {step === 4 && <Text style={styles.tutorialHint}>Tap to dismiss</Text>}
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  progressBar: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: spacing.lg,
+  },
+  counter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  counterDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  counterValue: {
+    fontFamily: fonts.semibold,
+    fontSize: 13,
+    color: colors.ink,
+  },
+  counterLabel: {
+    fontFamily: fonts.italic,
+    fontSize: 11,
+    color: colors.inkMuted,
+  },
+  cardArea: {
+    flex: 1,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.md,
+    justifyContent: 'center',
+  },
+  undoBtn: {
+    position: 'absolute',
+    top: 60,
+    right: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+    borderRadius: radius.md,
+    backgroundColor: '#F4EFE8',
+  },
+  undoLabel: {
+    fontFamily: fonts.italic,
+    color: colors.inkMuted,
+    fontSize: 11,
+  },
+  bottomBar: {
+    paddingTop: spacing.md,
+  },
+  empty: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.lg,
+  },
+  emptyTitle: {
+    fontFamily: fonts.bold,
+    fontSize: 26,
+    color: colors.ink,
+    marginBottom: spacing.sm,
+  },
+  emptySub: {
+    fontFamily: fonts.regular,
+    color: colors.inkMuted,
+    textAlign: 'center',
+    marginBottom: spacing.xl,
+  },
+  cta: {
+    backgroundColor: colors.terracotta,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderRadius: radius.xl,
+  },
+  ctaLabel: {
+    fontFamily: fonts.semibold,
+    color: '#fff',
+    fontSize: 15,
+  },
+  tutorialWrap: {
+    position: 'absolute',
+    top: 0, left: 0, right: 0, bottom: 0,
+    zIndex: 50,
+  },
+  tutorialDim: { backgroundColor: 'rgba(20,12,4,0.55)' },
+  tutorialClear: { backgroundColor: 'transparent' },
+  tutorialAlign: {
+    flex: 1,
+    paddingHorizontal: spacing.xl,
+    alignItems: 'center',
+  },
+  tutorialBubble: {
+    backgroundColor: '#fff',
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    maxWidth: 320,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  tutorialText: {
+    fontFamily: fonts.medium,
+    fontSize: 15,
+    color: colors.ink,
+    textAlign: 'center',
+    lineHeight: 22,
+  },
+  tutorialHint: {
+    fontFamily: fonts.italic,
+    color: colors.inkFaint,
+    fontSize: 11,
+    textAlign: 'center',
+    marginTop: 6,
+  },
+});

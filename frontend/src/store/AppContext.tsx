@@ -1,0 +1,306 @@
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { getAllLessons, getCardById, getDataset, getCardIndex } from '../data/dataset';
+import { Lesson, RawCard } from '../data/types';
+import { applyRating, newRecord, Rating, SM2Record, statusLabel } from './sm2';
+import { Storage, todayKey, runMigration } from './storage';
+
+interface ProgressTotals {
+  unseen: number;
+  learning: number;
+  review: number;
+  mature: number;
+  suspended: number;
+}
+
+interface AppCtxValue {
+  ready: boolean;
+  records: Record<string, SM2Record>;
+  lessonComplete: Record<string, boolean>;
+  introComplete: boolean;
+  onboardingComplete: boolean;
+  tutorialComplete: boolean;
+  profileType: string | null;
+  streakCount: number;
+  cardsToday: number;
+  // counts:
+  reviewsDue: number;
+  reviewsDueTomorrow: number;
+  totals: ProgressTotals;
+
+  // mutations:
+  setProfile: (p: string) => Promise<void>;
+  finishOnboarding: () => Promise<void>;
+  finishTutorial: () => Promise<void>;
+  resetAll: () => Promise<void>;
+
+  // SM-2 ops:
+  rateCard: (cardId: string, rating: Rating) => SM2Record;
+  applyRecord: (rec: SM2Record) => Promise<void>;
+  ensureRecord: (cardId: string) => SM2Record;
+  toggleSuspend: (cardId: string) => Promise<void>;
+  markLessonCompleteIfDone: (lessonId: string) => Promise<void>;
+}
+
+const AppCtx = createContext<AppCtxValue | null>(null);
+
+export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [ready, setReady] = useState(false);
+  const [records, setRecords] = useState<Record<string, SM2Record>>({});
+  const [lessonComplete, setLessonComplete] = useState<Record<string, boolean>>({});
+  const [introComplete, setIntroComplete] = useState(false);
+  const [onboardingComplete, setOnboardingComplete] = useState(false);
+  const [tutorialComplete, setTutorialComplete] = useState(false);
+  const [profileType, setProfileType] = useState<string | null>(null);
+  const [streakCount, setStreakCount] = useState(0);
+  const [cardsToday, setCardsToday] = useState(0);
+  const [, forceTick] = useState(0);
+
+  // Periodically retick so due labels stay fresh.
+  useEffect(() => {
+    const id = setInterval(() => forceTick((x) => x + 1), 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Initial load.
+  useEffect(() => {
+    (async () => {
+      const ds = getDataset();
+      await runMigration(ds.meta.dataVersion);
+
+      const [recs, lc, ic, oc, tc, prof, streak] = await Promise.all([
+        Storage.getAllSM2(),
+        Storage.getLessonComplete(),
+        Storage.getIntroComplete(),
+        Storage.getOnboardingComplete(),
+        Storage.getTutorialComplete(),
+        Storage.getProfile(),
+        Storage.getStreak(),
+      ]);
+      setRecords(recs);
+      setLessonComplete(lc);
+      setIntroComplete(ic);
+      setOnboardingComplete(oc);
+      setTutorialComplete(tc);
+      setProfileType(prof);
+      setStreakCount(streak.count);
+      setCardsToday(streak.lastDay === todayKey() ? streak.cardsToday : 0);
+      setReady(true);
+    })();
+  }, []);
+
+  const ensureRecord = useCallback((cardId: string): SM2Record => {
+    if (records[cardId]) return records[cardId];
+    return newRecord(cardId, Date.now());
+  }, [records]);
+
+  const persistRecords = useRef<Record<string, SM2Record>>({});
+  persistRecords.current = records;
+
+  const applyRecord = useCallback(async (rec: SM2Record) => {
+    setRecords((prev) => {
+      const next = { ...prev, [rec.id]: rec };
+      Storage.setAllSM2(next);
+      return next;
+    });
+  }, []);
+
+  const rateCard = useCallback((cardId: string, rating: Rating): SM2Record => {
+    const now = Date.now();
+    const cur = records[cardId] ?? newRecord(cardId, now);
+    const next = applyRating(cur, rating, now);
+    setRecords((prev) => {
+      const updated = { ...prev, [cardId]: next };
+      Storage.setAllSM2(updated);
+      return updated;
+    });
+
+    // Streak update (any rating counts as a study action).
+    (async () => {
+      const today = todayKey();
+      const s = await Storage.getStreak();
+      let newCount = s.count;
+      let newToday = s.cardsToday;
+      if (s.lastDay !== today) {
+        // is yesterday?
+        const y = new Date();
+        y.setDate(y.getDate() - 1);
+        const yKey = todayKey(y);
+        if (s.lastDay === yKey) newCount = s.count + 1;
+        else newCount = 1;
+        newToday = 1;
+      } else {
+        newToday = s.cardsToday + 1;
+        if (newCount === 0) newCount = 1;
+      }
+      await Storage.setStreak({ count: newCount, lastDay: today, cardsToday: newToday });
+      setStreakCount(newCount);
+      setCardsToday(newToday);
+    })();
+
+    return next;
+  }, [records]);
+
+  const toggleSuspend = useCallback(async (cardId: string) => {
+    setRecords((prev) => {
+      const cur = prev[cardId] ?? newRecord(cardId, Date.now());
+      const next = { ...cur, suspended: !cur.suspended };
+      const updated = { ...prev, [cardId]: next };
+      Storage.setAllSM2(updated);
+      return updated;
+    });
+  }, []);
+
+  const markLessonCompleteIfDone = useCallback(async (lessonId: string) => {
+    const lessons = getAllLessons();
+    const lesson = lessons.find((l) => l.id === lessonId);
+    if (!lesson) return;
+    const allSeen = lesson.cards.every((c) => {
+      const r = records[c.id];
+      return r && r.firstSeenAt > 0;
+    });
+    if (!allSeen) return;
+    if (lessonComplete[lessonId]) return;
+    const nextLC = { ...lessonComplete, [lessonId]: true };
+    setLessonComplete(nextLC);
+    await Storage.setLessonComplete(nextLC);
+
+    // Check intro complete.
+    const introIds = getDataset().intro.lessons.map((l) => l.id);
+    const introDone = introIds.every((id) => nextLC[id]);
+    if (introDone && !introComplete) {
+      setIntroComplete(true);
+      await Storage.setIntroComplete(true);
+    }
+  }, [records, lessonComplete, introComplete]);
+
+  const setProfile = useCallback(async (p: string) => {
+    setProfileType(p);
+    await Storage.setProfile(p);
+  }, []);
+
+  const finishOnboarding = useCallback(async () => {
+    setOnboardingComplete(true);
+    await Storage.setOnboardingComplete(true);
+  }, []);
+
+  const finishTutorial = useCallback(async () => {
+    setTutorialComplete(true);
+    await Storage.setTutorialComplete(true);
+  }, []);
+
+  const resetAll = useCallback(async () => {
+    await Storage.resetAll();
+    setRecords({});
+    setLessonComplete({});
+    setIntroComplete(false);
+    setOnboardingComplete(false);
+    setTutorialComplete(false);
+    setProfileType(null);
+    setStreakCount(0);
+    setCardsToday(0);
+  }, []);
+
+  // Derived counts.
+  const { reviewsDue, reviewsDueTomorrow, totals } = useMemo(() => {
+    const now = Date.now();
+    const endOfToday = (() => {
+      const d = new Date();
+      d.setHours(23, 59, 59, 999);
+      return d.getTime();
+    })();
+    const endOfTomorrow = endOfToday + 24 * 3600 * 1000;
+
+    let reviewsDue = 0;
+    let reviewsDueTomorrow = 0;
+    const totals: ProgressTotals = { unseen: 0, learning: 0, review: 0, mature: 0, suspended: 0 };
+
+    const cardIndex = getCardIndex();
+    cardIndex.forEach((entry, id) => {
+      const rec = records[id];
+      if (rec?.suspended) {
+        totals.suspended += 1;
+        return;
+      }
+      if (!rec || rec.firstSeenAt === 0) {
+        totals.unseen += 1;
+        return;
+      }
+      if (rec.status === 'learning') totals.learning += 1;
+      else if (rec.status === 'mature') totals.mature += 1;
+      else totals.review += 1;
+
+      // Count for "due" only graduated review/mature cards (not learning, since
+      // those live in the active session).
+      if (rec.status === 'review' || rec.status === 'mature') {
+        if (rec.dueAt <= now) reviewsDue += 1;
+        else if (rec.dueAt <= endOfTomorrow) reviewsDueTomorrow += 1;
+      }
+    });
+
+    return { reviewsDue, reviewsDueTomorrow, totals };
+  }, [records]);
+
+  const value: AppCtxValue = {
+    ready,
+    records,
+    lessonComplete,
+    introComplete,
+    onboardingComplete,
+    tutorialComplete,
+    profileType,
+    streakCount,
+    cardsToday,
+    reviewsDue,
+    reviewsDueTomorrow,
+    totals,
+    setProfile,
+    finishOnboarding,
+    finishTutorial,
+    resetAll,
+    rateCard,
+    applyRecord,
+    ensureRecord,
+    toggleSuspend,
+    markLessonCompleteIfDone,
+  };
+
+  return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+}
+
+export function useApp() {
+  const v = useContext(AppCtx);
+  if (!v) throw new Error('AppProvider missing');
+  return v;
+}
+
+export function useNextDueLessonForLearn(): Lesson | null {
+  const { lessonComplete, introComplete } = useApp();
+  const ds = getDataset();
+  if (!introComplete) {
+    for (const l of ds.intro.lessons) {
+      if (!lessonComplete[l.id]) return l;
+    }
+    return null;
+  }
+  // Library order — first incomplete lesson in first non-coming_soon category/section.
+  for (const cat of ds.library.categories) {
+    if (cat.coming_soon) continue;
+    for (const sec of cat.sections) {
+      if (sec.coming_soon) continue;
+      for (const l of sec.lessons) {
+        if (!lessonComplete[l.id]) return l;
+      }
+    }
+  }
+  return null;
+}
+
+export function getCardOrThrow(id: string): RawCard {
+  const c = getCardById(id);
+  if (!c) throw new Error(`card ${id} not found`);
+  return c;
+}
+
+export function describeStatus(rec: SM2Record): string {
+  return statusLabel(rec);
+}
