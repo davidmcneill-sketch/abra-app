@@ -79,12 +79,10 @@ export default function LearnTab() {
                 </Pressable>
               )}
               {completed && (
-                <Pressable
-                  onPress={() => startLesson(lesson)}
-                  style={styles.reviewLink}
-                >
-                  <Text style={styles.reviewLinkLabel}>Practice again</Text>
-                </Pressable>
+                <View style={styles.completedBadge} testID={`completed-${lesson.id}`}>
+                  <Ionicons name="checkmark" size={14} color={colors.goodInk} />
+                  <Text style={styles.completedLabel}>Completed</Text>
+                </View>
               )}
             </View>
           );
@@ -169,15 +167,16 @@ function LibraryView({ onBack, startLesson }: { onBack: () => void; startLesson:
                     {sec.lessons.map((lesson, i) => {
                       const completed = !!lessonComplete[lesson.id];
                       const locked = i > unlockUpTo;
+                      const tappable = !locked && !completed;
                       return (
                         <Pressable
                           key={lesson.id}
-                          onPress={() => !locked && startLesson(lesson)}
+                          onPress={() => tappable && startLesson(lesson)}
                           style={[
                             styles.libLessonRow,
                             locked && styles.lessonFuture,
                           ]}
-                          disabled={locked}
+                          disabled={!tappable}
                           testID={`lib-lesson-${lesson.id}`}
                         >
                           <View style={{ flex: 1 }}>
@@ -305,6 +304,23 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.terracotta,
     fontSize: 13,
+  },
+  completedBadge: {
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.xl,
+    backgroundColor: colors.goodBg,
+    marginTop: spacing.md,
+  },
+  completedLabel: {
+    fontFamily: fonts.semibold,
+    color: colors.goodInk,
+    fontSize: 13,
+    letterSpacing: 0.3,
   },
   libraryBtn: {
     marginTop: spacing.lg,

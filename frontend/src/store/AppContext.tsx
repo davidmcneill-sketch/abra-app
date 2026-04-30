@@ -162,7 +162,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const latestLC = lessonCompleteRef.current;
     const allSeen = lesson.cards.every((c) => {
       const r = latestRecords[c.id];
-      return r && r.firstSeenAt > 0;
+      return !!r;
     });
     if (!allSeen) return;
     if (latestLC[lessonId]) return;
