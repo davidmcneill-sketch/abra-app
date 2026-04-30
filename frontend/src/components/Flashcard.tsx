@@ -56,13 +56,11 @@ export default function Flashcard({
   });
   const backStyle = useAnimatedStyle(() => {
     const rotate = interpolate(flip.value, [0, 1], [180, 360]);
-    const opacity = flip.value >= 0.5 ? 1 : 0;
     return {
       transform: [
         { perspective: 1000 },
         { rotateY: `${rotate}deg` },
       ],
-      opacity,
     };
   });
 
@@ -104,70 +102,73 @@ export default function Flashcard({
         </Pressable>
       </Animated.View>
 
-      {/* BACK */}
-      <Animated.View
-        style={[styles.face, styles.backFace, { backgroundColor: cardTint }, backStyle]}
-        pointerEvents={flipped ? 'auto' : 'none'}
-      >
-        {/* Content layer (lower zIndex) */}
-        <View style={styles.backContent} pointerEvents="none">
-          {isPatient ? (
-            <>
-              <Text style={styles.backLabelTopRight}>What you'll hear</Text>
-              <Text style={styles.backEnglish}>{card.english}</Text>
-              <Text style={styles.spanishMutedSmall}>{card.spanish}</Text>
-              {!!card.pronunciation && (
-                <Text style={styles.pronunciation}>{card.pronunciation}</Text>
-              )}
-              {!!card.tip && <Text style={styles.tip}>{card.tip}</Text>}
-            </>
-          ) : (
-            <>
-              <Text style={styles.faceLabel}>You say</Text>
-              <Text style={styles.spanishLarge}>{card.spanish}</Text>
-              {!!card.pronunciation && (
-                <Text style={styles.pronunciation}>{card.pronunciation}</Text>
-              )}
-              {!!card.tip && <Text style={styles.tip}>{card.tip}</Text>}
-              {card.what_you_hear && card.what_you_hear.length > 0 && (
-                <View style={styles.whatYouHear}>
-                  <Text style={styles.whatYouHearLabel}>What you'll hear</Text>
-                  {card.what_you_hear.map((it, i) => (
-                    <View key={i} style={styles.whatYouHearRow}>
-                      <Text style={styles.whatYouHearSp}>{it.spanish}</Text>
-                      <Text style={styles.whatYouHearDot}> · </Text>
-                      <Text style={styles.whatYouHearEn}>{it.english}</Text>
-                    </View>
-                  ))}
-                </View>
-              )}
-              <Text style={styles.englishFooter}>{card.english}</Text>
-            </>
-          )}
-        </View>
+      {/* BACK — only rendered when user has tapped to flip. Removed from
+          render tree entirely otherwise so the Spanish answer can never
+          appear before flip is triggered. */}
+      {flipped && (
+        <Animated.View
+          style={[styles.face, styles.backFace, { backgroundColor: cardTint }, backStyle]}
+        >
+          {/* Content layer (lower zIndex) */}
+          <View style={styles.backContent} pointerEvents="none">
+            {isPatient ? (
+              <>
+                <Text style={styles.backLabelTopRight}>What you'll hear</Text>
+                <Text style={styles.backEnglish}>{card.english}</Text>
+                <Text style={styles.spanishMutedSmall}>{card.spanish}</Text>
+                {!!card.pronunciation && (
+                  <Text style={styles.pronunciation}>{card.pronunciation}</Text>
+                )}
+                {!!card.tip && <Text style={styles.tip}>{card.tip}</Text>}
+              </>
+            ) : (
+              <>
+                <Text style={styles.faceLabel}>You say</Text>
+                <Text style={styles.spanishLarge}>{card.spanish}</Text>
+                {!!card.pronunciation && (
+                  <Text style={styles.pronunciation}>{card.pronunciation}</Text>
+                )}
+                {!!card.tip && <Text style={styles.tip}>{card.tip}</Text>}
+                {card.what_you_hear && card.what_you_hear.length > 0 && (
+                  <View style={styles.whatYouHear}>
+                    <Text style={styles.whatYouHearLabel}>What you'll hear</Text>
+                    {card.what_you_hear.map((it, i) => (
+                      <View key={i} style={styles.whatYouHearRow}>
+                        <Text style={styles.whatYouHearSp}>{it.spanish}</Text>
+                        <Text style={styles.whatYouHearDot}> · </Text>
+                        <Text style={styles.whatYouHearEn}>{it.english}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
+                <Text style={styles.englishFooter}>{card.english}</Text>
+              </>
+            )}
+          </View>
 
-        {/* Gesture zones — full card height, on top of everything */}
-        <View style={styles.zoneRow} pointerEvents="box-none">
-          <Pressable
-            onPress={onAgain}
-            onLongPress={handleLongPress}
-            delayLongPress={500}
-            style={styles.zoneLeft}
-            testID="zone-again"
-          />
-          <Pressable
-            onPress={onGood}
-            onLongPress={handleLongPress}
-            delayLongPress={500}
-            style={styles.zoneRight}
-            onLayout={(e) => {
-              const { x, y, width, height } = e.nativeEvent.layout;
-              onMeasureLeftZone?.(x, y, width, height);
-            }}
-            testID="zone-good"
-          />
-        </View>
-      </Animated.View>
+          {/* Gesture zones — full card height, on top of everything */}
+          <View style={styles.zoneRow} pointerEvents="box-none">
+            <Pressable
+              onPress={onAgain}
+              onLongPress={handleLongPress}
+              delayLongPress={500}
+              style={styles.zoneLeft}
+              testID="zone-again"
+            />
+            <Pressable
+              onPress={onGood}
+              onLongPress={handleLongPress}
+              delayLongPress={500}
+              style={styles.zoneRight}
+              onLayout={(e) => {
+                const { x, y, width, height } = e.nativeEvent.layout;
+                onMeasureLeftZone?.(x, y, width, height);
+              }}
+              testID="zone-good"
+            />
+          </View>
+        </Animated.View>
+      )}
     </View>
   );
 }

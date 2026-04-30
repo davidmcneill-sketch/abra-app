@@ -184,6 +184,11 @@ export default function StudyScreen() {
       const cardId = item.cardId;
       const cur = records[cardId] ?? newRecord(cardId, Date.now());
 
+      // Force the card to face-front state in the SAME commit as the queue
+      // mutation, so the incoming card never renders with the previous card's
+      // flipped=true state (which would briefly expose the answer).
+      setFlipped(false);
+
       // Snapshot for undo BEFORE mutation.
       setPrevious({
         cardId,
