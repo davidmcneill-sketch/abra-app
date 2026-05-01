@@ -35,6 +35,17 @@ export const MIN_EASE = 1.3;
 export const EASY_GRADUATING_DAYS = 4;
 export const GOOD_GRADUATING_DAYS = 1;
 
+// Graduated cards (interval >= 1 day) are due at 4am on the calendar day that
+// is `daysAhead` days from `now`. This avoids the "rate at 11pm → due at 11pm
+// next day" problem so a daily review sits comfortably before the user's
+// morning.
+function dueAtDays(now: number, daysAhead: number): number {
+  const d = new Date(now);
+  d.setDate(d.getDate() + daysAhead);
+  d.setHours(4, 0, 0, 0);
+  return d.getTime();
+}
+
 export function newRecord(id: string, now: number): SM2Record {
   return {
     id,
@@ -112,7 +123,7 @@ export function applyRating(
         rec.ivlDays = GOOD_GRADUATING_DAYS;
         rec.ivlMinutes = 0;
         rec.ease = STARTING_EASE;
-        rec.dueAt = now + rec.ivlDays * 24 * 60 * 60 * 1000;
+        rec.dueAt = dueAtDays(now, rec.ivlDays);
         rec.stepIdx = 0;
       } else {
         rec.stepIdx = LEARNING_STEPS_MIN.length - 1;
@@ -127,7 +138,7 @@ export function applyRating(
       rec.ivlDays = EASY_GRADUATING_DAYS;
       rec.ivlMinutes = 0;
       rec.ease = STARTING_EASE;
-      rec.dueAt = now + rec.ivlDays * 24 * 60 * 60 * 1000;
+      rec.dueAt = dueAtDays(now, rec.ivlDays);
       rec.stepIdx = 0;
     }
     return rec;
@@ -148,13 +159,13 @@ export function applyRating(
     rec.ivlDays = nextDays;
     rec.ivlMinutes = 0;
     rec.status = nextDays >= MATURE_DAYS ? 'mature' : 'review';
-    rec.dueAt = now + nextDays * 24 * 60 * 60 * 1000;
+    rec.dueAt = dueAtDays(now, nextDays);
   } else if (rating === 'good') {
     const nextDays = Math.max(1, Math.round(rec.ivlDays * rec.ease));
     rec.ivlDays = nextDays;
     rec.ivlMinutes = 0;
     rec.status = nextDays >= MATURE_DAYS ? 'mature' : 'review';
-    rec.dueAt = now + nextDays * 24 * 60 * 60 * 1000;
+    rec.dueAt = dueAtDays(now, nextDays);
   } else if (rating === 'easy') {
     rec.ease = rec.ease + 0.15;
     const nextDays = Math.max(
@@ -164,7 +175,7 @@ export function applyRating(
     rec.ivlDays = nextDays;
     rec.ivlMinutes = 0;
     rec.status = nextDays >= MATURE_DAYS ? 'mature' : 'review';
-    rec.dueAt = now + nextDays * 24 * 60 * 60 * 1000;
+    rec.dueAt = dueAtDays(now, nextDays);
   }
 
   return rec;
