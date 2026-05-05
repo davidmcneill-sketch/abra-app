@@ -235,9 +235,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       else if (rec.status === 'mature') totals.mature += 1;
       else totals.review += 1;
 
-      // Count for "due" only graduated review/mature cards (not learning, since
-      // those live in the active session).
-      if (rec.status === 'review' || rec.status === 'mature') {
+      // Count for "due" review/mature/learning cards whose dueAt has passed
+      // (or is within tomorrow). Learning cards are included so cards stuck
+      // on short intervals can't disappear from the Review queue.
+      if (
+        rec.status === 'review' ||
+        rec.status === 'mature' ||
+        rec.status === 'learning'
+      ) {
         if (rec.dueAt <= now) reviewsDue += 1;
         else if (rec.dueAt <= endOfTomorrow) reviewsDueTomorrow += 1;
       }

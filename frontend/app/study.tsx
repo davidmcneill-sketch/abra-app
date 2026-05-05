@@ -77,13 +77,16 @@ export default function StudyScreen() {
       });
       return items;
     }
-    // Review mode: every due review/mature card across the whole index.
+    // Review mode: every due review/mature/learning card across the whole
+    // index whose dueAt has passed.
     const out: QueueItem[] = [];
     getCardIndex().forEach((entry, id) => {
       const rec = records[id];
       if (!rec || rec.suspended || rec.firstSeenAt === 0) return;
       if (
-        (rec.status === 'review' || rec.status === 'mature') &&
+        (rec.status === 'review' ||
+          rec.status === 'mature' ||
+          rec.status === 'learning') &&
         rec.dueAt <= now
       ) {
         out.push({ cardId: id, availableAt: now, isNewInSession: false });
