@@ -214,7 +214,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       d.setHours(23, 59, 59, 999);
       return d.getTime();
     })();
-    const endOfTomorrow = endOfToday + 24 * 3600 * 1000;
+    const endOfTomorrow = (() => {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      d.setHours(23, 59, 59, 999);
+      return d.getTime();
+    })();
 
     let reviewsDue = 0;
     let reviewsDueTomorrow = 0;
