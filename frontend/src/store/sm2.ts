@@ -42,7 +42,7 @@ export const GOOD_GRADUATING_DAYS = 1;
 function dueAtDays(now: number, daysAhead: number): number {
   const d = new Date(now);
   d.setDate(d.getDate() + daysAhead);
-  d.setHours(4, 0, 0, 0);
+  d.setHours(0, 0, 0, 0);
   return d.getTime();
 }
 
