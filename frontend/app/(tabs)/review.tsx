@@ -1,5 +1,5 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,7 +8,17 @@ import { colors, fonts, radius, spacing } from '../../src/theme';
 
 export default function ReviewTab() {
   const router = useRouter();
-  const { reviewsDue, reviewsDueTomorrow, streakCount, cardsToday } = useApp();
+  const { reviewsDue, reviewsDueTomorrow, streakCount, cardsToday, reloadFromStorage } = useApp();
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await reloadFromStorage();
+    } finally {
+      setRefreshing(false);
+    }
+  }, [reloadFromStorage]);
 
   const startReview = () => {
     if (reviewsDue === 0) return;
@@ -21,7 +31,20 @@ export default function ReviewTab() {
         <Text style={styles.brand}>Abra</Text>
       </View>
 
-      <View style={styles.body}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.terracotta}
+            colors={[colors.terracotta]}
+            testID="review-refresh"
+          />
+        }
+      >
+        <View style={styles.body}>
         {reviewsDue > 0 ? (
           <>
             <Pressable
@@ -74,7 +97,8 @@ export default function ReviewTab() {
             {cardsToday} {cardsToday === 1 ? 'card' : 'cards'} today
           </Text>
         </View>
-      </View>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -96,6 +120,10 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: spacing.lg,
     justifyContent: 'center',
+    minHeight: 480,
+  },
+  scroll: {
+    flexGrow: 1,
   },
   dueBlock: {
     paddingVertical: spacing.xl,

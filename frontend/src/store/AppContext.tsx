@@ -39,6 +39,10 @@ interface AppCtxValue {
   ensureRecord: (cardId: string) => SM2Record;
   toggleSuspend: (cardId: string) => Promise<void>;
   markLessonCompleteIfDone: (lessonId: string) => Promise<void>;
+  // Read-only refresh: re-read AsyncStorage into state. Does not mutate any
+  // SM-2 record, interval, ease factor, or completion flag — purely refreshes
+  // what the UI displays.
+  reloadFromStorage: () => Promise<void>;
 }
 
 const AppCtx = createContext<AppCtxValue | null>(null);
@@ -206,6 +210,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setCardsToday(0);
   }, []);
 
+  // Read-only refresh: pulls the latest SM-2 records (and streak metadata)
+  // from AsyncStorage and feeds them into state. Does NOT modify, recompute,
+  // or persist any record, interval, ease factor, or completion flag.
+  const reloadFromStorage = useCallback(async () => {
+    const recs = await Storage.getAllSM2();
+    setRecords(recs);
+    const streak = await Storage.getStreak();
+    setStreakCount(streak.count);
+    setCardsToday(streak.lastDay === todayKey() ? streak.cardsToday : 0);
+  }, []);
+
   // Derived counts.
   const { reviewsDue, reviewsDueTomorrow, totals } = useMemo(() => {
     const now = Date.now();
@@ -278,6 +293,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     ensureRecord,
     toggleSuspend,
     markLessonCompleteIfDone,
+    reloadFromStorage,
   };
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
