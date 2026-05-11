@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -12,6 +12,7 @@ export default function LearnTab() {
   const router = useRouter();
   const { introComplete, lessonComplete } = useApp();
   const ds = getDataset();
+  const [showLockMsg, setShowLockMsg] = useState(false);
 
   const introLessons = ds.intro.lessons;
   const firstIncompleteIdx = useMemo(
@@ -145,6 +146,29 @@ export default function LearnTab() {
                 })}
             </View>
           ))}
+
+        {/* Locked "All Categories" button — only while the intro is in
+            progress. Once intro is complete, the library renders inline
+            above and this button is hidden entirely. */}
+        {!introComplete && (
+          <>
+            <Pressable
+              onPress={() => setShowLockMsg(true)}
+              style={[styles.libraryBtn, styles.libraryBtnLocked]}
+              testID="all-categories"
+            >
+              <Ionicons name="lock-closed" size={18} color={colors.inkFaint} />
+              <Text style={[styles.libraryBtnLabel, styles.libraryBtnLabelLocked]}>
+                All Categories
+              </Text>
+            </Pressable>
+            {showLockMsg && (
+              <Text style={styles.lockMsg} testID="lock-message">
+                Complete all 16 lessons to unlock the full library.
+              </Text>
+            )}
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
