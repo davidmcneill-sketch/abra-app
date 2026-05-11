@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -12,8 +12,6 @@ export default function LearnTab() {
   const router = useRouter();
   const { introComplete, lessonComplete } = useApp();
   const ds = getDataset();
-  const [view, setView] = useState<'intro' | 'library'>('intro');
-  const [showLockMsg, setShowLockMsg] = useState(false);
 
   const introLessons = ds.intro.lessons;
   const firstIncompleteIdx = useMemo(
@@ -25,181 +23,128 @@ export default function LearnTab() {
     router.push({ pathname: '/study', params: { mode: 'learn', lessonId: lesson.id } });
   };
 
-  if (view === 'library' && introComplete) {
-    return <LibraryView onBack={() => setView('intro')} startLesson={startLesson} />;
-  }
-
   return (
     <SafeAreaView style={styles.container} edges={['top']} testID="learn-tab">
       <View style={styles.header}>
         <Text style={styles.title}>Learn</Text>
-        <Text style={styles.subtitle}>High Yield Introduction</Text>
+        <Text style={styles.subtitle}>
+          {introComplete ? 'All Categories' : 'High Yield Introduction'}
+        </Text>
       </View>
 
       <ScrollView
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
       >
-        {introLessons.map((lesson, idx) => {
-          const completed = !!lessonComplete[lesson.id];
-          const current = idx === firstIncompleteIdx;
-          const future = !completed && !current;
-          return (
-            <View
-              key={lesson.id}
-              style={[
-                styles.lessonCard,
-                future && styles.lessonFuture,
-              ]}
-              testID={`lesson-${lesson.id}`}
-            >
-              <View style={styles.lessonHeader}>
-                <Text style={styles.lessonNumber}>Lesson {lesson.number}</Text>
+        {/* Intro: 16 lesson cards OR a single completed summary card */}
+        {introComplete ? (
+          <View style={styles.lessonCard} testID="intro-summary">
+            <View style={styles.lessonHeader}>
+              <Text style={styles.lessonNumber}>Intro</Text>
+              <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
+            </View>
+            <Text style={styles.lessonTitle}>High Yield Introduction</Text>
+            <Text style={styles.lessonDesc}>16 lessons · Completed</Text>
+            <View style={styles.completedBadge}>
+              <Ionicons name="checkmark" size={14} color={colors.goodInk} />
+              <Text style={styles.completedLabel}>Completed</Text>
+            </View>
+          </View>
+        ) : (
+          introLessons.map((lesson, idx) => {
+            const completed = !!lessonComplete[lesson.id];
+            const current = idx === firstIncompleteIdx;
+            const future = !completed && !current;
+            return (
+              <View
+                key={lesson.id}
+                style={[
+                  styles.lessonCard,
+                  future && styles.lessonFuture,
+                ]}
+                testID={`lesson-${lesson.id}`}
+              >
+                <View style={styles.lessonHeader}>
+                  <Text style={styles.lessonNumber}>Lesson {lesson.number}</Text>
+                  {completed && (
+                    <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
+                  )}
+                </View>
+                <Text style={styles.lessonTitle}>{lesson.title}</Text>
+                <View style={styles.lessonMetaRow}>
+                  <Text style={styles.lessonMetaTag}>
+                    {lesson.type === 'provider' ? 'Provider' : 'Patient'}
+                  </Text>
+                  <Text style={styles.lessonMetaDot}>·</Text>
+                  <Text style={styles.lessonMeta}>{lesson.cards.length} cards</Text>
+                </View>
+                <Text style={styles.lessonDesc}>{lesson.description}</Text>
+                {current && (
+                  <Pressable
+                    onPress={() => startLesson(lesson)}
+                    style={styles.startBtn}
+                    testID={`start-${lesson.id}`}
+                  >
+                    <Text style={styles.startBtnLabel}>Start Lesson</Text>
+                    <Ionicons name="arrow-forward" size={14} color="#fff" />
+                  </Pressable>
+                )}
                 {completed && (
-                  <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
+                  <View style={styles.completedBadge} testID={`completed-${lesson.id}`}>
+                    <Ionicons name="checkmark" size={14} color={colors.goodInk} />
+                    <Text style={styles.completedLabel}>Completed</Text>
+                  </View>
                 )}
               </View>
-              <Text style={styles.lessonTitle}>{lesson.title}</Text>
-              <View style={styles.lessonMetaRow}>
-                <Text style={styles.lessonMetaTag}>
-                  {lesson.type === 'provider' ? 'Provider' : 'Patient'}
-                </Text>
-                <Text style={styles.lessonMetaDot}>·</Text>
-                <Text style={styles.lessonMeta}>{lesson.cards.length} cards</Text>
-              </View>
-              <Text style={styles.lessonDesc}>{lesson.description}</Text>
-              {current && (
-                <Pressable
-                  onPress={() => startLesson(lesson)}
-                  style={styles.startBtn}
-                  testID={`start-${lesson.id}`}
-                >
-                  <Text style={styles.startBtnLabel}>Start Lesson</Text>
-                  <Ionicons name="arrow-forward" size={14} color="#fff" />
-                </Pressable>
-              )}
-              {completed && (
-                <View style={styles.completedBadge} testID={`completed-${lesson.id}`}>
-                  <Ionicons name="checkmark" size={14} color={colors.goodInk} />
-                  <Text style={styles.completedLabel}>Completed</Text>
-                </View>
-              )}
-            </View>
-          );
-        })}
-
-        {/* All Categories button */}
-        <Pressable
-          onPress={() => {
-            if (introComplete) setView('library');
-            else setShowLockMsg(true);
-          }}
-          style={[
-            styles.libraryBtn,
-            !introComplete && styles.libraryBtnLocked,
-          ]}
-          testID="all-categories"
-        >
-          <Ionicons
-            name={introComplete ? 'library-outline' : 'lock-closed'}
-            size={18}
-            color={introComplete ? colors.terracotta : colors.inkFaint}
-          />
-          <Text style={[
-            styles.libraryBtnLabel,
-            !introComplete && styles.libraryBtnLabelLocked,
-          ]}>All Categories</Text>
-        </Pressable>
-        {showLockMsg && !introComplete && (
-          <Text style={styles.lockMsg} testID="lock-message">
-            Complete all 16 lessons to unlock the full library.
-          </Text>
+            );
+          })
         )}
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
 
-function LibraryView({ onBack, startLesson }: { onBack: () => void; startLesson: (l: Lesson) => void }) {
-  const { lessonComplete } = useApp();
-  const ds = getDataset();
-  return (
-    <SafeAreaView style={styles.container} edges={['top']} testID="library-view">
-      <View style={styles.header}>
-        <Pressable onPress={onBack} hitSlop={12} testID="library-back">
-          <Text style={styles.backLink}>← Back</Text>
-        </Pressable>
-        <Text style={styles.title}>All Categories</Text>
-      </View>
-      <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
-        {ds.library.categories.map((cat) => (
-          <View key={cat.id} style={styles.catBlock}>
-            <View style={styles.catHeader}>
-              <Text style={styles.catTitle}>{cat.title}</Text>
-              {cat.coming_soon && (
-                <Text style={styles.comingSoonBadge}>Coming Soon</Text>
-              )}
-            </View>
-            <Text style={styles.catDesc}>{cat.description}</Text>
-            {!cat.coming_soon &&
-              cat.sections.map((sec) => {
-                if (sec.coming_soon) {
-                  return (
-                    <View key={sec.id} style={styles.secCard}>
-                      <View style={styles.lessonHeader}>
-                        <Text style={styles.secTitle}>{sec.title}</Text>
-                        <Text style={styles.comingSoonBadge}>Coming Soon</Text>
+        {/* Library categories: only after intro is complete. */}
+        {introComplete &&
+          ds.library.categories.map((cat) => (
+            <View key={cat.id} style={styles.catBlock} testID={`cat-${cat.id}`}>
+              <View style={styles.catHeader}>
+                <Text style={styles.catTitle}>{cat.title}</Text>
+                {cat.coming_soon && (
+                  <Text style={styles.comingSoonBadge}>Coming Soon</Text>
+                )}
+              </View>
+              <Text style={styles.catDesc}>{cat.description}</Text>
+              {!cat.coming_soon &&
+                cat.sections.map((sec) => {
+                  if (sec.coming_soon) {
+                    return (
+                      <View key={sec.id} style={styles.secCard} testID={`sec-${sec.id}`}>
+                        <View style={styles.lessonHeader}>
+                          <Text style={styles.secTitle}>{sec.title}</Text>
+                          <Text style={styles.comingSoonBadge}>Coming Soon</Text>
+                        </View>
+                        <Text style={styles.lessonDesc}>{sec.description}</Text>
                       </View>
-                      <Text style={styles.lessonDesc}>{sec.description}</Text>
-                    </View>
+                    );
+                  }
+                  return (
+                    <Pressable
+                      key={sec.id}
+                      onPress={() => router.push(`/section/${sec.id}`)}
+                      style={styles.secCard}
+                      testID={`sec-${sec.id}`}
+                    >
+                      <View style={styles.secCardRow}>
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.secTitle}>{sec.title}</Text>
+                          <Text style={styles.libLessonMeta}>
+                            {sec.lessons.length} {sec.lessons.length === 1 ? 'lesson' : 'lessons'}
+                          </Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={18} color={colors.terracotta} />
+                      </View>
+                    </Pressable>
                   );
-                }
-                // Sequential unlock
-                let unlockUpTo = 0;
-                for (let i = 0; i < sec.lessons.length; i++) {
-                  if (lessonComplete[sec.lessons[i].id]) unlockUpTo = i + 1;
-                  else break;
-                }
-                return (
-                  <View key={sec.id} style={styles.secCard}>
-                    <Text style={styles.secTitle}>{sec.title}</Text>
-                    <Text style={styles.lessonDesc}>{sec.description}</Text>
-                    {sec.lessons.map((lesson, i) => {
-                      const completed = !!lessonComplete[lesson.id];
-                      const locked = i > unlockUpTo;
-                      const tappable = !locked && !completed;
-                      return (
-                        <Pressable
-                          key={lesson.id}
-                          onPress={() => tappable && startLesson(lesson)}
-                          style={[
-                            styles.libLessonRow,
-                            locked && styles.lessonFuture,
-                          ]}
-                          disabled={!tappable}
-                          testID={`lib-lesson-${lesson.id}`}
-                        >
-                          <View style={{ flex: 1 }}>
-                            <Text style={styles.libLessonTitle}>{lesson.title}</Text>
-                            <Text style={styles.libLessonMeta}>
-                              {lesson.cards.length} cards
-                            </Text>
-                          </View>
-                          {completed ? (
-                            <Ionicons name="checkmark-circle" size={18} color={colors.terracotta} />
-                          ) : locked ? (
-                            <Ionicons name="lock-closed" size={16} color={colors.inkFaint} />
-                          ) : (
-                            <Ionicons name="chevron-forward" size={16} color={colors.terracotta} />
-                          )}
-                        </Pressable>
-                      );
-                    })}
-                  </View>
-                );
-              })}
-          </View>
-        ))}
+                })}
+            </View>
+          ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -392,6 +337,11 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.divider,
+  },
+  secCardRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
   },
   secTitle: {
     fontFamily: fonts.semibold,
