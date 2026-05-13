@@ -37,9 +37,10 @@ const POLL_MS = 1000;
 
 export default function StudyScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ mode?: string; lessonId?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; lessonId?: string; onlyNew?: string }>();
   const mode = (params.mode as Mode) ?? 'review';
   const lessonId = params.lessonId;
+  const onlyNew = params.onlyNew === 'true';
 
   const {
     records,
@@ -58,10 +59,21 @@ export default function StudyScreen() {
     if (mode === 'learn' && lessonId) {
       const lesson = getLessonById(lessonId);
       if (!lesson) return [];
+      const items: QueueItem[] = [];
+      // "onlyNew" mode (used by the New-card badge flow on completed lessons):
+      // queue only the card IDs that have NO SM-2 record at all. Skip everything
+      // already in the user's queue regardless of due state.
+      if (onlyNew) {
+        lesson.cards.forEach((c) => {
+          if (!records[c.id]) {
+            items.push({ cardId: c.id, availableAt: now, isNewInSession: true });
+          }
+        });
+        return items;
+      }
       // For shared cards: skip card IDs that already have an SM-2 record (i.e.
       // already in the user's queue from a previous lesson). Treat as already
       // "seen" for completion purposes.
-      const items: QueueItem[] = [];
       lesson.cards.forEach((c) => {
         const existing = records[c.id];
         if (existing && !existing.suspended && existing.firstSeenAt > 0) {

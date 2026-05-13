@@ -10,9 +10,10 @@ import { Lesson } from '../../src/data/types';
 
 export default function LearnTab() {
   const router = useRouter();
-  const { introComplete, lessonComplete } = useApp();
+  const { introComplete, lessonComplete, lessonsWithNewCards, introHasNewCards } = useApp();
   const ds = getDataset();
   const [showLockMsg, setShowLockMsg] = useState(false);
+  const [expandedIntro, setExpandedIntro] = useState(false);
 
   const introLessons = ds.intro.lessons;
   const firstIncompleteIdx = useMemo(
@@ -22,6 +23,12 @@ export default function LearnTab() {
 
   const startLesson = (lesson: Lesson) => {
     router.push({ pathname: '/study', params: { mode: 'learn', lessonId: lesson.id } });
+  };
+  const startLessonOnlyNew = (lesson: Lesson) => {
+    router.push({
+      pathname: '/study',
+      params: { mode: 'learn', lessonId: lesson.id, onlyNew: 'true' },
+    });
   };
 
   return (
@@ -39,18 +46,94 @@ export default function LearnTab() {
       >
         {/* Intro: 16 lesson cards OR a single completed summary card */}
         {introComplete ? (
-          <View style={styles.lessonCard} testID="intro-summary">
-            <View style={styles.lessonHeader}>
-              <Text style={styles.lessonNumber}>Intro</Text>
-              <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
-            </View>
-            <Text style={styles.lessonTitle}>High Yield Introduction</Text>
-            <Text style={styles.lessonDesc}>16 lessons · Completed</Text>
-            <View style={styles.completedBadge}>
-              <Ionicons name="checkmark" size={14} color={colors.goodInk} />
-              <Text style={styles.completedLabel}>Completed</Text>
-            </View>
-          </View>
+          <>
+            {(() => {
+              const SummaryContainer: any = introHasNewCards ? Pressable : View;
+              const summaryProps = introHasNewCards
+                ? {
+                    onPress: () => setExpandedIntro((v) => !v),
+                    testID: 'intro-summary',
+                  }
+                : { testID: 'intro-summary' };
+              return (
+                <SummaryContainer style={styles.lessonCard} {...summaryProps}>
+                  <View style={styles.lessonHeader}>
+                    <Text style={styles.lessonNumber}>Intro</Text>
+                    <View style={styles.headerRightRow}>
+                      {introHasNewCards && (
+                        <View style={styles.newBadge} testID="intro-new-badge">
+                          <Text style={styles.newBadgeLabel}>New</Text>
+                        </View>
+                      )}
+                      <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
+                    </View>
+                  </View>
+                  <Text style={styles.lessonTitle}>High Yield Introduction</Text>
+                  <Text style={styles.lessonDesc}>16 lessons · Completed</Text>
+                  <View style={styles.completedBadge}>
+                    <Ionicons name="checkmark" size={14} color={colors.goodInk} />
+                    <Text style={styles.completedLabel}>Completed</Text>
+                  </View>
+                </SummaryContainer>
+              );
+            })()}
+
+            {/* Expanded individual intro lesson list — visible only when the
+                user has tapped the summary card AND new cards still exist
+                somewhere in the intro. Once introHasNewCards flips back to
+                false, this disappears regardless of expandedIntro state. */}
+            {expandedIntro && introHasNewCards &&
+              introLessons.map((lesson) => {
+                const completed = !!lessonComplete[lesson.id];
+                const hasNew = lessonsWithNewCards.has(lesson.id);
+                const Tappable: any = (completed && hasNew) ? Pressable : View;
+                const tappProps = (completed && hasNew)
+                  ? {
+                      onPress: () => startLessonOnlyNew(lesson),
+                      testID: `intro-expanded-${lesson.id}`,
+                    }
+                  : { testID: `intro-expanded-${lesson.id}` };
+                return (
+                  <Tappable
+                    key={lesson.id}
+                    style={[
+                      styles.lessonCard,
+                      !completed && styles.lessonFuture,
+                    ]}
+                    {...tappProps}
+                  >
+                    <View style={styles.lessonHeader}>
+                      <Text style={styles.lessonNumber}>Lesson {lesson.number}</Text>
+                      <View style={styles.headerRightRow}>
+                        {hasNew && (
+                          <View style={styles.newBadge} testID={`new-badge-${lesson.id}`}>
+                            <Text style={styles.newBadgeLabel}>New</Text>
+                          </View>
+                        )}
+                        {completed && (
+                          <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
+                        )}
+                      </View>
+                    </View>
+                    <Text style={styles.lessonTitle}>{lesson.title}</Text>
+                    <View style={styles.lessonMetaRow}>
+                      <Text style={styles.lessonMetaTag}>
+                        {lesson.type === 'provider' ? 'Provider' : 'Patient'}
+                      </Text>
+                      <Text style={styles.lessonMetaDot}>·</Text>
+                      <Text style={styles.lessonMeta}>{lesson.cards.length} cards</Text>
+                    </View>
+                    <Text style={styles.lessonDesc}>{lesson.description}</Text>
+                    {completed && (
+                      <View style={styles.completedBadge}>
+                        <Ionicons name="checkmark" size={14} color={colors.goodInk} />
+                        <Text style={styles.completedLabel}>Completed</Text>
+                      </View>
+                    )}
+                  </Tappable>
+                );
+              })}
+          </>
         ) : (
           introLessons.map((lesson, idx) => {
             const completed = !!lessonComplete[lesson.id];
@@ -210,6 +293,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.xs,
+  },
+  headerRightRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  newBadge: {
+    backgroundColor: colors.terracotta,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+  },
+  newBadgeLabel: {
+    fontFamily: fonts.semibold,
+    color: '#fff',
+    fontSize: 10,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
   },
   lessonNumber: {
     fontFamily: fonts.medium,

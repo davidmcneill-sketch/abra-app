@@ -12,7 +12,7 @@ export default function SectionScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id: string }>();
   const sectionId = params.id;
-  const { lessonComplete } = useApp();
+  const { lessonComplete, lessonsWithNewCards } = useApp();
   const ds = getDataset();
 
   const section: Section | null = useMemo(() => {
@@ -37,6 +37,13 @@ export default function SectionScreen() {
 
   const startLesson = (lesson: Lesson) => {
     router.push({ pathname: '/study', params: { mode: 'learn', lessonId: lesson.id } });
+  };
+
+  const startLessonOnlyNew = (lesson: Lesson) => {
+    router.push({
+      pathname: '/study',
+      params: { mode: 'learn', lessonId: lesson.id, onlyNew: 'true' },
+    });
   };
 
   const goBack = () => {
@@ -75,20 +82,35 @@ export default function SectionScreen() {
           const completed = !!lessonComplete[lesson.id];
           const current = !completed && idx === unlockUpTo;
           const locked = !completed && idx > unlockUpTo;
+          const hasNew = completed && lessonsWithNewCards.has(lesson.id);
+          // Body is tappable only when the lesson has new cards added since
+          // last completion. Otherwise completed lessons stay non-tappable
+          // and current/locked lessons keep their existing in-card CTAs.
+          const Container: any = hasNew ? Pressable : View;
+          const containerProps = hasNew
+            ? { onPress: () => startLessonOnlyNew(lesson), testID: `sec-lesson-${lesson.id}` }
+            : { testID: `sec-lesson-${lesson.id}` };
           return (
-            <View
+            <Container
               key={lesson.id}
               style={[
                 styles.lessonCard,
                 locked && styles.lessonFuture,
               ]}
-              testID={`sec-lesson-${lesson.id}`}
+              {...containerProps}
             >
               <View style={styles.lessonHeader}>
                 <Text style={styles.lessonNumber}>Lesson {idx + 1}</Text>
-                {completed && (
-                  <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
-                )}
+                <View style={styles.headerRightRow}>
+                  {hasNew && (
+                    <View style={styles.newBadge} testID={`new-badge-${lesson.id}`}>
+                      <Text style={styles.newBadgeLabel}>New</Text>
+                    </View>
+                  )}
+                  {completed && (
+                    <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
+                  )}
+                </View>
               </View>
               <Text style={styles.lessonTitle}>{lesson.title}</Text>
               <View style={styles.lessonMetaRow}>
@@ -117,7 +139,7 @@ export default function SectionScreen() {
                   <Text style={styles.completedLabel}>Completed</Text>
                 </View>
               )}
-            </View>
+            </Container>
           );
         })}
       </ScrollView>
@@ -167,6 +189,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.xs,
+  },
+  headerRightRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  newBadge: {
+    backgroundColor: colors.terracotta,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+  },
+  newBadgeLabel: {
+    fontFamily: fonts.semibold,
+    color: '#fff',
+    fontSize: 10,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
   },
   lessonNumber: {
     fontFamily: fonts.medium,

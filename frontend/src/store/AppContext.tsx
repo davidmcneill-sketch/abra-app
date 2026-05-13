@@ -26,6 +26,11 @@ interface AppCtxValue {
   reviewsDue: number;
   reviewsDueTomorrow: number;
   totals: ProgressTotals;
+  // Lessons that are marked complete but whose JSON definition has gained a
+  // card since the user last studied (the card has no SM-2 record yet).
+  lessonsWithNewCards: Set<string>;
+  // True when any of the 16 intro lessons has new cards.
+  introHasNewCards: boolean;
 
   // mutations:
   setProfile: (p: string) => Promise<void>;
@@ -271,6 +276,36 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return { reviewsDue, reviewsDueTomorrow, totals };
   }, [records]);
 
+  // Detect "new cards in a completed lesson": any card ID present in the
+  // current JSON definition that has no SM-2 record yet. Scans every lesson
+  // marked complete in AsyncStorage (intro + library). Runs on app start
+  // (when records/lessonComplete first load) and whenever those change so
+  // the badge clears as soon as the user introduces the new cards via the
+  // study session.
+  const { lessonsWithNewCards, introHasNewCards } = useMemo(() => {
+    const ds = getDataset();
+    const setLs = new Set<string>();
+    let introHas = false;
+
+    const scan = (lesson: Lesson, isIntro: boolean) => {
+      if (!lessonComplete[lesson.id]) return;
+      const hasNew = lesson.cards.some((c) => !records[c.id]);
+      if (hasNew) {
+        setLs.add(lesson.id);
+        if (isIntro) introHas = true;
+      }
+    };
+
+    ds.intro.lessons.forEach((l) => scan(l, true));
+    ds.library.categories.forEach((cat) =>
+      cat.sections.forEach((sec) =>
+        sec.lessons.forEach((l) => scan(l, false))
+      )
+    );
+
+    return { lessonsWithNewCards: setLs, introHasNewCards: introHas };
+  }, [records, lessonComplete]);
+
   const value: AppCtxValue = {
     ready,
     records,
@@ -284,6 +319,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     reviewsDue,
     reviewsDueTomorrow,
     totals,
+    lessonsWithNewCards,
+    introHasNewCards,
     setProfile,
     finishOnboarding,
     finishTutorial,
