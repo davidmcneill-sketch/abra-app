@@ -33,7 +33,7 @@
             "english": "Good morning / Good afternoon",
             "spanish": "Buenos días / Buenas tardes",
             "pronunciation": "BWEH-nohs · DEE-ahs / BWEH-nahs · TAR-dehs",
-            "tip": "Días until noon, tardes until dark",
+            "tip": "The -os/-as ending matches the noun's gender — días (masculine) → buenos; tardes (feminine) → buenas.",
             "what_you_hear": null
           },
           {
@@ -42,7 +42,7 @@
             "english": "Nice to meet you",
             "spanish": "Mucho gusto",
             "pronunciation": "MOO-choh · GOOS-toh",
-            "tip": "Warm and natural right after introducing yourself",
+            "tip": "\"Mucho\" means \"much/a lot.\" You'll see it constantly: mucho dolor, mucho tiempo, mucho gusto",
             "what_you_hear": null
           },
           {
@@ -51,12 +51,24 @@
             "english": "How are you?",
             "spanish": "¿Cómo está?",
             "pronunciation": "KOH-moh · ehs-TAH",
-            "tip": "Always formal — never estás with patients",
+            "tip": "Always formal \"está\" — never \"estás\" with patients",
             "what_you_hear": [
-              { "spanish": "Bien", "english": "Fine" },
-              { "spanish": "Bien, gracias", "english": "Fine, thank you" },
-              { "spanish": "Más o menos", "english": "So-so" },
-              { "spanish": "Un poco nervioso/a", "english": "A little nervous" }
+              {
+                "spanish": "Bien",
+                "english": "Fine"
+              },
+              {
+                "spanish": "Bien, gracias",
+                "english": "Fine, thank you"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "So-so"
+              },
+              {
+                "spanish": "Un poco nervioso/a",
+                "english": "A little nervous"
+              }
             ]
           },
           {
@@ -65,7 +77,7 @@
             "english": "Follow me, please",
             "spanish": "Sígame, por favor",
             "pronunciation": "SEE-gah-meh · por · fah-VOR",
-            "tip": "Use when walking the patient back from the waiting room",
+            "tip": "Command form of \"seguir\" (to follow). The -me at the end means \"me\" — \"follow me.\" Same -me pattern as permítame (allow me) and examinarme.",
             "what_you_hear": null
           },
           {
@@ -74,7 +86,7 @@
             "english": "Please sit down",
             "spanish": "Por favor, siéntese",
             "pronunciation": "por · fah-VOR · SYEN-teh-seh",
-            "tip": "Gesture toward the chair while saying it",
+            "tip": "The -se makes this reflexive — the patient sits themselves down. Many commands work this way: siéntese (sit), relájese (relax), levántese (stand up)",
             "what_you_hear": null
           }
         ]
@@ -93,7 +105,7 @@
             "english": "Hello",
             "spanish": "Hola",
             "pronunciation": "OH-lah",
-            "tip": "Standard return greeting",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -111,7 +123,7 @@
             "english": "Thank you",
             "spanish": "Gracias",
             "pronunciation": "GRAH-syahs",
-            "tip": "Often said while sitting down or after you hold the door",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -129,7 +141,7 @@
             "english": "See you later / Goodbye",
             "spanish": "Hasta luego / Adiós",
             "pronunciation": "AHS-tah · LWEH-goh / ah-DYOHS",
-            "tip": "Hasta luego is warmer; adiós is neutral",
+            "tip": "\"Hasta\" means \"until.\" Hasta luego = until later. You'll also hear hasta mañana (until tomorrow) and hasta pronto (until soon).",
             "what_you_hear": null
           }
         ]
@@ -166,7 +178,7 @@
             "english": "I am a dental student",
             "spanish": "Soy estudiante de odontología",
             "pronunciation": "soy · ehs-too-DYAN-teh · deh · oh-don-toh-loh-HEE-ah",
-            "tip": "Patients respond well to it — often warmer than they would to a full provider",
+            "tip": "The -o ending on verbs signals \"I\" (first person). Hablo = I speak. This holds for most verbs: entiendo (I understand), puedo (I can), tengo (I have)",
             "what_you_hear": null
           },
           {
@@ -175,7 +187,7 @@
             "english": "I speak a little Spanish",
             "spanish": "Hablo un poco de español",
             "pronunciation": "AH-bloh · oon · POH-koh · deh · ehs-pah-NYOL",
-            "tip": "Sets honest expectations — patients appreciate the effort",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -184,7 +196,7 @@
             "english": "I don't speak Spanish well",
             "spanish": "No hablo español bien",
             "pronunciation": "noh · AH-bloh · ehs-pah-NYOL · byen",
-            "tip": "Pair with the phrase above for warmth",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -193,13 +205,28 @@
             "english": "Do you speak English?",
             "spanish": "¿Habla inglés?",
             "pronunciation": "AH-blah · een-GLEHS",
-            "tip": "Ask early, before you need to know",
+            "tip": "Same verb as hablo but with an -a ending = you (formal). Hablo = I speak; habla = you speak.",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "No", "english": "No" },
-              { "spanish": "Un poco", "english": "A little" },
-              { "spanish": "Muy poco", "english": "Very little" },
-              { "spanish": "No mucho", "english": "Not much" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Un poco",
+                "english": "A little"
+              },
+              {
+                "spanish": "Muy poco",
+                "english": "Very little"
+              },
+              {
+                "spanish": "No mucho",
+                "english": "Not much"
+              }
             ]
           }
         ]
@@ -218,7 +245,7 @@
             "english": "Yes",
             "spanish": "Sí",
             "pronunciation": "see",
-            "tip": "The clearest yes — proceed",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -227,7 +254,7 @@
             "english": "No",
             "spanish": "No",
             "pronunciation": "noh",
-            "tip": "The clearest no — stop and clarify before continuing",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -245,7 +272,7 @@
             "english": "So-so / Kind of",
             "spanish": "Más o menos",
             "pronunciation": "mahs · oh · MEH-nohs",
-            "tip": "A soft no — patient is uncomfortable but not stopping you",
+            "tip": "Literally \"more or less.\" Más (more) and menos (less)",
             "what_you_hear": null
           },
           {
@@ -254,7 +281,7 @@
             "english": "Okay / Agreed",
             "spanish": "De acuerdo",
             "pronunciation": "deh · ah-KWER-doh",
-            "tip": "Active consent — patient is on board with what you proposed",
+            "tip": "Literally \"in agreement.\" Root word acuerdo = agreement. Used exactly like \"okay\" in English",
             "what_you_hear": null
           }
         ]
@@ -273,13 +300,28 @@
             "english": "Do you understand?",
             "spanish": "¿Entiende?",
             "pronunciation": "en-TYEN-deh",
-            "tip": "Short, clear — use often, not just at the end",
+            "tip": "",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "No", "english": "No" },
-              { "spanish": "No entiendo", "english": "I don't understand" },
-              { "spanish": "Más o menos", "english": "Sort of" },
-              { "spanish": "Repita, por favor", "english": "Repeat, please" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "No entiendo",
+                "english": "I don't understand"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "Sort of"
+              },
+              {
+                "spanish": "Repita, por favor",
+                "english": "Repeat, please"
+              }
             ]
           },
           {
@@ -315,7 +357,7 @@
             "english": "Let me / Allow me",
             "spanish": "Permítame",
             "pronunciation": "per-MEE-tah-meh",
-            "tip": "Useful before reaching across or adjusting position",
+            "tip": "The -me means \"me\" — \"permit me.\" Same -me pattern as sígame (follow me) and examinarme",
             "what_you_hear": null
           }
         ]
@@ -329,21 +371,12 @@
         "description": "The signals that the patient needs you to slow down or repeat.",
         "cards": [
           {
-            "id": "i_06_001",
-            "type": "patient_response",
-            "english": "Pardon?",
-            "spanish": "¿Mande?",
-            "pronunciation": "MAHN-deh",
-            "tip": "Mexican what — won't be in most textbooks, will be in nearly every visit",
-            "what_you_hear": null
-          },
-          {
             "id": "i_06_002",
             "type": "patient_response",
             "english": "What?",
             "spanish": "¿Qué? / ¿Cómo?",
             "pronunciation": "keh / KOH-moh",
-            "tip": "Less formal than mande — same meaning",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -352,7 +385,7 @@
             "english": "I don't understand",
             "spanish": "No entiendo",
             "pronunciation": "noh · en-TYEN-doh",
-            "tip": "Stop, slow down, get the interpreter",
+            "tip": "I understand (-o = first person). Compare to \"entiende\" (you understand).",
             "what_you_hear": null
           },
           {
@@ -361,16 +394,43 @@
             "english": "I don't speak English",
             "spanish": "No hablo inglés",
             "pronunciation": "noh · AH-bloh · een-GLEHS",
-            "tip": "Often said early, sometimes apologetically",
+            "tip": "",
             "what_you_hear": null
           },
           {
             "id": "i_06_005",
             "type": "patient_response",
-            "english": "Excuse me / Sorry",
-            "spanish": "Disculpe",
+            "english": "Sorry? (formal / informal)",
+            "spanish": "Disculpe / Disculpa",
             "pronunciation": "dees-KOOL-peh",
-            "tip": "Patient interrupting politely — listen for what follows",
+            "tip": "Patient interrupting politely",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_006",
+            "type": "patient_response",
+            "english": "Can you repeat it for me?",
+            "spanish": "¿Me lo puedes repetir?",
+            "pronunciation": "meh · loh · PWEH-dehs · reh-peh-TEER",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_007",
+            "type": "patient_response",
+            "english": "I didn't understand what you said",
+            "spanish": "No entendí lo que dijiste",
+            "pronunciation": "noh · en-ten-DEE · loh · keh · dee-HEES-teh",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_06_008",
+            "type": "patient_response",
+            "english": "What did you say?",
+            "spanish": "¿Qué dijiste?",
+            "pronunciation": "keh · dee-HEES-teh",
+            "tip": "",
             "what_you_hear": null
           }
         ]
@@ -389,7 +449,7 @@
             "english": "Thank you",
             "spanish": "Gracias",
             "pronunciation": "GRAH-syahs",
-            "tip": "Use after every cooperative moment, not just at the end",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -407,7 +467,7 @@
             "english": "You're welcome",
             "spanish": "De nada",
             "pronunciation": "deh · NAH-dah",
-            "tip": "The natural response to gracias",
+            "tip": "Literally \"of nothing.\" The standard response to gracias.",
             "what_you_hear": null
           },
           {
@@ -416,7 +476,7 @@
             "english": "I'm sorry",
             "spanish": "Lo siento",
             "pronunciation": "loh · SYEN-toh",
-            "tip": "For discomfort, delays, or bad news",
+            "tip": "\"Siento\" comes from sentir (to feel) — literally \"I feel it.\"",
             "what_you_hear": null
           },
           {
@@ -425,7 +485,7 @@
             "english": "Yes / No",
             "spanish": "Sí / No",
             "pronunciation": "see / noh",
-            "tip": "Note the accent on sí — without it, si means if",
+            "tip": "Note the accent on \"sí\" — without it, \"si\" means \"if\"",
             "what_you_hear": null
           }
         ]
@@ -444,7 +504,7 @@
             "english": "It hurts",
             "spanish": "Me duele",
             "pronunciation": "meh · DWEH-leh",
-            "tip": "General — acknowledge it, may not require stopping",
+            "tip": "\"Me\" = to me; \"duele\" = it hurts (third person). Spanish says \"it hurts to me\" rather than \"I hurt.\" Same object-pronoun logic as -le: le duele = it hurts to you.",
             "what_you_hear": null
           },
           {
@@ -453,7 +513,7 @@
             "english": "It's hurting right now",
             "spanish": "Me está doliendo",
             "pronunciation": "meh · ehs-TAH · doh-LYEN-doh",
-            "tip": "Present progressive — they're hurting in this moment. Stop and check",
+            "tip": "\"Está + verb ending in -ando/-iendo\" = is ___-ing (present progressive). Está doliendo = is hurting right now.",
             "what_you_hear": null
           },
           {
@@ -462,7 +522,7 @@
             "english": "Ow!",
             "spanish": "¡Ay!",
             "pronunciation": "eye",
-            "tip": "Reflexive — pause, check in, then decide",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -489,7 +549,7 @@
             "english": "A little",
             "spanish": "Un poco / Poquito",
             "pronunciation": "oon · POH-koh / poh-KEE-toh",
-            "tip": "Tolerable but worth noting",
+            "tip": "The -ito suffix makes things smaller or softer. Poco → poquito.",
             "what_you_hear": null
           }
         ]
@@ -508,7 +568,7 @@
             "english": "Raise your hand if it hurts",
             "spanish": "Levante la mano si le duele",
             "pronunciation": "leh-BAN-teh · lah · MAH-noh · see · leh · DWEH-leh",
-            "tip": "Establish at the start of every appointment",
+            "tip": "\"Levante\" is the usted command of \"levantar\" (-ar verb). For formal commands, -ar verbs swap their ending for -e. Most chairside commands follow this rule.",
             "what_you_hear": null
           },
           {
@@ -519,10 +579,22 @@
             "pronunciation": "ehs-TAH · byen",
             "tip": "Quick check — use often, not just when something seems wrong",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "Sí, estoy bien", "english": "Yes, I'm fine" },
-              { "spanish": "Más o menos", "english": "So-so" },
-              { "spanish": "No", "english": "No" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "Sí, estoy bien",
+                "english": "Yes, I'm fine"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "So-so"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              }
             ]
           },
           {
@@ -533,10 +605,22 @@
             "pronunciation": "leh · DWEH-leh",
             "tip": "Direct check — expect sí, no, or un poco",
             "what_you_hear": [
-              { "spanish": "Sí, me duele", "english": "Yes, it hurts" },
-              { "spanish": "No", "english": "No" },
-              { "spanish": "Un poco", "english": "A little" },
-              { "spanish": "Solo presión", "english": "Just pressure" }
+              {
+                "spanish": "Sí, me duele",
+                "english": "Yes, it hurts"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Un poco",
+                "english": "A little"
+              },
+              {
+                "spanish": "Solo presión",
+                "english": "Just pressure"
+              }
             ]
           },
           {
@@ -545,7 +629,7 @@
             "english": "This doesn't hurt",
             "spanish": "Esto no duele",
             "pronunciation": "EHS-toh · noh · DWEH-leh",
-            "tip": "Proactive reassurance before something benign — a probe, a mirror, a radiograph",
+            "tip": "Proactive reassurance before something benign such as a probe/mirror",
             "what_you_hear": null
           },
           {
@@ -556,10 +640,22 @@
             "pronunciation": "neh-seh-SEE-tah · oon · dehs-KAN-soh",
             "tip": "Offer proactively, especially for long procedures",
             "what_you_hear": [
-              { "spanish": "Sí, por favor", "english": "Yes, please" },
-              { "spanish": "No, gracias", "english": "No, thank you" },
-              { "spanish": "Un momento", "english": "One moment" },
-              { "spanish": "Sí, un poco", "english": "Yes, a little" }
+              {
+                "spanish": "Sí, por favor",
+                "english": "Yes, please"
+              },
+              {
+                "spanish": "No, gracias",
+                "english": "No, thank you"
+              },
+              {
+                "spanish": "Un momento",
+                "english": "One moment"
+              },
+              {
+                "spanish": "Sí, un poco",
+                "english": "Yes, a little"
+              }
             ]
           },
           {
@@ -570,10 +666,22 @@
             "pronunciation": "KYEH-reh · kon-tee-NWAR",
             "tip": "After a pause — re-establish consent before resuming",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "Sí, continúe", "english": "Yes, continue" },
-              { "spanish": "No, espere", "english": "No, wait" },
-              { "spanish": "Un momento más", "english": "One more moment" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "Sí, continúe",
+                "english": "Yes, continue"
+              },
+              {
+                "spanish": "No, espere",
+                "english": "No, wait"
+              },
+              {
+                "spanish": "Un momento más",
+                "english": "One more moment"
+              }
             ]
           },
           {
@@ -591,7 +699,7 @@
             "english": "You can rest now",
             "spanish": "Puede descansar",
             "pronunciation": "PWEH-deh · dehs-kan-SAR",
-            "tip": "Pairs with Do you need a break — gives permission",
+            "tip": "Pairs with \"Do you need a break?\" — gives permission",
             "what_you_hear": null
           }
         ]
@@ -610,7 +718,7 @@
             "english": "Stop",
             "spanish": "Pare",
             "pronunciation": "PAH-reh",
-            "tip": "Direct command — stop immediately, don't ask why first",
+            "tip": "-ar verbs use an -e ending for commands: parar → pare, esperar → espere, levantar → levante.",
             "what_you_hear": null
           },
           {
@@ -619,7 +727,7 @@
             "english": "Wait",
             "spanish": "Espere",
             "pronunciation": "ehs-PEH-reh",
-            "tip": "Slightly softer than pare — pause and check in",
+            "tip": "-ar verbs use an -e ending for commands: parar → pare, esperar → espere, levantar → levante.",
             "what_you_hear": null
           },
           {
@@ -635,8 +743,8 @@
             "id": "i_10_004",
             "type": "patient_response",
             "english": "I can't anymore",
-            "spanish": "Ya no puedo",
-            "pronunciation": "yah · noh · PWEH-doh",
+            "spanish": "No puedo más",
+            "pronunciation": "noh · PWEH-doh · mahs",
             "tip": "Stronger — they were managing, but no longer",
             "what_you_hear": null
           },
@@ -646,7 +754,7 @@
             "english": "I'm scared",
             "spanish": "Tengo miedo",
             "pronunciation": "TEN-goh · MYEH-doh",
-            "tip": "Not pain — fear. Different response: reassure first, then offer a break",
+            "tip": "I have (from tener). Spanish expresses many emotions as things you \"have\": tengo miedo (I have fear), tengo dolor (I have pain), tengo náuseas (I have nausea).",
             "what_you_hear": null
           }
         ]
@@ -665,7 +773,7 @@
             "english": "Open (your mouth)",
             "spanish": "Abra (la boca)",
             "pronunciation": "AH-brah · lah · BOH-kah",
-            "tip": "La boca is optional — context makes it clear",
+            "tip": "-ir verbs (abrir) and -er verbs (morder) use -a for commands",
             "what_you_hear": null
           },
           {
@@ -674,7 +782,7 @@
             "english": "Close",
             "spanish": "Cierre",
             "pronunciation": "SYEH-rreh",
-            "tip": "Short, single word — easy to deliver crisply",
+            "tip": "Stem-change: cerrar (e→ie) → cierre",
             "what_you_hear": null
           },
           {
@@ -683,16 +791,16 @@
             "english": "Bite",
             "spanish": "Muerda",
             "pronunciation": "MWER-dah",
-            "tip": "For checking occlusion or holding gauze",
+            "tip": "Stem-change: morder (o→ue) → muerda",
             "what_you_hear": null
           },
           {
             "id": "i_11_004",
             "type": "provider",
-            "english": "More / Wider",
-            "spanish": "Más / Más abierto",
-            "pronunciation": "mahs / mahs · ah-BYER-toh",
-            "tip": "Stack with abra: Abra más",
+            "english": "More / bigger",
+            "spanish": "Más / Más grande",
+            "pronunciation": "mahs / mahs · GRAN-deh",
+            "tip": "Stack with \"abra\": \"Abra más\"",
             "what_you_hear": null
           },
           {
@@ -710,7 +818,7 @@
             "english": "Gently",
             "spanish": "Suavemente",
             "pronunciation": "swah-veh-MEN-teh",
-            "tip": "Pair with bite or rinse: Muerda suavemente",
+            "tip": "The -mente suffix = -ly in English. Suave (soft) → suavemente (softly/gently).",
             "what_you_hear": null
           }
         ]
@@ -718,11 +826,20 @@
       {
         "id": "lesson_12",
         "number": 12,
-        "title": "Position the Head",
+        "title": "Get Them Into Position",
         "type": "provider",
         "free": true,
-        "description": "Moving the patient where the light needs them.",
+        "description": "Getting the patient and the chair where the light needs them.",
         "cards": [
+          {
+            "id": "i_12_007",
+            "type": "provider",
+            "english": "I'm going to lean you back",
+            "spanish": "Voy a reclinarlo",
+            "pronunciation": "loh / lah · boy · ah · rreh-klee-NAR",
+            "tip": "Lo / la can attach to the infinitive or go before the verb — both are correct: \"lo voy a reclinar\" = \"voy a reclinarlo.\"",
+            "what_you_hear": null
+          },
           {
             "id": "i_12_001",
             "type": "provider",
@@ -738,7 +855,7 @@
             "english": "Turn toward me",
             "spanish": "Gire hacia mí",
             "pronunciation": "HEE-reh · AH-syah · MEE",
-            "tip": "More specific than voltee — used when you need them facing you",
+            "tip": "More specific than \"voltee\" — used when you need them facing you",
             "what_you_hear": null
           },
           {
@@ -751,12 +868,30 @@
             "what_you_hear": null
           },
           {
+            "id": "i_12_008",
+            "type": "provider",
+            "english": "To the right",
+            "spanish": "A la derecha",
+            "pronunciation": "ah · lah · deh-REH-chah",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_009",
+            "type": "provider",
+            "english": "To the left",
+            "spanish": "A la izquierda",
+            "pronunciation": "ah · lah · ees-KYER-dah",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
             "id": "i_12_004",
             "type": "provider",
             "english": "Up / Down",
             "spanish": "Arriba / Abajo",
             "pronunciation": "ah-RREE-bah / ah-BAH-hoh",
-            "tip": "For chin position: Mentón arriba",
+            "tip": "For chin position: \"Mentón arriba\"",
             "what_you_hear": null
           },
           {
@@ -765,7 +900,7 @@
             "english": "Here",
             "spanish": "Aquí",
             "pronunciation": "ah-KEE",
-            "tip": "Paired with pointing — Mire aquí",
+            "tip": "Paired with pointing — \"Mire aquí\"",
             "what_you_hear": null
           },
           {
@@ -815,6 +950,24 @@
             "what_you_hear": null
           },
           {
+            "id": "i_13_008",
+            "type": "provider",
+            "english": "You'll feel air",
+            "spanish": "Va a sentir aire",
+            "pronunciation": "bah · ah · sen-TEER · AY-reh",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_13_009",
+            "type": "provider",
+            "english": "You'll feel a pinch",
+            "spanish": "Va a sentir un pinchazo",
+            "pronunciation": "bah · ah · sen-TEER · oon · peen-CHAH-soh",
+            "tip": "Use to give warning before an injection",
+            "what_you_hear": null
+          },
+          {
             "id": "i_13_004",
             "type": "provider",
             "english": "This might make some noise",
@@ -829,7 +982,7 @@
             "english": "That part's over",
             "spanish": "Ya pasó",
             "pronunciation": "yah · pah-SOH",
-            "tip": "Closure — patient knows to relax",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -840,10 +993,22 @@
             "pronunciation": "leh · DWEH-leh · MOO-choh",
             "tip": "Follow-up after a flinch",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "No", "english": "No" },
-              { "spanish": "Un poco", "english": "A little" },
-              { "spanish": "Sí, mucho", "english": "Yes, a lot" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Un poco",
+                "english": "A little"
+              },
+              {
+                "spanish": "Sí, mucho",
+                "english": "Yes, a lot"
+              }
             ]
           },
           {
@@ -852,12 +1017,24 @@
             "english": "Is the pain sharp?",
             "spanish": "¿Es punzante el dolor?",
             "pronunciation": "ehs · poon-SAN-teh · el · doh-LOR",
-            "tip": "Quality check — distinguishes nerve from pressure",
+            "tip": "Distinguishes nerve from pressure",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "No", "english": "No" },
-              { "spanish": "Es presión", "english": "It's pressure" },
-              { "spanish": "No sé", "english": "I don't know" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "Es presión",
+                "english": "It's pressure"
+              },
+              {
+                "spanish": "No sé",
+                "english": "I don't know"
+              }
             ]
           }
         ]
@@ -878,10 +1055,22 @@
             "pronunciation": "LEES-toh / LEES-tah",
             "tip": "-o for men, -a for women",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "Sí, listo/a", "english": "Yes, ready" },
-              { "spanish": "Un momento", "english": "One moment" },
-              { "spanish": "No, espere", "english": "No, wait" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "Sí, listo/a",
+                "english": "Yes, ready"
+              },
+              {
+                "spanish": "Un momento",
+                "english": "One moment"
+              },
+              {
+                "spanish": "No, espere",
+                "english": "No, wait"
+              }
             ]
           },
           {
@@ -890,13 +1079,28 @@
             "english": "Do you understand?",
             "spanish": "¿Entiende?",
             "pronunciation": "en-TYEN-deh",
-            "tip": "Mid-procedure check — use as often as you need to, not just at transitions",
+            "tip": "",
             "what_you_hear": [
-              { "spanish": "Sí", "english": "Yes" },
-              { "spanish": "No", "english": "No" },
-              { "spanish": "No entiendo", "english": "I don't understand" },
-              { "spanish": "Más o menos", "english": "Sort of" },
-              { "spanish": "Repita, por favor", "english": "Repeat, please" }
+              {
+                "spanish": "Sí",
+                "english": "Yes"
+              },
+              {
+                "spanish": "No",
+                "english": "No"
+              },
+              {
+                "spanish": "No entiendo",
+                "english": "I don't understand"
+              },
+              {
+                "spanish": "Más o menos",
+                "english": "Sort of"
+              },
+              {
+                "spanish": "Repita, por favor",
+                "english": "Repeat, please"
+              }
             ]
           },
           {
@@ -932,7 +1136,7 @@
             "english": "Wait",
             "spanish": "Espere",
             "pronunciation": "ehs-PEH-reh",
-            "tip": "Hold position — useful between steps",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -941,7 +1145,7 @@
             "english": "Again",
             "spanish": "Otra vez",
             "pronunciation": "OH-trah · behs",
-            "tip": "Enjuague otra vez — rinse again",
+            "tip": "\"Vez\" = time/instance (not clock time). Otra vez = another time = again. A veces = sometimes. Una vez = once.",
             "what_you_hear": null
           },
           {
@@ -950,7 +1154,16 @@
             "english": "I'll be right back",
             "spanish": "Ya regreso",
             "pronunciation": "yah · rreh-GREH-soh",
-            "tip": "Critical when stepping out — patients otherwise wonder if you've forgotten them",
+            "tip": "\"Ya\" here softens the statement — closer to \"I'll be right back\" than a strict future tense. Spanish uses ya this way constantly to signal immediacy.",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_009",
+            "type": "provider",
+            "english": "I'm going to get my professor",
+            "spanish": "Voy a llamar a mi profesor",
+            "pronunciation": "VOY · ah · yah-MAR · ah · mee · proh-feh-SOR",
+            "tip": "",
             "what_you_hear": null
           }
         ]
@@ -969,7 +1182,7 @@
             "english": "Will it hurt?",
             "spanish": "¿Va a doler?",
             "pronunciation": "bah · ah · doh-LER",
-            "tip": "The most common question — answer honestly but reassuringly",
+            "tip": "\"Va a\" from the patient's side now — is it going to hurt? Same frame you use (voy a, va a), just aimed at you.",
             "what_you_hear": null
           },
           {
@@ -987,7 +1200,7 @@
             "english": "Can I go to the bathroom?",
             "spanish": "¿Puedo ir al baño?",
             "pronunciation": "PWEH-doh · eer · al · BAH-nyoh",
-            "tip": "Pause anything reversible and let them go",
+            "tip": "\"Al\" = a + el contracted. Spanish always contracts \"a + el\" to \"al\": al baño (to the bathroom), al dentista (to the dentist).",
             "what_you_hear": null
           },
           {
@@ -996,7 +1209,7 @@
             "english": "It's okay",
             "spanish": "Está bien",
             "pronunciation": "ehs-TAH · byen",
-            "tip": "Patient consent or I'm fine — proceed",
+            "tip": "Patient consent or \"I'm fine\" — proceed",
             "what_you_hear": null
           }
         ]
@@ -1024,7 +1237,7 @@
             "english": "Very good",
             "spanish": "Muy bien",
             "pronunciation": "mooy · byen",
-            "tip": "Short version — use after specific cooperative moments",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -1042,7 +1255,7 @@
             "english": "Don't worry",
             "spanish": "No se preocupe",
             "pronunciation": "noh · seh · preh-oh-KOO-peh",
-            "tip": "Reassurance — pair with what you're about to do next",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -1051,7 +1264,7 @@
             "english": "Almost done",
             "spanish": "Casi terminamos",
             "pronunciation": "KAH-see · tehr-mee-NAH-mohs",
-            "tip": "One of the most useful phrases in the chair",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -1060,7 +1273,16 @@
             "english": "We're finished",
             "spanish": "Terminamos",
             "pronunciation": "tehr-mee-NAH-mohs",
-            "tip": "Clean signal that the procedure is over",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_16_008",
+            "type": "provider",
+            "english": "This is my phone number",
+            "spanish": "Este es mi numero de telefono",
+            "pronunciation": "EHS-teh · ehs · mee · NOO-meh-roh · deh · teh-LEH-foh-noh",
+            "tip": "",
             "what_you_hear": null
           },
           {
@@ -1069,12 +1291,24 @@
             "english": "See you later / Goodbye",
             "spanish": "Hasta luego / Adiós",
             "pronunciation": "AHS-tah · LWEH-goh / ah-DYOHS",
-            "tip": "Hasta luego is warmer; adiós is neutral",
+            "tip": "\"Hasta luego\" is warmer; \"adiós\" is neutral",
             "what_you_hear": [
-              { "spanish": "Hasta luego", "english": "See you later" },
-              { "spanish": "Adiós", "english": "Goodbye" },
-              { "spanish": "Gracias", "english": "Thank you" },
-              { "spanish": "Que tenga buen día", "english": "Have a good day" }
+              {
+                "spanish": "Hasta luego",
+                "english": "See you later"
+              },
+              {
+                "spanish": "Adiós",
+                "english": "Goodbye"
+              },
+              {
+                "spanish": "Gracias",
+                "english": "Thank you"
+              },
+              {
+                "spanish": "Que tenga buen día",
+                "english": "Have a good day"
+              }
             ]
           }
         ]
@@ -1277,7 +1511,7 @@
           {
             "id": "sec_intraoral_exam",
             "title": "Intraoral Exam",
-            "description": "The full intraoral exam, from the opening look to the post-exam plan.",
+            "description": "The full intraoral exam, from the opening look to the post-exam plan. Builds on the High Yield Introduction.",
             "free": false,
             "coming_soon": false,
             "lessons": [
@@ -1351,10 +1585,22 @@
                     "pronunciation": "leh · DWEH-leh · ah-KEE",
                     "tip": "Pair with pointing or pressing",
                     "what_you_hear": [
-                      { "spanish": "Sí", "english": "Yes" },
-                      { "spanish": "No", "english": "No" },
-                      { "spanish": "Un poco", "english": "A little" },
-                      { "spanish": "Más arriba / abajo", "english": "Higher / lower" }
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "Más arriba / abajo",
+                        "english": "Higher / lower"
+                      }
                     ]
                   },
                   {
@@ -1382,7 +1628,7 @@
                     "english": "I'm going to feel your...",
                     "spanish": "Voy a palpar su...",
                     "pronunciation": "boy · ah · pal-PAR · soo",
-                    "tip": "Voy a palpar su cuello — neck palpation",
+                    "tip": "\"Voy a palpar su cuello\" — neck palpation",
                     "what_you_hear": null
                   },
                   {
@@ -1391,7 +1637,7 @@
                     "english": "I'm going to check your...",
                     "spanish": "Voy a revisar su...",
                     "pronunciation": "boy · ah · rreh-bee-SAR · soo",
-                    "tip": "Lighter than examinar — for a quick look",
+                    "tip": "Lighter than \"examinar\" — for a quick look",
                     "what_you_hear": null
                   },
                   {
@@ -1400,7 +1646,7 @@
                     "english": "I'm going to examine your...",
                     "spanish": "Voy a examinar su...",
                     "pronunciation": "boy · ah · ehx-ah-mee-NAR · soo",
-                    "tip": "More formal / thorough than revisar",
+                    "tip": "More formal / thorough than \"revisar\"",
                     "what_you_hear": null
                   },
                   {
@@ -1409,7 +1655,7 @@
                     "english": "I'm going to use...",
                     "spanish": "Voy a usar...",
                     "pronunciation": "boy · ah · oo-SAR",
-                    "tip": "Voy a usar el espejo — when introducing a tool",
+                    "tip": "\"Voy a usar el espejo\" — when introducing a tool",
                     "what_you_hear": null
                   },
                   {
@@ -1418,7 +1664,7 @@
                     "english": "I'm going to measure...",
                     "spanish": "Voy a medir...",
                     "pronunciation": "boy · ah · meh-DEER",
-                    "tip": "For perio probing — Voy a medir sus encías",
+                    "tip": "For perio probing — \"Voy a medir sus encías\"",
                     "what_you_hear": null
                   },
                   {
@@ -1427,7 +1673,7 @@
                     "english": "I found...",
                     "spanish": "Encontré...",
                     "pronunciation": "en-kon-TREH",
-                    "tip": "Encontré una caries — naming a finding",
+                    "tip": "\"Encontré una caries\" — naming a finding",
                     "what_you_hear": null
                   },
                   {
@@ -1436,7 +1682,7 @@
                     "english": "This is...",
                     "spanish": "Este es...",
                     "pronunciation": "EHS-teh · ehs",
-                    "tip": "Este es el espejo or Este es un absceso — showing tools or findings",
+                    "tip": "\"Este es el espejo\" or \"Este es un absceso\" — showing tools or findings",
                     "what_you_hear": null
                   }
                 ]
@@ -1482,7 +1728,7 @@
                     "english": "Cheek (inside)",
                     "spanish": "El cachete / La mejilla",
                     "pronunciation": "el · kah-CHEH-teh / lah · meh-HEE-yah",
-                    "tip": "Cachete is colloquial; mejilla is formal",
+                    "tip": "\"Cachete\" is colloquial; \"mejilla\" is formal",
                     "what_you_hear": null
                   },
                   {
@@ -1546,7 +1792,7 @@
                     "english": "Jaw",
                     "spanish": "La mandíbula / La quijada",
                     "pronunciation": "lah · man-DEE-boo-lah / lah · kee-HAH-dah",
-                    "tip": "Quijada is colloquial; mandíbula is clinical",
+                    "tip": "\"Quijada\" is colloquial; \"mandíbula\" is clinical",
                     "what_you_hear": null
                   },
                   {
@@ -1593,7 +1839,7 @@
                 "title": "The Tools You'll Use",
                 "type": "provider",
                 "free": false,
-                "description": "Equipment vocabulary. Use with Voy a usar... or Este es...",
+                "description": "Equipment vocabulary. Use with \"Voy a usar...\" or \"Este es...\"",
                 "cards": [
                   {
                     "id": "ie_05_001",
@@ -1628,7 +1874,7 @@
                     "english": "Air / water",
                     "spanish": "Aire / agua",
                     "pronunciation": "EYE-reh / AH-gwah",
-                    "tip": "Voy a soplar aire — I'm going to blow air",
+                    "tip": "\"Voy a soplar aire\" — I'm going to blow air",
                     "what_you_hear": null
                   },
                   {
@@ -1657,7 +1903,7 @@
                 "title": "What You Might Find",
                 "type": "provider",
                 "free": false,
-                "description": "Findings as nouns. Combine with Encontré... or Tiene...",
+                "description": "Findings as nouns. Combine with \"Encontré...\" or \"Tiene...\"",
                 "cards": [
                   {
                     "id": "ie_06_001",
@@ -1665,7 +1911,7 @@
                     "english": "A cavity",
                     "spanish": "Una caries / Una picadura",
                     "pronunciation": "OO-nah · KAH-ryehs / OO-nah · pee-kah-DOO-rah",
-                    "tip": "Caries is technical; picadura is what patients say",
+                    "tip": "\"Caries\" is technical; \"picadura\" is what patients say",
                     "what_you_hear": null
                   },
                   {
@@ -1701,7 +1947,7 @@
                     "english": "An ulcer / sore",
                     "spanish": "Una llaga / úlcera",
                     "pronunciation": "OO-nah · YAH-gah / OOL-seh-rah",
-                    "tip": "Llaga is colloquial; úlcera is clinical",
+                    "tip": "\"Llaga\" is colloquial; \"úlcera\" is clinical",
                     "what_you_hear": null
                   },
                   {
@@ -1728,7 +1974,7 @@
                     "english": "Gum recession",
                     "spanish": "Recesión / Encía bajada",
                     "pronunciation": "rreh-seh-SYOHN / en-SEE-ah · bah-HAH-dah",
-                    "tip": "Encía bajada (gum gone down) is what patients understand",
+                    "tip": "\"Encía bajada\" (gum gone down) is what patients understand",
                     "what_you_hear": null
                   }
                 ]
@@ -1753,8 +1999,8 @@
                   {
                     "id": "ie_07_002",
                     "type": "provider",
-                    "english": "Say ahh",
-                    "spanish": "Diga ahh",
+                    "english": "Say \"ahh\"",
+                    "spanish": "Diga \"ahh\"",
                     "pronunciation": "DEE-gah · ah",
                     "tip": "For the soft palate / throat view",
                     "what_you_hear": null
@@ -1774,7 +2020,7 @@
                     "english": "Relax",
                     "spanish": "Relájese",
                     "pronunciation": "rreh-LAH-heh-seh",
-                    "tip": "In reference to something specific — Relájese su mejilla",
+                    "tip": "\"Relájese su mejilla\" — in reference to something specific",
                     "what_you_hear": null
                   },
                   {
@@ -1811,12 +2057,24 @@
                     "english": "Does it bother you?",
                     "spanish": "¿Le molesta?",
                     "pronunciation": "leh · moh-LEHS-tah",
-                    "tip": "Less intense than duele",
+                    "tip": "Less intense than \"duele\"",
                     "what_you_hear": [
-                      { "spanish": "Sí", "english": "Yes" },
-                      { "spanish": "No", "english": "No" },
-                      { "spanish": "Un poco", "english": "A little" },
-                      { "spanish": "Solo a veces", "english": "Only sometimes" }
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "Solo a veces",
+                        "english": "Only sometimes"
+                      }
                     ]
                   },
                   {
@@ -1827,10 +2085,22 @@
                     "pronunciation": "ehs-TAH · sen-SEE-bleh",
                     "tip": "",
                     "what_you_hear": [
-                      { "spanish": "Sí", "english": "Yes" },
-                      { "spanish": "No", "english": "No" },
-                      { "spanish": "Solo con frío", "english": "Only with cold" },
-                      { "spanish": "Solo cuando muerdo", "english": "Only when I bite" }
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Solo con frío",
+                        "english": "Only with cold"
+                      },
+                      {
+                        "spanish": "Solo cuando muerdo",
+                        "english": "Only when I bite"
+                      }
                     ]
                   },
                   {
@@ -1841,10 +2111,22 @@
                     "pronunciation": "DEHS-deh · KWAN-doh · leh · DWEH-leh",
                     "tip": "",
                     "what_you_hear": [
-                      { "spanish": "Desde ayer", "english": "Since yesterday" },
-                      { "spanish": "Hace ___ días", "english": "___ days ago" },
-                      { "spanish": "Hace mucho tiempo", "english": "A long time" },
-                      { "spanish": "No me acuerdo", "english": "I don't remember" }
+                      {
+                        "spanish": "Desde ayer",
+                        "english": "Since yesterday"
+                      },
+                      {
+                        "spanish": "Hace ___ días",
+                        "english": "___ days ago"
+                      },
+                      {
+                        "spanish": "Hace mucho tiempo",
+                        "english": "A long time"
+                      },
+                      {
+                        "spanish": "No me acuerdo",
+                        "english": "I don't remember"
+                      }
                     ]
                   },
                   {
@@ -1855,10 +2137,22 @@
                     "pronunciation": "leh · SAN-gran · lahs · en-SEE-ahs",
                     "tip": "Common perio screening question",
                     "what_you_hear": [
-                      { "spanish": "Sí", "english": "Yes" },
-                      { "spanish": "Sí, cuando me cepillo", "english": "Yes, when I brush" },
-                      { "spanish": "No", "english": "No" },
-                      { "spanish": "A veces", "english": "Sometimes" }
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      },
+                      {
+                        "spanish": "Sí, cuando me cepillo",
+                        "english": "Yes, when I brush"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "A veces",
+                        "english": "Sometimes"
+                      }
                     ]
                   },
                   {
@@ -1895,7 +2189,7 @@
                     "english": "The gum is inflamed / swollen",
                     "spanish": "La encía está inflamada / hinchada",
                     "pronunciation": "lah · en-SEE-ah · ehs-TAH · een-flah-MAH-dah / een-CHAH-dah",
-                    "tip": "Hinchada is the more colloquial of the two",
+                    "tip": "\"Hinchada\" is the more colloquial of the two",
                     "what_you_hear": null
                   },
                   {
@@ -1988,10 +2282,22 @@
                     "pronunciation": "TYEH-neh · al-GOO-nah · preh-GOON-tah",
                     "tip": "",
                     "what_you_hear": [
-                      { "spanish": "No, gracias", "english": "No, thank you" },
-                      { "spanish": "Sí, una", "english": "Yes, one" },
-                      { "spanish": "¿Cuándo regreso?", "english": "When do I come back?" },
-                      { "spanish": "¿Cuánto cuesta?", "english": "How much does it cost?" }
+                      {
+                        "spanish": "No, gracias",
+                        "english": "No, thank you"
+                      },
+                      {
+                        "spanish": "Sí, una",
+                        "english": "Yes, one"
+                      },
+                      {
+                        "spanish": "¿Cuándo regreso?",
+                        "english": "When do I come back?"
+                      },
+                      {
+                        "spanish": "¿Cuánto cuesta?",
+                        "english": "How much does it cost?"
+                      }
                     ]
                   }
                 ]
@@ -2037,7 +2343,7 @@
                     "english": "I need to rest",
                     "spanish": "Necesito descansar",
                     "pronunciation": "neh-seh-SEE-toh · dehs-kan-SAR",
-                    "tip": "Less urgent than Pare",
+                    "tip": "Less urgent than \"Pare\"",
                     "what_you_hear": null
                   },
                   {
@@ -2055,7 +2361,7 @@
                     "english": "It's hurting me",
                     "spanish": "Me está lastimando",
                     "pronunciation": "meh · ehs-TAH · lahs-tee-MAN-doh",
-                    "tip": "Stronger than molestando",
+                    "tip": "Stronger than \"molestando\"",
                     "what_you_hear": null
                   }
                 ]
