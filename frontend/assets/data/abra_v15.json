@@ -1335,14 +1335,6 @@
         "coming_soon": false,
         "sections": [
           {
-            "id": "sec_radiographs",
-            "title": "Radiographs",
-            "description": "Everything you need to take X-rays with a Spanish-speaking patient.",
-            "free": false,
-            "coming_soon": true,
-            "lessons": []
-          },
-          {
             "id": "sec_intraoral_exam",
             "title": "Intraoral Exam",
             "description": "The full intraoral exam, from the opening look to the post-exam plan. Builds on the High Yield Introduction.",
@@ -2320,6 +2312,14 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "sec_radiographs",
+            "title": "Radiographs",
+            "description": "Everything you need to take X-rays with a Spanish-speaking patient.",
+            "free": false,
+            "coming_soon": true,
+            "lessons": []
           },
           {
             "id": "sec_exams_coming_soon",

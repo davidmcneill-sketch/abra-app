@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { colors, fonts, radius, spacing } from '../src/theme';
@@ -150,6 +150,14 @@ export default function Onboarding() {
           </Text>
         </Pressable>
       </View>
+      {step === screens.length - 1 && (
+        <Pressable
+          onPress={() => Linking.openURL('https://www.notion.so/Privacy-Policy-36131b1faf0480759697e23f4434389c?source=copy_link')}
+          style={styles.privacyLink}
+        >
+          <Text style={styles.privacyText}>Privacy Policy</Text>
+        </Pressable>
+      )}
     </SafeAreaView>
   );
 }
@@ -259,5 +267,16 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     letterSpacing: 0.3,
+  },
+  privacyLink: {
+    alignSelf: 'center',
+    paddingBottom: spacing.sm,
+    paddingTop: 2,
+  },
+  privacyText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.inkFaint,
+    textDecorationLine: 'underline',
   },
 });

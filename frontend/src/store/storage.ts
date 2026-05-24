@@ -9,6 +9,9 @@ const K_ONBOARDING = 'abra:onboardingComplete';
 const K_TUTORIAL = 'abra:tutorialComplete';
 const K_PROFILE = 'abra:profileType'; // 'dentist' | 'student'
 const K_STREAK = 'abra:streak';
+// Tracks whether we've already shown the OS notification permission dialog.
+// Not cleared on resetAll — we only ever ask once per device install.
+export const K_NOTIF_ASKED = 'abra:notifPermissionAsked';
 
 export interface StreakInfo {
   count: number;

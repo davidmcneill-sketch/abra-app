@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getDataset } from '../../src/data/dataset';
@@ -25,6 +26,7 @@ interface SectionEntry {
 export default function ProgressTab() {
   const { totals, records, resetAll } = useApp();
   const ds = getDataset();
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const allSections = useMemo(() => {
     const out: SectionEntry[] = [];
@@ -84,7 +86,17 @@ export default function ProgressTab() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Progress</Text>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>Progress</Text>
+          <Pressable
+            onPress={() => setSettingsOpen(true)}
+            style={styles.gearBtn}
+            hitSlop={12}
+            testID="settings-gear"
+          >
+            <Ionicons name="settings-outline" size={22} color={colors.inkMuted} />
+          </Pressable>
+        </View>
 
         <View style={styles.totalsBlock}>
           <SummaryRow label="Unseen" value={totals.unseen} color={colors.inkFaint} />
@@ -126,6 +138,37 @@ export default function ProgressTab() {
           <Text style={styles.privacyText}>Privacy Policy</Text>
         </Pressable>
       </ScrollView>
+      <Modal
+        visible={settingsOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSettingsOpen(false)}
+      >
+        <Pressable style={styles.modalBack} onPress={() => setSettingsOpen(false)}>
+          <Pressable style={styles.modalCard} onPress={() => {}}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Settings</Text>
+              <Pressable onPress={() => setSettingsOpen(false)} hitSlop={12}>
+                <Ionicons name="close" size={22} color={colors.inkMuted} />
+              </Pressable>
+            </View>
+
+            <Pressable
+              style={styles.settingsRow}
+              onPress={() => {
+                setSettingsOpen(false);
+                Linking.openURL(
+                  'mailto:davidmcneill145@gmail.com?subject=Abra%20Feedback'
+                );
+              }}
+            >
+              <Ionicons name="mail-outline" size={20} color={colors.terracotta} style={styles.settingsRowIcon} />
+              <Text style={styles.settingsRowLabel}>Give Feedback</Text>
+              <Ionicons name="chevron-forward" size={16} color={colors.inkFaint} />
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -162,11 +205,65 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.xxl,
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.lg,
+  },
   title: {
+    flex: 1,
     fontFamily: fonts.bold,
     fontSize: 30,
     color: colors.ink,
-    marginBottom: spacing.lg,
+  },
+  gearBtn: {
+    padding: spacing.xs,
+  },
+  modalBack: {
+    flex: 1,
+    backgroundColor: 'rgba(20,12,4,0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.lg,
+  },
+  modalCard: {
+    backgroundColor: colors.bg,
+    borderRadius: radius.lg,
+    width: '100%',
+    maxWidth: 480,
+    overflow: 'hidden',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
+  },
+  modalTitle: {
+    flex: 1,
+    fontFamily: fonts.semibold,
+    fontSize: 18,
+    color: colors.ink,
+  },
+  settingsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.divider,
+    gap: spacing.sm,
+  },
+  settingsRowIcon: {
+    width: 24,
+    textAlign: 'center',
+  },
+  settingsRowLabel: {
+    flex: 1,
+    fontFamily: fonts.regular,
+    fontSize: 15,
+    color: colors.ink,
   },
   totalsBlock: {
     backgroundColor: colors.cardBg,
