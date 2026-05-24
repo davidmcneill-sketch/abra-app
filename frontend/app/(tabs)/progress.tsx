@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
@@ -15,39 +15,58 @@ interface LessonStat {
   total: number;
 }
 
+interface SectionEntry {
+  id: string;
+  label: string;
+  cardIds: string[];
+  comingSoon: boolean;
+}
+
 export default function ProgressTab() {
   const { totals, records, resetAll } = useApp();
   const ds = getDataset();
-  const allLessons = useMemo(() => {
-    const out: { id: string; label: string; cardIds: string[] }[] = [];
-    ds.intro.lessons.forEach((l) =>
-      out.push({ id: l.id, label: `Lesson ${l.number} · ${l.title}`, cardIds: l.cards.map((c) => c.id) })
-    );
+
+  const allSections = useMemo(() => {
+    const out: SectionEntry[] = [];
+
+    // High Yield Introduction — roll up all 16 intro lessons
+    const introCardIds = ds.intro.lessons.flatMap((l) => l.cards.map((c) => c.id));
+    out.push({
+      id: 'high_yield_intro',
+      label: 'High Yield Introduction',
+      cardIds: introCardIds,
+      comingSoon: false,
+    });
+
+    // Library sections
     ds.library.categories.forEach((cat) =>
-      cat.sections.forEach((sec) =>
-        sec.lessons.forEach((l) =>
-          out.push({
-            id: l.id,
-            label: `${sec.title} · ${l.title}`,
-            cardIds: l.cards.map((c) => c.id),
-          })
-        )
-      )
+      cat.sections.forEach((sec) => {
+        const cardIds = sec.coming_soon
+          ? []
+          : sec.lessons.flatMap((l) => l.cards.map((c) => c.id));
+        out.push({
+          id: sec.id,
+          label: sec.title,
+          cardIds,
+          comingSoon: sec.coming_soon ?? false,
+        });
+      })
     );
+
     return out;
   }, [ds]);
 
-  const stats: { id: string; label: string; s: LessonStat }[] = useMemo(() => {
-    return allLessons.map((l) => {
+  const sectionStats = useMemo(() => {
+    return allSections.map((sec) => {
       const s: LessonStat = {
         unseen: 0,
         learning: 0,
         review: 0,
         mature: 0,
         suspended: 0,
-        total: l.cardIds.length,
+        total: sec.cardIds.length,
       };
-      l.cardIds.forEach((id) => {
+      sec.cardIds.forEach((id) => {
         const rec = records[id] ?? newRecord(id, Date.now());
         if (rec.suspended) s.suspended += 1;
         else if (!rec || rec.firstSeenAt === 0) s.unseen += 1;
@@ -55,9 +74,9 @@ export default function ProgressTab() {
         else if (rec.status === 'mature') s.mature += 1;
         else s.review += 1;
       });
-      return { id: l.id, label: l.label, s };
+      return { ...sec, s };
     });
-  }, [allLessons, records]);
+  }, [allSections, records]);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']} testID="progress-tab">
@@ -75,21 +94,36 @@ export default function ProgressTab() {
           <SummaryRow label="Suspended" value={totals.suspended} color={colors.inkMuted} />
         </View>
 
-        <Text style={styles.section}>Per lesson</Text>
-        {stats.map((row) => (
-          <View key={row.id} style={styles.lessonRow} testID={`prog-${row.id}`}>
-            <Text style={styles.lessonLabel} numberOfLines={1}>
-              {row.label}
-            </Text>
-            <SegmentBar s={row.s} />
-            <Text style={styles.lessonCount}>
-              {row.s.total - row.s.unseen} / {row.s.total}
-            </Text>
+        <Text style={styles.sectionHeading}>By section</Text>
+
+        {sectionStats.map((row) => (
+          <View key={row.id} style={styles.sectionRow} testID={`prog-${row.id}`}>
+            <View style={styles.titleLine}>
+              <Text style={styles.sectionLabel}>{row.label}</Text>
+              {row.comingSoon && (
+                <Text style={styles.comingSoonBadge}>Coming soon</Text>
+              )}
+            </View>
+            {!row.comingSoon && (
+              <View style={styles.barLine}>
+                <SegmentBar s={row.s} />
+                <Text style={styles.countLabel}>
+                  {row.s.total - row.s.unseen} / {row.s.total}
+                </Text>
+              </View>
+            )}
           </View>
         ))}
 
         <Pressable onPress={resetAll} style={styles.resetBtn} testID="reset-progress">
           <Text style={styles.resetLabel}>Reset all progress</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => Linking.openURL('https://www.notion.so/Privacy-Policy-36131b1faf0480759697e23f4434389c?source=copy_link')}
+          style={styles.privacyLink}
+        >
+          <Text style={styles.privacyText}>Privacy Policy</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
@@ -163,7 +197,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.ink,
   },
-  section: {
+  sectionHeading: {
     fontFamily: fonts.italic,
     color: colors.inkMuted,
     fontSize: 12,
@@ -171,20 +205,40 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
     marginBottom: spacing.sm,
   },
-  lessonRow: {
+  sectionRow: {
+    paddingVertical: 10,
+    gap: 6,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.divider,
+  },
+  titleLine: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 8,
     gap: spacing.sm,
   },
-  lessonLabel: {
-    flex: 1.4,
+  sectionLabel: {
+    flex: 1,
     fontFamily: fonts.regular,
-    fontSize: 13,
+    fontSize: 14,
     color: colors.ink,
   },
+  comingSoonBadge: {
+    fontFamily: fonts.italic,
+    fontSize: 11,
+    color: colors.terracotta,
+    backgroundColor: '#FBE8DD',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: radius.sm,
+    overflow: 'hidden',
+  },
+  barLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   segBar: {
-    flex: 2,
+    flex: 1,
     height: 8,
     borderRadius: 4,
     overflow: 'hidden',
@@ -192,8 +246,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.divider,
   },
   seg: { height: '100%' },
-  lessonCount: {
-    width: 56,
+  countLabel: {
+    width: 52,
     fontFamily: fonts.italic,
     fontSize: 11,
     color: colors.inkMuted,
@@ -209,5 +263,15 @@ const styles = StyleSheet.create({
     fontFamily: fonts.italic,
     color: colors.inkFaint,
     fontSize: 12,
+  },
+  privacyLink: {
+    alignSelf: 'center',
+    paddingVertical: spacing.sm,
+  },
+  privacyText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.inkFaint,
+    textDecorationLine: 'underline',
   },
 });
