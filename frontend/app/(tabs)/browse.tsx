@@ -1,34 +1,60 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
+  KeyboardAvoidingView,
+  Linking,
   Modal,
+  PanResponder,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
-  Switch,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getCardIndex, getDataset } from '../../src/data/dataset';
 import { newRecord, statusLabel, timeUntilDueLabel } from '../../src/store/sm2';
-import { CardIndexEntry, RawCard } from '../../src/data/types';
+import { CardIndexEntry, CustomCard } from '../../src/data/types';
+
+const K_BROWSE_TOOLTIP = 'browseTabTooltipSeen';
 
 export default function BrowseTab() {
-  const { records, toggleSuspend } = useApp();
+  const router = useRouter();
+  const { records, toggleSuspend, customCards } = useApp();
   const [search, setSearch] = useState('');
   const [filterLessonId, setFilterLessonId] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [detail, setDetail] = useState<CardIndexEntry | null>(null);
+  const [addCardVisible, setAddCardVisible] = useState(false);
+  const [tooltipVisible, setTooltipVisible] = useState(false);
+
+  useEffect(() => {
+    AsyncStorage.getItem(K_BROWSE_TOOLTIP).then((val) => {
+      if (!val) setTooltipVisible(true);
+    });
+  }, []);
+
+  const dismissTooltip = useCallback(() => {
+    setTooltipVisible(false);
+    AsyncStorage.setItem(K_BROWSE_TOOLTIP, 'true');
+  }, []);
+
+  const customCardIds = useMemo(() => new Set(customCards.map((c) => c.id)), [customCards]);
 
   const allEntries = useMemo(() => {
     const arr: CardIndexEntry[] = [];
     getCardIndex().forEach((e) => arr.push(e));
     return arr;
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [customCards]); // re-derive when custom cards change (getCardIndex merges them)
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -71,6 +97,14 @@ export default function BrowseTab() {
     <SafeAreaView style={styles.container} edges={['top']} testID="browse-tab">
       <View style={styles.header}>
         <Text style={styles.title}>Browse</Text>
+        <Pressable
+          onPress={() => setAddCardVisible(true)}
+          hitSlop={12}
+          testID="add-card-btn"
+          style={styles.addBtn}
+        >
+          <Ionicons name="add" size={26} color={colors.terracotta} />
+        </Pressable>
       </View>
 
       <View style={styles.searchRow}>
@@ -100,20 +134,45 @@ export default function BrowseTab() {
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
       >
+        {/* My Cards section row — only when custom cards exist */}
+        {customCards.length > 0 && (
+          <Pressable
+            onPress={() => router.push('/my-cards')}
+            style={styles.myCardsRow}
+            testID="my-cards-row"
+          >
+            <View style={{ flex: 1 }}>
+              <Text style={styles.myCardsTitle}>My Cards</Text>
+              <Text style={styles.myCardsMeta}>
+                {customCards.length} custom {customCards.length === 1 ? 'card' : 'cards'}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.terracotta} />
+          </Pressable>
+        )}
+
         {filtered.length === 0 && (
           <Text style={styles.empty}>No cards match.</Text>
         )}
         {filtered.map((e) => {
           const rec = records[e.card.id] ?? newRecord(e.card.id, Date.now());
+          const isCustom = customCardIds.has(e.card.id);
           return (
             <View key={e.card.id} style={styles.row} testID={`browse-card-${e.card.id}`}>
               <Pressable
                 style={{ flex: 1 }}
                 onPress={() => setDetail(e)}
               >
-                <Text style={styles.rowEn} numberOfLines={1}>
-                  {e.card.english}
-                </Text>
+                <View style={styles.rowTop}>
+                  <Text style={styles.rowEn} numberOfLines={1}>
+                    {e.card.english}
+                  </Text>
+                  {isCustom && (
+                    <View style={styles.customBadge}>
+                      <Text style={styles.customBadgeLabel}>Custom</Text>
+                    </View>
+                  )}
+                </View>
                 <Text style={styles.rowEs} numberOfLines={1}>
                   {e.card.spanish}
                 </Text>
@@ -187,6 +246,25 @@ export default function BrowseTab() {
       </Modal>
 
       <CardDetailModal entry={detail} onClose={() => setDetail(null)} />
+      <AddCardSheet
+        visible={addCardVisible}
+        onClose={() => setAddCardVisible(false)}
+      />
+
+      {tooltipVisible && (
+        <Pressable
+          onPress={dismissTooltip}
+          style={tooltipStyles.wrap}
+          testID="browse-tooltip"
+        >
+          <View style={tooltipStyles.align}>
+            <View style={tooltipStyles.bubble}>
+              <Text style={tooltipStyles.text}>Tap + to add your own cards</Text>
+              <Text style={tooltipStyles.hint}>Tap to dismiss</Text>
+            </View>
+          </View>
+        </Pressable>
+      )}
     </SafeAreaView>
   );
 }
@@ -216,7 +294,7 @@ function CardDetailModal({
           {!!entry.card.tip && <Text style={styles.detailTip}>{entry.card.tip}</Text>}
           {entry.card.what_you_hear && entry.card.what_you_hear.length > 0 && (
             <View style={{ marginTop: spacing.md }}>
-              <Text style={styles.detailSectionLabel}>What you'll hear</Text>
+              <Text style={styles.detailSectionLabel}>{"What you'll hear"}</Text>
               {entry.card.what_you_hear.map((it, i) => (
                 <View key={i} style={styles.wyhRow}>
                   <Text style={styles.wyhSp}>{it.spanish}</Text>
@@ -256,14 +334,238 @@ function CardDetailModal({
   );
 }
 
+function AddCardSheet({
+  visible,
+  onClose,
+}: {
+  visible: boolean;
+  onClose: () => void;
+}) {
+  const { addCustomCard, profileType } = useApp();
+  const [english, setEnglish] = useState('');
+  const [spanish, setSpanish] = useState('');
+  const [pronunciation, setPronunciation] = useState('');
+  const [tip, setTip] = useState('');
+  const [suggest, setSuggest] = useState(true);
+
+  const translateY = useRef(new Animated.Value(900)).current;
+
+  const doClose = useCallback(() => {
+    Animated.timing(translateY, {
+      toValue: 900,
+      duration: 220,
+      useNativeDriver: true,
+    }).start(() => {
+      translateY.setValue(900);
+      onClose();
+    });
+  }, [translateY, onClose]);
+
+  const doCloseRef = useRef(doClose);
+  doCloseRef.current = doClose;
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 5,
+      onPanResponderMove: (_, gs) => {
+        if (gs.dy > 0) translateY.setValue(gs.dy);
+      },
+      onPanResponderRelease: (_, gs) => {
+        if (gs.dy > 80 || gs.vy > 0.5) {
+          doCloseRef.current();
+        } else {
+          Animated.spring(translateY, {
+            toValue: 0,
+            friction: 8,
+            tension: 100,
+            useNativeDriver: true,
+          }).start();
+        }
+      },
+    })
+  ).current;
+
+  useEffect(() => {
+    if (visible) {
+      translateY.setValue(900);
+      Animated.spring(translateY, {
+        toValue: 0,
+        friction: 9,
+        tension: 120,
+        useNativeDriver: true,
+      }).start();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]); // translateY is a stable Animated.Value ref — intentionally omitted
+
+  const reset = () => {
+    setEnglish('');
+    setSpanish('');
+    setPronunciation('');
+    setTip('');
+    setSuggest(true);
+  };
+
+  const handleClose = () => {
+    reset();
+    doClose();
+  };
+
+  const handleSave = async () => {
+    if (!english.trim() || !spanish.trim()) return;
+    const id = `custom_${Date.now()}`;
+    const card: CustomCard = {
+      id,
+      english: english.trim(),
+      spanish: spanish.trim(),
+      pronunciation: pronunciation.trim(),
+      tip: tip.trim(),
+      createdAt: Date.now(),
+    };
+    await addCustomCard(card);
+    if (suggest) {
+      const role = profileType ?? 'Unknown';
+      const subject = encodeURIComponent('Card Suggestion');
+      const body = encodeURIComponent(
+        `English: ${card.english}\nSpanish: ${card.spanish}` +
+          `\nPronunciation: ${card.pronunciation || 'N/A'}` +
+          `\nTip: ${card.tip || 'N/A'}` +
+          `\nRole: ${role}`
+      );
+      try {
+        await Linking.openURL(
+          `mailto:dave@tryabra.com?subject=${subject}&body=${body}`
+        );
+      } catch {}
+    }
+    reset();
+    doClose();
+  };
+
+  const canSave = english.trim().length > 0 && spanish.trim().length > 0;
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="none"
+      onRequestClose={handleClose}
+    >
+      <KeyboardAvoidingView
+        style={sheetStyles.overlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <Pressable style={sheetStyles.backdrop} onPress={handleClose} />
+        <Animated.View
+          style={[sheetStyles.sheet, { transform: [{ translateY }] }]}
+        >
+          {/* Drag handle */}
+          <View style={sheetStyles.handleArea} {...panResponder.panHandlers}>
+            <View style={sheetStyles.handle} />
+          </View>
+
+          <View style={sheetStyles.sheetHeader}>
+            <Text style={sheetStyles.sheetTitle}>Add Card</Text>
+            <Pressable onPress={handleClose} hitSlop={12}>
+              <Text style={sheetStyles.cancelLabel}>Cancel</Text>
+            </Pressable>
+          </View>
+
+          <ScrollView
+            style={sheetStyles.formScroll}
+            contentContainerStyle={sheetStyles.formContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <Text style={sheetStyles.fieldLabel}>
+              English <Text style={sheetStyles.required}>*</Text>
+            </Text>
+            <TextInput
+              value={english}
+              onChangeText={setEnglish}
+              placeholder="Open your mouth"
+              placeholderTextColor={colors.inkFaint}
+              style={sheetStyles.input}
+              returnKeyType="next"
+            />
+
+            <Text style={sheetStyles.fieldLabel}>
+              Spanish <Text style={sheetStyles.required}>*</Text>
+            </Text>
+            <TextInput
+              value={spanish}
+              onChangeText={setSpanish}
+              placeholder="Abra la boca"
+              placeholderTextColor={colors.inkFaint}
+              style={sheetStyles.input}
+              returnKeyType="next"
+            />
+
+            <Text style={sheetStyles.fieldLabel}>Pronunciation</Text>
+            <TextInput
+              value={pronunciation}
+              onChangeText={setPronunciation}
+              placeholder="e.g. ah-BRAY la BOH-kah"
+              placeholderTextColor={colors.inkFaint}
+              style={sheetStyles.input}
+              returnKeyType="next"
+            />
+
+            <Text style={sheetStyles.fieldLabel}>Tip</Text>
+            <TextInput
+              value={tip}
+              onChangeText={setTip}
+              placeholder="Optional note..."
+              placeholderTextColor={colors.inkFaint}
+              style={[sheetStyles.input, sheetStyles.inputMultiline]}
+              multiline
+              numberOfLines={3}
+            />
+
+            <View style={sheetStyles.toggleRow}>
+              <View style={{ flex: 1, paddingRight: spacing.md }}>
+                <Text style={sheetStyles.toggleLabel}>Suggest this card to Abra</Text>
+                <Text style={sheetStyles.toggleSubtext}>
+                  Help us add phrases for everyone.
+                </Text>
+              </View>
+              <Switch
+                value={suggest}
+                onValueChange={setSuggest}
+                trackColor={{ false: colors.divider, true: colors.terracottaSoft }}
+                thumbColor={suggest ? colors.terracotta : colors.inkFaint}
+              />
+            </View>
+          </ScrollView>
+
+          <Pressable
+            onPress={handleSave}
+            disabled={!canSave}
+            style={[sheetStyles.saveBtn, !canSave && sheetStyles.saveBtnDisabled]}
+          >
+            <Text style={sheetStyles.saveBtnLabel}>Save</Text>
+          </Pressable>
+        </Animated.View>
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   header: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     paddingBottom: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   title: { fontFamily: fonts.bold, fontSize: 30, color: colors.ink },
+  addBtn: {
+    padding: 4,
+  },
   searchRow: {
     marginHorizontal: spacing.lg,
     flexDirection: 'row',
@@ -301,6 +603,28 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     paddingBottom: spacing.xxl,
   },
+  myCardsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.cardBg,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+    gap: spacing.sm,
+  },
+  myCardsTitle: {
+    fontFamily: fonts.semibold,
+    fontSize: 17,
+    color: colors.ink,
+    marginBottom: spacing.xs,
+  },
+  myCardsMeta: {
+    fontFamily: fonts.italic,
+    fontSize: 12,
+    color: colors.inkMuted,
+  },
   empty: {
     fontFamily: fonts.italic,
     color: colors.inkMuted,
@@ -314,10 +638,30 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.divider,
   },
+  rowTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   rowEn: {
     fontFamily: fonts.medium,
     fontSize: 15,
     color: colors.ink,
+    flexShrink: 1,
+  },
+  customBadge: {
+    backgroundColor: colors.bg,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+    borderRadius: radius.sm,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  customBadgeLabel: {
+    fontFamily: fonts.italic,
+    fontSize: 10,
+    color: colors.inkMuted,
+    letterSpacing: 0.3,
   },
   rowEs: {
     fontFamily: fonts.italic,
@@ -488,5 +832,167 @@ const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     color: colors.terracotta,
     fontSize: 14,
+  },
+});
+
+const sheetStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  backdrop: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(20,12,4,0.45)',
+  },
+  sheet: {
+    backgroundColor: colors.cardBg,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+    maxHeight: '72%',
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: -3 },
+    shadowOpacity: 1,
+    shadowRadius: 12,
+    elevation: 16,
+  },
+  handleArea: {
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+  },
+  handle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: colors.divider,
+  },
+  sheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.md,
+  },
+  sheetTitle: {
+    fontFamily: fonts.semibold,
+    fontSize: 18,
+    color: colors.ink,
+  },
+  cancelLabel: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.terracotta,
+  },
+  formScroll: {
+    flexGrow: 0,
+  },
+  formContent: {
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.md,
+  },
+  fieldLabel: {
+    fontFamily: fonts.medium,
+    fontSize: 13,
+    color: colors.inkSoft,
+    marginBottom: spacing.xs,
+    marginTop: spacing.md,
+  },
+  required: {
+    color: colors.terracotta,
+  },
+  input: {
+    fontFamily: fonts.regular,
+    fontSize: 15,
+    color: colors.ink,
+    backgroundColor: colors.bg,
+    borderRadius: radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  inputMultiline: {
+    minHeight: 72,
+    textAlignVertical: 'top',
+    paddingTop: spacing.sm,
+  },
+  toggleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: spacing.lg,
+    paddingTop: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.divider,
+  },
+  toggleLabel: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.ink,
+  },
+  toggleSubtext: {
+    fontFamily: fonts.italic,
+    fontSize: 12,
+    color: colors.inkMuted,
+    marginTop: 2,
+  },
+  saveBtn: {
+    margin: spacing.lg,
+    marginTop: spacing.md,
+    backgroundColor: colors.terracotta,
+    borderRadius: radius.lg,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+  },
+  saveBtnDisabled: {
+    opacity: 0.4,
+  },
+  saveBtnLabel: {
+    fontFamily: fonts.semibold,
+    color: '#fff',
+    fontSize: 15,
+    letterSpacing: 0.3,
+  },
+});
+
+const tooltipStyles = StyleSheet.create({
+  wrap: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 50,
+    backgroundColor: 'rgba(20,12,4,0.55)',
+  },
+  align: {
+    flex: 1,
+    paddingHorizontal: spacing.xl,
+    alignItems: 'flex-end',
+    justifyContent: 'flex-start',
+    paddingTop: 68,
+  },
+  bubble: {
+    backgroundColor: '#fff',
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    maxWidth: 260,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  text: {
+    fontFamily: fonts.medium,
+    fontSize: 15,
+    color: colors.ink,
+    textAlign: 'center',
+    lineHeight: 22,
+  },
+  hint: {
+    fontFamily: fonts.italic,
+    color: colors.inkFaint,
+    fontSize: 11,
+    textAlign: 'center',
+    marginTop: 6,
   },
 });

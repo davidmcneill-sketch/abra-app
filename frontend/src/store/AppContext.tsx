@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { getAllLessons, getCardById, getDataset, getCardIndex } from '../data/dataset';
-import { Lesson, RawCard } from '../data/types';
+import { getAllLessons, getCardById, getDataset, getCardIndex, setCustomCards as setCustomCardsInDataset } from '../data/dataset';
+import { CustomCard, Lesson, RawCard } from '../data/types';
 import { applyRating, newRecord, Rating, SM2Record, statusLabel } from './sm2';
 import { Storage, todayKey, runMigration } from './storage';
 
@@ -32,6 +32,9 @@ interface AppCtxValue {
   // True when any of the 16 intro lessons has new cards.
   introHasNewCards: boolean;
 
+  customCards: CustomCard[];
+  addCustomCard: (card: CustomCard) => Promise<void>;
+
   // mutations:
   setProfile: (p: string) => Promise<void>;
   finishOnboarding: () => Promise<void>;
@@ -62,6 +65,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [profileType, setProfileType] = useState<string | null>(null);
   const [streakCount, setStreakCount] = useState(0);
   const [cardsToday, setCardsToday] = useState(0);
+  const [customCards, setCustomCards] = useState<CustomCard[]>([]);
   const [, forceTick] = useState(0);
 
   // Periodically retick so due labels stay fresh.
@@ -76,7 +80,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const ds = getDataset();
       await runMigration(ds.meta.dataVersion);
 
-      const [recs, lc, ic, oc, tc, prof, streak] = await Promise.all([
+      const [recs, lc, ic, oc, tc, prof, streak, cc] = await Promise.all([
         Storage.getAllSM2(),
         Storage.getLessonComplete(),
         Storage.getIntroComplete(),
@@ -84,6 +88,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         Storage.getTutorialComplete(),
         Storage.getProfile(),
         Storage.getStreak(),
+        Storage.getCustomCards(),
       ]);
       setRecords(recs);
       setLessonComplete(lc);
@@ -93,6 +98,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setProfileType(prof);
       setStreakCount(streak.count);
       setCardsToday(streak.lastDay === todayKey() ? streak.cardsToday : 0);
+      setCustomCards(cc);
+      setCustomCardsInDataset(cc);
       setReady(true);
     })();
   }, []);
@@ -150,6 +157,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     return next;
   }, [records]);
+
+  const addCustomCard = useCallback(async (card: CustomCard) => {
+    setCustomCards((prev) => {
+      const updated = [...prev, card];
+      Storage.setCustomCards(updated);
+      setCustomCardsInDataset(updated);
+      return updated;
+    });
+    setRecords((prev) => {
+      if (prev[card.id]) return prev;
+      const now = Date.now();
+      const rec = {
+        ...newRecord(card.id, now),
+        status: 'review' as const,
+        ivlDays: 1,
+        firstSeenAt: now,
+        dueAt: now,
+      };
+      const updated = { ...prev, [card.id]: rec };
+      Storage.setAllSM2(updated);
+      return updated;
+    });
+  }, []);
 
   const toggleSuspend = useCallback(async (cardId: string) => {
     setRecords((prev) => {
@@ -213,6 +243,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setProfileType(null);
     setStreakCount(0);
     setCardsToday(0);
+    setCustomCards([]);
+    setCustomCardsInDataset([]);
   }, []);
 
   // Read-only refresh: pulls the latest SM-2 records (and streak metadata)
@@ -321,6 +353,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     totals,
     lessonsWithNewCards,
     introHasNewCards,
+    customCards,
+    addCustomCard,
     setProfile,
     finishOnboarding,
     finishTutorial,

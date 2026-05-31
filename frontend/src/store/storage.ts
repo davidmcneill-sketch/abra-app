@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SM2Record } from './sm2';
+import { CustomCard } from '../data/types';
 
 const K_DATA_VERSION = 'abra:dataVersion';
 const K_SM2 = 'abra:sm2';
@@ -9,6 +10,7 @@ const K_ONBOARDING = 'abra:onboardingComplete';
 const K_TUTORIAL = 'abra:tutorialComplete';
 const K_PROFILE = 'abra:profileType'; // 'dentist' | 'student'
 const K_STREAK = 'abra:streak';
+const K_CUSTOM_CARDS = 'abra:customCards';
 // Tracks whether we've already shown the OS notification permission dialog.
 // Not cleared on resetAll — we only ever ask once per device install.
 export const K_NOTIF_ASKED = 'abra:notifPermissionAsked';
@@ -95,6 +97,15 @@ export const Storage = {
     await AsyncStorage.setItem(K_STREAK, JSON.stringify(s));
   },
 
+  async getCustomCards(): Promise<CustomCard[]> {
+    const raw = await AsyncStorage.getItem(K_CUSTOM_CARDS);
+    if (!raw) return [];
+    try { return JSON.parse(raw); } catch { return []; }
+  },
+  async setCustomCards(cards: CustomCard[]) {
+    await AsyncStorage.setItem(K_CUSTOM_CARDS, JSON.stringify(cards));
+  },
+
   async resetAll() {
     await AsyncStorage.multiRemove([
       K_DATA_VERSION,
@@ -105,6 +116,7 @@ export const Storage = {
       K_TUTORIAL,
       K_PROFILE,
       K_STREAK,
+      K_CUSTOM_CARDS,
     ]);
   },
 };

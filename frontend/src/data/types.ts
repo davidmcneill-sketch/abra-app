@@ -58,3 +58,12 @@ export interface CardIndexEntry {
   // List of all (lessonId, parentId) the card appears in.
   occurrences: { lessonId: string; lessonTitle: string; parentLabel: string }[];
 }
+
+export interface CustomCard {
+  id: string;
+  english: string;
+  spanish: string;
+  pronunciation: string;
+  tip: string;
+  createdAt: number;
+}
