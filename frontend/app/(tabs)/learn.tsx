@@ -36,7 +36,7 @@ export default function LearnTab() {
       <View style={styles.header}>
         <Text style={styles.title}>Learn</Text>
         <Text style={styles.subtitle}>
-          {introComplete ? 'All Categories' : 'High Yield Introduction'}
+          {introComplete ? 'All Categories' : 'Introduction'}
         </Text>
       </View>
 
@@ -68,7 +68,7 @@ export default function LearnTab() {
                       <Ionicons name="checkmark-circle" size={20} color={colors.terracotta} />
                     </View>
                   </View>
-                  <Text style={styles.lessonTitle}>High Yield Introduction</Text>
+                  <Text style={styles.lessonTitle}>Introduction</Text>
                   <Text style={styles.lessonDesc}>16 lessons · Completed</Text>
                   <View style={styles.completedBadge}>
                     <Ionicons name="checkmark" size={14} color={colors.goodInk} />

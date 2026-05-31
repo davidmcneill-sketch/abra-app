@@ -35,7 +35,7 @@ export default function ProgressTab() {
     const introCardIds = ds.intro.lessons.flatMap((l) => l.cards.map((c) => c.id));
     out.push({
       id: 'high_yield_intro',
-      label: 'High Yield Introduction',
+      label: 'Introduction',
       cardIds: introCardIds,
       comingSoon: false,
     });

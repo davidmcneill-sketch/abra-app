@@ -5,7 +5,7 @@
   },
   "intro": {
     "id": "high_yield_intro",
-    "title": "High Yield Introduction",
+    "title": "Introduction",
     "subtitle": "16 lessons · 95 cards",
     "description": "Complete this path to unlock the full library.",
     "free": true,
@@ -836,7 +836,7 @@
             "type": "provider",
             "english": "I'm going to lean you back",
             "spanish": "Voy a reclinarlo",
-            "pronunciation": "loh / lah · boy · ah · rreh-klee-NAR",
+            "pronunciation": "loh / lah · boy · ah · rreh-klee-NAR-loh",
             "tip": "Lo / la can attach to the infinitive or go before the verb — both are correct: \"lo voy a reclinar\" = \"voy a reclinarlo.\"",
             "what_you_hear": null
           },
@@ -1165,6 +1165,24 @@
             "pronunciation": "VOY · ah · yah-MAR · ah · mee · proh-feh-SOR",
             "tip": "",
             "what_you_hear": null
+          },
+          {
+            "id": "i_14_010",
+            "type": "provider",
+            "english": "Rinse",
+            "spanish": "Enjuague",
+            "pronunciation": "en-HWAH-geh",
+            "tip": "",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_14_011",
+            "type": "provider",
+            "english": "Spit",
+            "spanish": "Escupa",
+            "pronunciation": "ehs-KOO-pah",
+            "tip": "\"Escupa aquí\" = spit here",
+            "what_you_hear": null
           }
         ]
       },
@@ -1337,7 +1355,7 @@
           {
             "id": "sec_intraoral_exam",
             "title": "Intraoral Exam",
-            "description": "The full intraoral exam, from the opening look to the post-exam plan. Builds on the High Yield Introduction.",
+            "description": "The full intraoral exam, from the opening look to the post-exam plan. Builds on the Introduction.",
             "free": false,
             "coming_soon": false,
             "lessons": [
@@ -1353,9 +1371,9 @@
                     "id": "ie_01_001",
                     "type": "provider",
                     "english": "I'm going to examine your mouth",
-                    "spanish": "Voy a revisarle la boca",
-                    "pronunciation": "boy · ah · rreh-bee-SAR-leh · lah · BOH-kah",
-                    "tip": "",
+                    "spanish": "Voy a examinarle la boca",
+                    "pronunciation": "boy · ah · ehx-ah-mee-NAR-leh · lah · BOH-kah",
+                    "tip": "Voy a + infinitive = I'm going to ___. The -le attached to examinar is an indirect object pronoun meaning \"of yours\" — examinarle la boca = examine your mouth. More natural in clinical Spanish than examinar su boca.",
                     "what_you_hear": null
                   },
                   {
@@ -1364,7 +1382,7 @@
                     "english": "Stick out your tongue",
                     "spanish": "Saque la lengua",
                     "pronunciation": "SAH-keh · lah · LEN-gwah",
-                    "tip": "",
+                    "tip": "Sacar → saque. The -ar verb command pattern: drop -ar, add -e. Same pattern as levante (levantar), voltee (voltear), señale (señalar).",
                     "what_you_hear": null
                   },
                   {
@@ -1382,7 +1400,7 @@
                     "english": "Lift your tongue",
                     "spanish": "Levante la lengua",
                     "pronunciation": "leh-BAN-teh · lah · LEN-gwah",
-                    "tip": "For the floor of mouth exam",
+                    "tip": "Levantar → levante. Same -ar command pattern as saque. Also in intro Lesson 9: levante la mano.",
                     "what_you_hear": null
                   },
                   {
@@ -1391,7 +1409,7 @@
                     "english": "You can close now",
                     "spanish": "Ya puede cerrar",
                     "pronunciation": "yah · PWEH-deh · seh-RRAR",
-                    "tip": "Permission cue when patient has been holding open",
+                    "tip": "Ya here signals permission, not future tense. Compare: ya pasó (that part's over), ya regreso (I'll be right back). Ya softens and completes.",
                     "what_you_hear": null
                   },
                   {
@@ -1400,7 +1418,7 @@
                     "english": "I'm going to grab your tongue",
                     "spanish": "Voy a tomarle la lengua",
                     "pronunciation": "boy · ah · toh-MAR-leh · lah · LEN-gwah",
-                    "tip": "Warn before reaching with gauze — surprising otherwise",
+                    "tip": "Warn before reaching with gauze",
                     "what_you_hear": null
                   },
                   {
@@ -1452,27 +1470,27 @@
                     "id": "ie_02_001",
                     "type": "provider",
                     "english": "I'm going to feel your...",
-                    "spanish": "Voy a palpar su...",
-                    "pronunciation": "boy · ah · pal-PAR · soo",
-                    "tip": "\"Voy a palpar su cuello\" — neck palpation",
+                    "spanish": "Voy a palparle...",
+                    "pronunciation": "boy · ah · pal-PAR-leh",
+                    "tip": "\"Voy a palparle el cuello\" = I'm going to feel your neck",
                     "what_you_hear": null
                   },
                   {
                     "id": "ie_02_002",
                     "type": "provider",
                     "english": "I'm going to check your...",
-                    "spanish": "Voy a revisar su...",
-                    "pronunciation": "boy · ah · rreh-bee-SAR · soo",
-                    "tip": "Lighter than \"examinar\" — for a quick look",
+                    "spanish": "Voy a revisarle...",
+                    "pronunciation": "boy · ah · rreh-bee-SAR-leh",
+                    "tip": "\"Voy a revisarle los dientes\" = I'm going to check your teeth",
                     "what_you_hear": null
                   },
                   {
                     "id": "ie_02_003",
                     "type": "provider",
                     "english": "I'm going to examine your...",
-                    "spanish": "Voy a examinar su...",
-                    "pronunciation": "boy · ah · ehx-ah-mee-NAR · soo",
-                    "tip": "More formal / thorough than \"revisar\"",
+                    "spanish": "Voy a examinarle",
+                    "pronunciation": "boy · ah · ehx-ah-mee-NAR-leh",
+                    "tip": "\"Voy a examinarle la lengua\" = I'm going to examine your tongue",
                     "what_you_hear": null
                   },
                   {
@@ -1481,7 +1499,7 @@
                     "english": "I'm going to use...",
                     "spanish": "Voy a usar...",
                     "pronunciation": "boy · ah · oo-SAR",
-                    "tip": "\"Voy a usar el espejo\" — when introducing a tool",
+                    "tip": "\"Voy a usar el espejo\" = I’m going to use the mirror",
                     "what_you_hear": null
                   },
                   {
@@ -1490,7 +1508,7 @@
                     "english": "I'm going to measure...",
                     "spanish": "Voy a medir...",
                     "pronunciation": "boy · ah · meh-DEER",
-                    "tip": "For perio probing — \"Voy a medir sus encías\"",
+                    "tip": "\"Voy a medir sus encías\" = I'm going to measure your gums",
                     "what_you_hear": null
                   },
                   {
@@ -1499,7 +1517,7 @@
                     "english": "I found...",
                     "spanish": "Encontré...",
                     "pronunciation": "en-kon-TREH",
-                    "tip": "\"Encontré una caries\" — naming a finding",
+                    "tip": "\"Encontré una caries\" = I found a cavity",
                     "what_you_hear": null
                   },
                   {
@@ -1508,7 +1526,7 @@
                     "english": "This is...",
                     "spanish": "Este es...",
                     "pronunciation": "EHS-teh · ehs",
-                    "tip": "\"Este es el espejo\" or \"Este es un absceso\" — showing tools or findings",
+                    "tip": "\"Este es un espejo\" = this is a mirror",
                     "what_you_hear": null
                   }
                 ]
@@ -1536,7 +1554,7 @@
                     "english": "Teeth",
                     "spanish": "Los dientes",
                     "pronunciation": "lohs · DYEN-tehs",
-                    "tip": "",
+                    "tip": "El diente → los dientes.",
                     "what_you_hear": null
                   },
                   {
@@ -1545,7 +1563,7 @@
                     "english": "Molar",
                     "spanish": "La muela",
                     "pronunciation": "lah · MWEH-lah",
-                    "tip": "Patients use this for any back tooth",
+                    "tip": "",
                     "what_you_hear": null
                   },
                   {
@@ -1609,7 +1627,7 @@
                     "english": "Chin",
                     "spanish": "El mentón / La barbilla",
                     "pronunciation": "el · men-TOHN / lah · bar-BEE-yah",
-                    "tip": "",
+                    "tip": "Mentón is the clinical term; barbilla is colloquial.",
                     "what_you_hear": null
                   },
                   {
@@ -1627,7 +1645,7 @@
                     "english": "Lips",
                     "spanish": "Los labios",
                     "pronunciation": "lohs · LAH-byohs",
-                    "tip": "",
+                    "tip": "Cognate with \"labial\"",
                     "what_you_hear": null
                   },
                   {
@@ -1654,7 +1672,7 @@
                     "english": "Lymph nodes",
                     "spanish": "Los ganglios",
                     "pronunciation": "lohs · GAN-glyohs",
-                    "tip": "Most patients understand this — key for the neck palpation",
+                    "tip": "Most patients understand this and it can be used for neck palpation",
                     "what_you_hear": null
                   }
                 ]
@@ -1673,7 +1691,7 @@
                     "english": "A mirror",
                     "spanish": "Un espejo",
                     "pronunciation": "oon · ehs-PEH-hoh",
-                    "tip": "",
+                    "tip": "No direct cognate, but the root spec- (Latin: to look) can be found in speculum and inspect",
                     "what_you_hear": null
                   },
                   {
@@ -1682,7 +1700,7 @@
                     "english": "A probe",
                     "spanish": "Una sonda",
                     "pronunciation": "OO-nah · SOHN-dah",
-                    "tip": "",
+                    "tip": "can also say \"esto es para medir las encías.\" = this is for measuring your gums",
                     "what_you_hear": null
                   },
                   {
@@ -1700,7 +1718,7 @@
                     "english": "Air / water",
                     "spanish": "Aire / agua",
                     "pronunciation": "EYE-reh / AH-gwah",
-                    "tip": "\"Voy a soplar aire\" — I'm going to blow air",
+                    "tip": "\"Voy a soplar aire\" = I'm going to blow air",
                     "what_you_hear": null
                   },
                   {
@@ -1718,7 +1736,7 @@
                     "english": "Explorer",
                     "spanish": "Un explorador",
                     "pronunciation": "oon · ehx-ploh-rah-DOR",
-                    "tip": "",
+                    "tip": "Can also say “esto es para revisar los dientes” = this is for checking your teeth",
                     "what_you_hear": null
                   }
                 ]
@@ -1746,7 +1764,7 @@
                     "english": "A crack",
                     "spanish": "Una quebradura / rajadura",
                     "pronunciation": "OO-nah · keh-brah-DOO-rah / rah-hah-DOO-rah",
-                    "tip": "",
+                    "tip": "\"Encontré una grieta en este diente\" = I found a crack on this tooth.",
                     "what_you_hear": null
                   },
                   {
@@ -1755,7 +1773,7 @@
                     "english": "Tartar",
                     "spanish": "Sarro",
                     "pronunciation": "SAH-rroh",
-                    "tip": "Nearly universal finding — name it gently",
+                    "tip": "\"Hay sarro en sus dientes\" = There is tartar on your teeth.",
                     "what_you_hear": null
                   },
                   {
@@ -1764,7 +1782,7 @@
                     "english": "Plaque",
                     "spanish": "Placa",
                     "pronunciation": "PLAH-kah",
-                    "tip": "",
+                    "tip": "\"Hay placa en sus dientes\" = There is plaque on your teeth.",
                     "what_you_hear": null
                   },
                   {
@@ -1773,7 +1791,7 @@
                     "english": "An ulcer / sore",
                     "spanish": "Una llaga / úlcera",
                     "pronunciation": "OO-nah · YAH-gah / OOL-seh-rah",
-                    "tip": "\"Llaga\" is colloquial; \"úlcera\" is clinical",
+                    "tip": "\"Tiene una llaga aquí\" = You have a sore here",
                     "what_you_hear": null
                   },
                   {
@@ -1782,7 +1800,7 @@
                     "english": "Inflammation",
                     "spanish": "Inflamación",
                     "pronunciation": "een-flah-mah-SYOHN",
-                    "tip": "",
+                    "tip": "\"Las encías están inflamadas\" = Your gums are inflamed",
                     "what_you_hear": null
                   },
                   {
@@ -1791,7 +1809,7 @@
                     "english": "Dry mouth",
                     "spanish": "Boca seca",
                     "pronunciation": "BOH-kah · SEH-kah",
-                    "tip": "",
+                    "tip": "\"Noto que tiene la boca muy seca\" = I notice your mouth is very dry.",
                     "what_you_hear": null
                   },
                   {
@@ -1800,7 +1818,7 @@
                     "english": "Gum recession",
                     "spanish": "Recesión / Encía bajada",
                     "pronunciation": "rreh-seh-SYOHN / en-SEE-ah · bah-HAH-dah",
-                    "tip": "\"Encía bajada\" (gum gone down) is what patients understand",
+                    "tip": "\"Las encías se están bajando un poco\" = Your gums are receding a little.",
                     "what_you_hear": null
                   }
                 ]
@@ -1864,7 +1882,7 @@
                     "english": "Don't bite yet",
                     "spanish": "No muerda todavía",
                     "pronunciation": "noh · MWER-dah · toh-dah-VEE-ah",
-                    "tip": "When prepping bite paper or impression material",
+                    "tip": "Todavía = still/yet. No ____ todavía = not yet. Todavía pairs with many commands: no escupa todavía, no cierre todavía.",
                     "what_you_hear": null
                   }
                 ]
@@ -1996,7 +2014,7 @@
                     "english": "It's not going to hurt",
                     "spanish": "No le va a doler",
                     "pronunciation": "noh · leh · bah · ah · doh-LER",
-                    "tip": "Only when you're sure — patients hold you to it",
+                    "tip": "va a = is going to (third person)",
                     "what_you_hear": null
                   }
                 ]
@@ -2012,9 +2030,9 @@
                   {
                     "id": "ie_09_001",
                     "type": "provider",
-                    "english": "The gum is inflamed / swollen",
-                    "spanish": "La encía está inflamada / hinchada",
-                    "pronunciation": "lah · en-SEE-ah · ehs-TAH · een-flah-MAH-dah / een-CHAH-dah",
+                    "english": "The gums are inflamed / swollen",
+                    "spanish": "Las encías están inflamadas / hinchadas",
+                    "pronunciation": "lahs · en-SEE-ahs · ehs-TAH · een-flah-MAH-dahs / een-CHAH-dahs",
                     "tip": "\"Hinchada\" is the more colloquial of the two",
                     "what_you_hear": null
                   },
@@ -2024,7 +2042,7 @@
                     "english": "The gums are bleeding",
                     "spanish": "Las encías están sangrando",
                     "pronunciation": "lahs · en-SEE-ahs · ehs-TAN · san-GRAN-doh",
-                    "tip": "",
+                    "tip": "Están + -ando/-iendo = are currently -ing. Están sangrando = are bleeding (happening now)",
                     "what_you_hear": null
                   },
                   {
@@ -2033,7 +2051,7 @@
                     "english": "There is a white / red patch",
                     "spanish": "Hay una mancha blanca / roja",
                     "pronunciation": "eye · OO-nah · MAN-chah · BLAN-kah / RROH-hah",
-                    "tip": "leukoplakia / erythroplakia",
+                    "tip": "leukoplakia / erythroplakia. Hay = there is/there are",
                     "what_you_hear": null
                   },
                   {
@@ -2079,7 +2097,7 @@
                     "english": "We need to take an X-ray",
                     "spanish": "Necesitamos tomar una radiografía",
                     "pronunciation": "neh-seh-see-TAH-mohs · toh-MAR · OO-nah · rah-dyoh-grah-FEE-ah",
-                    "tip": "",
+                    "tip": "Necesitamos = we need. The -amos ending marks \"we.\" Compare: necesito (I need), necesita (you need), necesitamos (we need).",
                     "what_you_hear": null
                   },
                   {
@@ -2169,7 +2187,7 @@
                     "english": "I need to rest",
                     "spanish": "Necesito descansar",
                     "pronunciation": "neh-seh-SEE-toh · dehs-kan-SAR",
-                    "tip": "Less urgent than \"Pare\"",
+                    "tip": "",
                     "what_you_hear": null
                   },
                   {
@@ -2178,7 +2196,7 @@
                     "english": "It's bothering me",
                     "spanish": "Me está molestando",
                     "pronunciation": "meh · ehs-TAH · moh-lehs-TAN-doh",
-                    "tip": "Mild discomfort signal",
+                    "tip": "",
                     "what_you_hear": null
                   },
                   {
@@ -2242,7 +2260,7 @@
                     "english": "Is it serious?",
                     "spanish": "¿Es grave?",
                     "pronunciation": "ehs · GRAH-beh",
-                    "tip": "",
+                    "tip": "Cognate with \"Grave\" in english",
                     "what_you_hear": null
                   }
                 ]
