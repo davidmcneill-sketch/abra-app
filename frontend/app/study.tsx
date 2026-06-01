@@ -22,6 +22,7 @@ import {
   getLessonById,
 } from '../src/data/dataset';
 import { colors, fonts, radius, spacing } from '../src/theme';
+import { posthog } from '../src/analytics';
 
 type Mode = 'review' | 'learn';
 
@@ -107,6 +108,18 @@ export default function StudyScreen() {
     return out;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const sessionStartTime = useRef(Date.now());
+
+  // Fire session-start events once on mount.
+  useEffect(() => {
+    if (mode === 'learn' && lessonId) {
+      posthog.capture('lesson_started', { lesson_id: lessonId });
+    } else if (mode === 'review') {
+      posthog.capture('review_session_started', { card_count: initialQueue.length });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
   const [currentIdx, setCurrentIdx] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -188,8 +201,14 @@ export default function StudyScreen() {
       if (mode === 'learn' && lessonId) {
         markLessonCompleteIfDone(lessonId);
       }
+      if (mode === 'review') {
+        posthog.capture('review_session_completed', {
+          card_count: initialQueue.length,
+          duration_seconds: Math.round((Date.now() - sessionStartTime.current) / 1000),
+        });
+      }
     }
-  }, [sessionEnded, mode, lessonId, markLessonCompleteIfDone]);
+  }, [sessionEnded, mode, lessonId, markLessonCompleteIfDone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleRate = useCallback(
     (rating: Rating) => {
@@ -212,6 +231,7 @@ export default function StudyScreen() {
       });
 
       const next = rateCard(cardId, rating);
+      posthog.capture('card_rated', { rating });
 
       // Decide if card stays in active session.
       // Stays if: rating put it back to learning, or rating is again on a

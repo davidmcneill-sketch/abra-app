@@ -17,12 +17,13 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getCardIndex, getDataset } from '../../src/data/dataset';
 import { newRecord, statusLabel, timeUntilDueLabel } from '../../src/store/sm2';
 import { CardIndexEntry, CustomCard } from '../../src/data/types';
+import { posthog } from '../../src/analytics';
 
 const K_BROWSE_TOOLTIP = 'browseTabTooltipSeen';
 
@@ -35,6 +36,12 @@ export default function BrowseTab() {
   const [detail, setDetail] = useState<CardIndexEntry | null>(null);
   const [addCardVisible, setAddCardVisible] = useState(false);
   const [tooltipVisible, setTooltipVisible] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      posthog.capture('browse_tab_opened');
+    }, [])
+  );
 
   useEffect(() => {
     AsyncStorage.getItem(K_BROWSE_TOOLTIP).then((val) => {
@@ -424,6 +431,7 @@ function AddCardSheet({
       createdAt: Date.now(),
     };
     await addCustomCard(card);
+    posthog.capture('custom_card_created', { suggest_toggled: suggest });
     if (suggest) {
       const role = profileType ?? 'Unknown';
       const subject = encodeURIComponent('Card Suggestion');

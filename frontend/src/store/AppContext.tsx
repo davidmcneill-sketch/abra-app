@@ -3,6 +3,7 @@ import { getAllLessons, getCardById, getDataset, getCardIndex, setCustomCards as
 import { CustomCard, Lesson, RawCard } from '../data/types';
 import { applyRating, newRecord, Rating, SM2Record, statusLabel } from './sm2';
 import { Storage, todayKey, runMigration } from './storage';
+import { posthog } from '../analytics';
 
 interface ProgressTotals {
   unseen: number;
@@ -153,6 +154,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       await Storage.setStreak({ count: newCount, lastDay: today, cardsToday: newToday });
       setStreakCount(newCount);
       setCardsToday(newToday);
+
+      const MILESTONES = [3, 7, 14, 30];
+      if (MILESTONES.includes(newCount) && newCount > s.count) {
+        posthog.capture('streak_milestone', { day: newCount });
+      }
     })();
 
     return next;
@@ -208,6 +214,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const nextLC = { ...latestLC, [lessonId]: true };
     setLessonComplete(nextLC);
     await Storage.setLessonComplete(nextLC);
+    posthog.capture('lesson_completed', { lesson_id: lessonId });
 
     // Check intro complete.
     const introIds = getDataset().intro.lessons.map((l) => l.id);
@@ -215,6 +222,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (introDone && !introComplete) {
       setIntroComplete(true);
       await Storage.setIntroComplete(true);
+      posthog.capture('intro_path_completed');
     }
   }, [introComplete]);
 

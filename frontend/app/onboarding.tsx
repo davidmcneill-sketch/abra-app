@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { colors, fonts, radius, spacing } from '../src/theme';
 import { useApp } from '../src/store/AppContext';
+import { posthog } from '../src/analytics';
 
 const screens = [
   null, // index 0 — profile selection screen handled separately
@@ -47,6 +48,7 @@ export default function Onboarding() {
     }
     if (step >= screens.length - 1) {
       await finishOnboarding();
+      posthog.capture('onboarding_completed', { role: profile ?? 'unknown' });
       router.replace('/(tabs)/learn');
       return;
     }

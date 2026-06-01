@@ -14,8 +14,10 @@ import {
   Lora_600SemiBold,
   Lora_700Bold,
 } from '@expo-google-fonts/lora';
+import { PostHogProvider } from 'posthog-react-native';
 import { AppProvider } from '../src/store/AppContext';
 import { colors, fonts } from '../src/theme';
+import { posthog } from '../src/analytics';
 import {
   configureNotificationChannel,
   requestPermissionsIfNeeded,
@@ -46,6 +48,12 @@ export default function RootLayout() {
   });
   const [hidden, setHidden] = useState(false);
   const appState = useRef<AppStateStatus>(AppState.currentState);
+
+  // ── Analytics: app_opened ──────────────────────────────────────────────────
+  useEffect(() => {
+    posthog.capture('app_opened');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ── Splash screen ──────────────────────────────────────────────────────────
   useEffect(() => {
@@ -113,20 +121,22 @@ export default function RootLayout() {
   }
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <AppProvider>
-          <StatusBar style="dark" />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.bg },
-              animation: 'fade',
-            }}
-          />
-        </AppProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <PostHogProvider client={posthog} autocapture={false}>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <AppProvider>
+            <StatusBar style="dark" />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.bg },
+                animation: 'fade',
+              }}
+            />
+          </AppProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </PostHogProvider>
   );
 }
 
