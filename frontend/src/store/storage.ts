@@ -10,6 +10,7 @@ const K_ONBOARDING = 'abra:onboardingComplete';
 const K_TUTORIAL = 'abra:tutorialComplete';
 const K_PROFILE = 'abra:profileType'; // 'dentist' | 'student'
 const K_STREAK = 'abra:streak';
+const K_LONGEST_STREAK = 'abra:longestStreak';
 const K_CUSTOM_CARDS = 'abra:customCards';
 // Tracks whether we've already shown the OS notification permission dialog.
 // Not cleared on resetAll — we only ever ask once per device install.
@@ -97,6 +98,14 @@ export const Storage = {
     await AsyncStorage.setItem(K_STREAK, JSON.stringify(s));
   },
 
+  async getLongestStreak(): Promise<number> {
+    const v = await AsyncStorage.getItem(K_LONGEST_STREAK);
+    return v ? parseInt(v, 10) : 0;
+  },
+  async setLongestStreak(n: number) {
+    await AsyncStorage.setItem(K_LONGEST_STREAK, String(n));
+  },
+
   async getCustomCards(): Promise<CustomCard[]> {
     const raw = await AsyncStorage.getItem(K_CUSTOM_CARDS);
     if (!raw) return [];
@@ -116,6 +125,7 @@ export const Storage = {
       K_TUTORIAL,
       K_PROFILE,
       K_STREAK,
+      K_LONGEST_STREAK,
       K_CUSTOM_CARDS,
     ]);
   },

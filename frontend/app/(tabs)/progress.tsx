@@ -24,9 +24,14 @@ interface SectionEntry {
 }
 
 export default function ProgressTab() {
-  const { totals, records, resetAll } = useApp();
+  const { totals, records, resetAll, streakCount, longestStreak } = useApp();
   const ds = getDataset();
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const totalCards = totals.unseen + totals.learning + totals.review + totals.mature + totals.suspended;
+  const progressPct = totalCards > 0
+    ? Math.round(((totals.learning + totals.review + totals.mature) / totalCards) * 100)
+    : 0;
 
   const allSections = useMemo(() => {
     const out: SectionEntry[] = [];
@@ -98,12 +103,29 @@ export default function ProgressTab() {
           </Pressable>
         </View>
 
-        <View style={styles.totalsBlock}>
-          <SummaryRow label="Unseen" value={totals.unseen} color={colors.inkFaint} />
-          <SummaryRow label="Learning" value={totals.learning} color={colors.hardInk} />
-          <SummaryRow label="Review" value={totals.review} color={colors.terracotta} />
-          <SummaryRow label="Mature" value={totals.mature} color={colors.goodInk} />
-          <SummaryRow label="Suspended" value={totals.suspended} color={colors.inkMuted} />
+        {/* Total progress bar */}
+        <View style={styles.progressBarBlock}>
+          <View style={styles.progressBarLabelRow}>
+            <Text style={styles.progressBarLabel}>Total progress</Text>
+            <Text style={styles.progressBarPct}>{progressPct}%</Text>
+          </View>
+          <View style={styles.progressBarTrack}>
+            <View style={[styles.progressBarFill, { width: `${progressPct}%` }]} />
+          </View>
+        </View>
+
+        {/* Streak boxes */}
+        <View style={styles.streakRow}>
+          <View style={styles.streakBox}>
+            <Text style={styles.streakNumber}>{streakCount}</Text>
+            <Text style={styles.streakLabel}>Current streak</Text>
+            <Text style={styles.streakSub}>days</Text>
+          </View>
+          <View style={styles.streakBox}>
+            <Text style={styles.streakNumber}>{longestStreak}</Text>
+            <Text style={styles.streakLabel}>Longest streak</Text>
+            <Text style={styles.streakSub}>days</Text>
+          </View>
         </View>
 
         <Text style={styles.sectionHeading}>By section</Text>
@@ -170,17 +192,6 @@ export default function ProgressTab() {
         </Pressable>
       </Modal>
     </SafeAreaView>
-  );
-}
-
-function SummaryRow({ label, value, color }: { label: string; value: number; color: string }) {
-  return (
-    <View style={styles.sumRow}>
-      <View style={[styles.sumDot, { backgroundColor: color }]} />
-      <Text style={styles.sumLabel}>{label}</Text>
-      <View style={{ flex: 1 }} />
-      <Text style={styles.sumValue}>{value}</Text>
-    </View>
   );
 }
 
@@ -265,34 +276,68 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.ink,
   },
-  totalsBlock: {
-    backgroundColor: colors.cardBg,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.divider,
-    gap: 4,
+  progressBarBlock: {
+    marginTop: spacing.md,
+    gap: spacing.xs,
   },
-  sumRow: {
+  progressBarLabelRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 6,
-    gap: spacing.sm,
+    justifyContent: 'space-between',
+    alignItems: 'baseline',
   },
-  sumDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  sumLabel: {
+  progressBarLabel: {
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 13,
     color: colors.inkSoft,
   },
-  sumValue: {
+  progressBarPct: {
     fontFamily: fonts.semibold,
-    fontSize: 16,
+    fontSize: 13,
+    color: colors.terracotta,
+  },
+  progressBarTrack: {
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: colors.divider,
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: '100%',
+    borderRadius: 4,
+    backgroundColor: colors.terracotta,
+  },
+  streakRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+  },
+  streakBox: {
+    flex: 1,
+    backgroundColor: colors.cardBg,
+    borderRadius: radius.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    alignItems: 'center',
+    gap: 2,
+  },
+  streakNumber: {
+    fontFamily: fonts.bold,
+    fontSize: 28,
     color: colors.ink,
+    lineHeight: 34,
+  },
+  streakLabel: {
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    color: colors.inkSoft,
+    textAlign: 'center',
+  },
+  streakSub: {
+    fontFamily: fonts.italic,
+    fontSize: 11,
+    color: colors.inkMuted,
   },
   sectionHeading: {
     fontFamily: fonts.italic,

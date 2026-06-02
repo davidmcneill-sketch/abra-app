@@ -22,6 +22,7 @@ interface AppCtxValue {
   tutorialComplete: boolean;
   profileType: string | null;
   streakCount: number;
+  longestStreak: number;
   cardsToday: number;
   // counts:
   reviewsDue: number;
@@ -65,6 +66,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [tutorialComplete, setTutorialComplete] = useState(false);
   const [profileType, setProfileType] = useState<string | null>(null);
   const [streakCount, setStreakCount] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
   const [cardsToday, setCardsToday] = useState(0);
   const [customCards, setCustomCards] = useState<CustomCard[]>([]);
   const [, forceTick] = useState(0);
@@ -81,7 +83,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const ds = getDataset();
       await runMigration(ds.meta.dataVersion);
 
-      const [recs, lc, ic, oc, tc, prof, streak, cc] = await Promise.all([
+      const [recs, lc, ic, oc, tc, prof, streak, longest, cc] = await Promise.all([
         Storage.getAllSM2(),
         Storage.getLessonComplete(),
         Storage.getIntroComplete(),
@@ -89,6 +91,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         Storage.getTutorialComplete(),
         Storage.getProfile(),
         Storage.getStreak(),
+        Storage.getLongestStreak(),
         Storage.getCustomCards(),
       ]);
       setRecords(recs);
@@ -98,6 +101,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setTutorialComplete(tc);
       setProfileType(prof);
       setStreakCount(streak.count);
+      setLongestStreak(Math.max(longest, streak.count));
       setCardsToday(streak.lastDay === todayKey() ? streak.cardsToday : 0);
       setCustomCards(cc);
       setCustomCardsInDataset(cc);
@@ -154,6 +158,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       await Storage.setStreak({ count: newCount, lastDay: today, cardsToday: newToday });
       setStreakCount(newCount);
       setCardsToday(newToday);
+      setLongestStreak((prev) => {
+        if (newCount > prev) {
+          Storage.setLongestStreak(newCount);
+          return newCount;
+        }
+        return prev;
+      });
 
       const MILESTONES = [3, 7, 14, 30];
       if (MILESTONES.includes(newCount) && newCount > s.count) {
@@ -250,6 +261,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setTutorialComplete(false);
     setProfileType(null);
     setStreakCount(0);
+    setLongestStreak(0);
     setCardsToday(0);
     setCustomCards([]);
     setCustomCardsInDataset([]);
@@ -355,6 +367,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     tutorialComplete,
     profileType,
     streakCount,
+    longestStreak,
     cardsToday,
     reviewsDue,
     reviewsDueTomorrow,
