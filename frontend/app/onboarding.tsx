@@ -88,18 +88,60 @@ export default function Onboarding() {
               <Text style={styles.choiceSub}>I see patients and need clinical Spanish today.</Text>
             </Pressable>
             <Pressable
-              onPress={() => setLocalProfile('student')}
+              onPress={() => setLocalProfile('dental_student')}
               style={[
                 styles.choice,
-                profile === 'student' && styles.choiceActive,
+                profile === 'dental_student' && styles.choiceActive,
               ]}
-              testID="profile-student"
+              testID="profile-dental_student"
             >
               <Text style={[
                 styles.choiceLabel,
-                profile === 'student' && styles.choiceLabelActive,
-              ]}>Student</Text>
-              <Text style={styles.choiceSub}>I'm learning the language alongside my training.</Text>
+                profile === 'dental_student' && styles.choiceLabelActive,
+              ]}>Dental Student</Text>
+              <Text style={styles.choiceSub}>I'm training to become a dentist.</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setLocalProfile('hygienist')}
+              style={[
+                styles.choice,
+                profile === 'hygienist' && styles.choiceActive,
+              ]}
+              testID="profile-hygienist"
+            >
+              <Text style={[
+                styles.choiceLabel,
+                profile === 'hygienist' && styles.choiceLabelActive,
+              ]}>Dental Hygienist</Text>
+              <Text style={styles.choiceSub}>I provide preventive care and patient education.</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setLocalProfile('hygiene_student')}
+              style={[
+                styles.choice,
+                profile === 'hygiene_student' && styles.choiceActive,
+              ]}
+              testID="profile-hygiene_student"
+            >
+              <Text style={[
+                styles.choiceLabel,
+                profile === 'hygiene_student' && styles.choiceLabelActive,
+              ]}>Hygiene Student</Text>
+              <Text style={styles.choiceSub}>I'm training to become a dental hygienist.</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setLocalProfile('assistant')}
+              style={[
+                styles.choice,
+                profile === 'assistant' && styles.choiceActive,
+              ]}
+              testID="profile-assistant"
+            >
+              <Text style={[
+                styles.choiceLabel,
+                profile === 'assistant' && styles.choiceLabelActive,
+              ]}>Dental Assistant</Text>
+              <Text style={styles.choiceSub}>I assist chairside and work directly with patients.</Text>
             </Pressable>
           </View>
         )}
