@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../../src/store/AppContext';
@@ -28,7 +28,7 @@ export default function ProgressTab() {
   const ds = getDataset();
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const totalCards = totals.unseen + totals.learning + totals.review + totals.mature + totals.suspended;
+  const totalCards = totals.unseen + totals.learning + totals.review + totals.mature;
   const progressPct = totalCards > 0
     ? Math.round(((totals.learning + totals.review + totals.mature) / totalCards) * 100)
     : 0;
@@ -142,16 +142,12 @@ export default function ProgressTab() {
               <View style={styles.barLine}>
                 <SegmentBar s={row.s} />
                 <Text style={styles.countLabel}>
-                  {row.s.total - row.s.unseen} / {row.s.total}
+                  {row.s.total - row.s.suspended - row.s.unseen} / {row.s.total - row.s.suspended}
                 </Text>
               </View>
             )}
           </View>
         ))}
-
-        <Pressable onPress={resetAll} style={styles.resetBtn} testID="reset-progress">
-          <Text style={styles.resetLabel}>Reset all progress</Text>
-        </Pressable>
 
         <Pressable
           onPress={() => Linking.openURL('https://www.notion.so/Privacy-Policy-36131b1faf0480759697e23f4434389c?source=copy_link')}
@@ -187,6 +183,23 @@ export default function ProgressTab() {
               <Ionicons name="mail-outline" size={20} color={colors.terracotta} style={styles.settingsRowIcon} />
               <Text style={styles.settingsRowLabel}>Give Feedback</Text>
               <Ionicons name="chevron-forward" size={16} color={colors.inkFaint} />
+            </Pressable>
+
+            <Pressable
+              style={styles.resetInModal}
+              testID="reset-progress"
+              onPress={() =>
+                Alert.alert(
+                  'Reset all progress?',
+                  "This will erase all your card progress and streak data. This can't be undone.",
+                  [
+                    { text: 'Cancel', style: 'cancel' },
+                    { text: 'Reset', style: 'destructive', onPress: resetAll },
+                  ]
+                )
+              }
+            >
+              <Text style={styles.resetInModalLabel}>Reset all progress</Text>
             </Pressable>
           </Pressable>
         </Pressable>
@@ -395,16 +408,16 @@ const styles = StyleSheet.create({
     color: colors.inkMuted,
     textAlign: 'right',
   },
-  resetBtn: {
-    marginTop: spacing.xl,
-    alignSelf: 'center',
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
+  resetInModal: {
+    marginTop: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
   },
-  resetLabel: {
-    fontFamily: fonts.italic,
-    color: colors.inkFaint,
-    fontSize: 12,
+  resetInModalLabel: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.againInk,
   },
   privacyLink: {
     alignSelf: 'center',
