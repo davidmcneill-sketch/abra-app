@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { Check } from 'lucide-react-native';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getDataset } from '../../src/data/dataset';
@@ -130,24 +131,34 @@ export default function ProgressTab() {
 
         <Text style={styles.sectionHeading}>By section</Text>
 
-        {sectionStats.map((row) => (
-          <View key={row.id} style={styles.sectionRow} testID={`prog-${row.id}`}>
-            <View style={styles.titleLine}>
-              <Text style={styles.sectionLabel}>{row.label}</Text>
-              {row.comingSoon && (
-                <Text style={styles.comingSoonBadge}>Coming soon</Text>
+        {sectionStats.map((row) => {
+          const nonSuspended = row.s.total - row.s.suspended;
+          const isComplete = !row.comingSoon && nonSuspended > 0 && row.s.unseen === 0;
+          return (
+            <View key={row.id} style={styles.sectionRow} testID={`prog-${row.id}`}>
+              <View style={styles.titleLine}>
+                <Text style={styles.sectionLabel}>{row.label}</Text>
+                {row.comingSoon && (
+                  <Text style={styles.comingSoonBadge}>Coming soon</Text>
+                )}
+              </View>
+              {!row.comingSoon && (
+                <View style={styles.barLine}>
+                  <SegmentBar s={row.s} />
+                  {isComplete ? (
+                    <View style={styles.completionCircle}>
+                      <Check size={16} color={colors.goodInk} strokeWidth={2.5} />
+                    </View>
+                  ) : (
+                    <Text style={styles.countLabel}>
+                      {nonSuspended - row.s.unseen} / {nonSuspended}
+                    </Text>
+                  )}
+                </View>
               )}
             </View>
-            {!row.comingSoon && (
-              <View style={styles.barLine}>
-                <SegmentBar s={row.s} />
-                <Text style={styles.countLabel}>
-                  {row.s.total - row.s.suspended - row.s.unseen} / {row.s.total - row.s.suspended}
-                </Text>
-              </View>
-            )}
-          </View>
-        ))}
+          );
+        })}
 
         <Pressable
           onPress={() => Linking.openURL('https://www.notion.so/Privacy-Policy-36131b1faf0480759697e23f4434389c?source=copy_link')}
@@ -391,6 +402,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
+  },
+  completionCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.goodBg,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   segBar: {
     flex: 1,

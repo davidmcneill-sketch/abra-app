@@ -8,13 +8,13 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { EyeOff } from 'lucide-react-native';
 import Flashcard from '../src/components/Flashcard';
 import RatingButtons from '../src/components/RatingButtons';
 import { useApp } from '../src/store/AppContext';
 import {
   newRecord,
   Rating,
-  SM2Record,
 } from '../src/store/sm2';
 import {
   getCardById,
@@ -46,7 +46,6 @@ export default function StudyScreen() {
   const {
     records,
     rateCard,
-    applyRecord,
     toggleSuspend,
     markLessonCompleteIfDone,
     tutorialComplete,
@@ -124,11 +123,6 @@ export default function StudyScreen() {
   const [currentIdx, setCurrentIdx] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [now, setNow] = useState(Date.now());
-  const [previous, setPrevious] = useState<{
-    cardId: string;
-    rec: SM2Record | undefined;
-    queueSnapshot: QueueItem[];
-  } | null>(null);
   const [tutorialStep, setTutorialStep] = useState<number>(
     mode === 'learn' && !tutorialComplete ? 1 : 0
   );
@@ -223,13 +217,6 @@ export default function StudyScreen() {
       // flipped=true state (which would briefly expose the answer).
       setFlipped(false);
 
-      // Snapshot for undo BEFORE mutation.
-      setPrevious({
-        cardId,
-        rec: records[cardId] ? { ...records[cardId] } : undefined,
-        queueSnapshot: queue.slice(),
-      });
-
       const next = rateCard(cardId, rating);
       posthog.capture('card_rated', { rating });
 
@@ -291,22 +278,7 @@ export default function StudyScreen() {
     toggleSuspend(item.cardId);
     // Remove from session immediately.
     setQueue((prev) => prev.filter((_, i) => i !== currentIdx));
-    setPrevious(null);
   }, [currentIdx, queue, toggleSuspend]);
-
-  const handleUndo = useCallback(() => {
-    if (!previous) return;
-    // Restore SM-2 record.
-    if (previous.rec) {
-      applyRecord(previous.rec);
-    } else {
-      // The card had no record before — set a fresh new record.
-      applyRecord(newRecord(previous.cardId, Date.now()));
-    }
-    setQueue(previous.queueSnapshot);
-    setPrevious(null);
-    setFlipped(false);
-  }, [previous, applyRecord]);
 
   const exit = useCallback(() => {
     router.back();
@@ -362,7 +334,9 @@ export default function StudyScreen() {
           <Counter color={colors.hardInk} value={counts.learning} label="Learning" />
           <Counter color={colors.terracotta} value={counts.review} label="Review" />
         </View>
-        <View style={{ width: 24 }} />
+        <Pressable onPress={handleSuspend} hitSlop={12} testID="suspend-btn">
+          <EyeOff size={20} color={colors.inkMuted} />
+        </Pressable>
       </View>
 
       {/* Card */}
@@ -376,18 +350,6 @@ export default function StudyScreen() {
           onLongPress={handleSuspend}
         />
       </View>
-
-      {/* Undo button */}
-      {previous && (
-        <Pressable
-          onPress={handleUndo}
-          style={styles.undoBtn}
-          testID="undo-btn"
-        >
-          <Ionicons name="arrow-undo" size={14} color={colors.inkMuted} />
-          <Text style={styles.undoLabel}>Undo last</Text>
-        </Pressable>
-      )}
 
       {/* Rating buttons — always visible */}
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + spacing.md }]}>
@@ -514,23 +476,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.md,
     justifyContent: 'center',
-  },
-  undoBtn: {
-    position: 'absolute',
-    top: 60,
-    right: spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radius.md,
-    backgroundColor: '#F4EFE8',
-  },
-  undoLabel: {
-    fontFamily: fonts.italic,
-    color: colors.inkMuted,
-    fontSize: 11,
   },
   bottomBar: {
     paddingTop: spacing.md,
