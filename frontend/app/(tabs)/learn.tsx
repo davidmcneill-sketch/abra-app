@@ -8,6 +8,103 @@ import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getDataset } from '../../src/data/dataset';
 import { Lesson } from '../../src/data/types';
 
+// Pure-RN circular progress ring using two clipped rotating half-discs.
+// A white "hole" punched over the fill creates the stroke arc effect.
+function SectionProgressRing({ completed, total }: { completed: number; total: number }) {
+  const DIAM = 44;
+  const R = 22;
+  const STROKE = 3;
+  const HOLE = DIAM - STROKE * 2;
+
+  const pct = total === 0 ? 0 : Math.min(1, completed / total);
+
+  // Negative rotation = CCW pivot, which sweeps the visible terracotta fill
+  // clockwise from 12 o'clock as pct increases.
+  const rightRotate = `${Math.max(-180, -pct * 360)}deg`;
+  const leftRotate = `${pct > 0.5 ? Math.max(-180, -(pct - 0.5) * 360) : 0}deg`;
+
+  return (
+    <View style={{ width: DIAM, height: DIAM }}>
+      {/* Gray track ring */}
+      <View style={{
+        position: 'absolute', width: DIAM, height: DIAM,
+        borderRadius: R, borderWidth: STROKE, borderColor: '#E0DDD8',
+      }} />
+
+      {/* Right-half fill: pivot rotates CCW, sweeping fill into the right clip */}
+      <View style={{
+        position: 'absolute', right: 0, top: 0,
+        width: R, height: DIAM, overflow: 'hidden',
+      }}>
+        <View style={{
+          position: 'absolute', left: -R, top: 0,
+          width: DIAM, height: DIAM,
+          transform: [{ rotate: rightRotate }],
+        }}>
+          <View style={{
+            position: 'absolute', left: 0, top: 0,
+            width: R, height: DIAM, overflow: 'hidden',
+          }}>
+            <View style={{
+              position: 'absolute', left: 0, top: 0,
+              width: DIAM, height: DIAM,
+              borderRadius: R, backgroundColor: colors.terracotta,
+            }} />
+          </View>
+        </View>
+      </View>
+
+      {/* Left-half fill: same mechanism, mirrored horizontally */}
+      <View style={{
+        position: 'absolute', left: 0, top: 0,
+        width: R, height: DIAM, overflow: 'hidden',
+      }}>
+        <View style={{
+          position: 'absolute', left: 0, top: 0,
+          width: DIAM, height: DIAM,
+          transform: [{ rotate: leftRotate }],
+        }}>
+          <View style={{
+            position: 'absolute', left: R, top: 0,
+            width: R, height: DIAM, overflow: 'hidden',
+          }}>
+            <View style={{
+              position: 'absolute', left: -R, top: 0,
+              width: DIAM, height: DIAM,
+              borderRadius: R, backgroundColor: colors.terracotta,
+            }} />
+          </View>
+        </View>
+      </View>
+
+      {/* White hole creates the donut-stroke effect; fraction text sits inside */}
+      <View style={{
+        position: 'absolute',
+        left: STROKE, top: STROKE,
+        width: HOLE, height: HOLE,
+        borderRadius: HOLE / 2,
+        backgroundColor: colors.cardBg,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+        <Text
+          style={{
+            fontFamily: fonts.regular,
+            fontSize: 9,
+            color: colors.inkMuted,
+            textAlign: 'center',
+            lineHeight: 11,
+          }}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          {completed}/{total}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
 export default function LearnTab() {
   const router = useRouter();
   const { introComplete, lessonComplete, lessonsWithNewCards, introHasNewCards } = useApp();
@@ -208,6 +305,7 @@ export default function LearnTab() {
                       </View>
                     );
                   }
+                  const secCompleted = sec.lessons.filter((l) => !!lessonComplete[l.id]).length;
                   return (
                     <Pressable
                       key={sec.id}
@@ -216,13 +314,13 @@ export default function LearnTab() {
                       testID={`sec-${sec.id}`}
                     >
                       <View style={styles.secCardRow}>
-                        <View style={{ flex: 1 }}>
-                          <Text style={styles.secTitle}>{sec.title}</Text>
+                        <View style={{ flex: 1, minWidth: 0 }}>
+                          <Text style={styles.secTitle} numberOfLines={2}>{sec.title}</Text>
                           <Text style={styles.libLessonMeta}>
                             {sec.lessons.length} {sec.lessons.length === 1 ? 'lesson' : 'lessons'}
                           </Text>
                         </View>
-                        <Ionicons name="chevron-forward" size={18} color={colors.terracotta} />
+                        <SectionProgressRing completed={secCompleted} total={sec.lessons.length} />
                       </View>
                     </Pressable>
                   );

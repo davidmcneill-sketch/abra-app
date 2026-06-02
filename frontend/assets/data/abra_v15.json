@@ -160,7 +160,7 @@
             "english": "My name is ___",
             "spanish": "Me llamo ___",
             "pronunciation": "meh · YAH-moh",
-            "tip": "Me llamo Dr. Martínez.",
+            "tip": "Me llamo Dr. Schob.",
             "what_you_hear": null
           },
           {
@@ -838,6 +838,15 @@
             "spanish": "Voy a reclinarlo",
             "pronunciation": "loh / lah · boy · ah · rreh-klee-NAR-loh",
             "tip": "Lo / la can attach to the infinitive or go before the verb — both are correct: \"lo voy a reclinar\" = \"voy a reclinarlo.\"",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_12_010",
+            "type": "provider",
+            "english": "Lift your head",
+            "spanish": "Levante la cabeza",
+            "pronunciation": "leh-BAN-teh · lah · kah-BEH-sah",
+            "tip": "For placing the bib — same levante pattern as levante la mano and levante la lengua.",
             "what_you_hear": null
           },
           {
