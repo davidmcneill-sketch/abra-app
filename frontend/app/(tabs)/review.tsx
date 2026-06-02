@@ -3,12 +3,13 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'r
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { Flame } from 'lucide-react-native';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 
 export default function ReviewTab() {
   const router = useRouter();
-  const { reviewsDue, reviewsDueTomorrow, streakCount, cardsToday, reloadFromStorage } = useApp();
+  const { reviewsDue, reviewsDueTomorrow, streakCount, reloadFromStorage } = useApp();
   const [refreshing, setRefreshing] = useState(false);
 
   const onRefresh = useCallback(async () => {
@@ -29,6 +30,12 @@ export default function ReviewTab() {
     <SafeAreaView style={styles.container} edges={['top']} testID="review-tab">
       <View style={styles.header}>
         <Text style={styles.brand}>Abra</Text>
+        <View style={[styles.streakBadge, streakCount > 0 ? styles.streakBadgeActive : styles.streakBadgeZero]}>
+          <Flame size={16} color={streakCount > 0 ? colors.terracotta : '#AAAAAA'} />
+          <Text style={[styles.streakCount, { color: streakCount > 0 ? colors.terracotta : '#AAAAAA' }]}>
+            {streakCount}
+          </Text>
+        </View>
       </View>
 
       <ScrollView
@@ -88,15 +95,6 @@ export default function ReviewTab() {
           </View>
         )}
 
-        <View style={styles.metaRow}>
-          <Text style={styles.metaText}>
-            Day {streakCount}
-          </Text>
-          <Text style={styles.metaDot}>·</Text>
-          <Text style={styles.metaText}>
-            {cardsToday} {cardsToday === 1 ? 'card' : 'cards'} today
-          </Text>
-        </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -106,9 +104,30 @@ export default function ReviewTab() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     paddingBottom: spacing.sm,
+  },
+  streakBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    height: 32,
+    paddingHorizontal: spacing.sm,
+    borderRadius: 16,
+  },
+  streakBadgeActive: {
+    backgroundColor: '#FBE8DD',
+  },
+  streakBadgeZero: {
+    backgroundColor: '#E8E8E8',
+  },
+  streakCount: {
+    fontFamily: fonts.bold,
+    fontSize: 16,
   },
   brand: {
     fontFamily: fonts.bold,
@@ -188,17 +207,4 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.terracotta,
   },
-  metaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginTop: spacing.xl,
-  },
-  metaText: {
-    fontFamily: fonts.italic,
-    fontSize: 12,
-    color: colors.inkFaint,
-    letterSpacing: 0.3,
-  },
-  metaDot: { color: colors.inkFaint, fontSize: 12 },
 });
