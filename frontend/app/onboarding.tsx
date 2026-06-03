@@ -9,27 +9,30 @@ import { posthog } from '../src/analytics';
 const screens = [
   null, // index 0 — profile selection screen handled separately
   {
-    title: 'Learn once, review forever.',
+    title: "Language is a clinical skill.",
+    quote:
+      '"If you talk to a man in a language he understands, that goes to his head. If you talk to him in his language, that goes to his heart."',
+    quoteAttribution: '— Nelson Mandela',
     body:
-      "Work through lessons to learn new phrases. Come back each day to review what you've studied. The more you review, the less often a card comes back — until it's permanent memory.",
+      "Achieving fluency in a new language is an ambitious task that takes years. That is not the goal of Abra. A few dozen phrases allow you to greet a patient and give chairside commands to keep the appointment running smoothly alongside a translator. A few hundred and you can start running an appointment on your own. That's a much more attainable goal!",
   },
   {
-    title: 'How it works.',
+    title: 'Tap, reveal, rate.',
     body:
-      'Tap a card to reveal the Spanish. Then rate how well you knew it.',
+      'Tap a card to see the Spanish. Rate how well you knew it, and the app handles the rest.',
     showRatings: true,
     sub:
-      'The better you know a card, the longer it waits before coming back — from minutes, to days, to weeks, to months.',
+      'The better you know a card, the longer it waits before you see it again. Minutes become days, days become weeks, weeks become months.',
   },
   {
-    title: 'Start small.',
+    title: 'Learn once, review forever.',
     body:
-      'Every card you add today becomes a review tomorrow. Add a little each day and let your queue stay manageable.',
+      "Work through a lesson and those phrases enter your review queue. Come back each day and the app shows you what you're about to forget, right before you forget it. A few minutes a day is enough to make it stick.",
   },
   {
-    title: "You can suspend any card you don't need.",
+    title: 'Add a little each day.',
     body:
-      'Long press a card during review to hide it from your queue.',
+      'Every card you learn today comes back tomorrow. Start with one lesson and let your queue build at a pace you can keep up with.',
   },
 ];
 
@@ -85,7 +88,6 @@ export default function Onboarding() {
                 styles.choiceLabel,
                 profile === 'dentist' && styles.choiceLabelActive,
               ]}>Dentist</Text>
-              <Text style={styles.choiceSub}>I see patients and need clinical Spanish today.</Text>
             </Pressable>
             <Pressable
               onPress={() => setLocalProfile('dental_student')}
@@ -99,7 +101,6 @@ export default function Onboarding() {
                 styles.choiceLabel,
                 profile === 'dental_student' && styles.choiceLabelActive,
               ]}>Dental Student</Text>
-              <Text style={styles.choiceSub}>I'm training to become a dentist.</Text>
             </Pressable>
             <Pressable
               onPress={() => setLocalProfile('hygienist')}
@@ -113,7 +114,6 @@ export default function Onboarding() {
                 styles.choiceLabel,
                 profile === 'hygienist' && styles.choiceLabelActive,
               ]}>Dental Hygienist</Text>
-              <Text style={styles.choiceSub}>I provide preventive care and patient education.</Text>
             </Pressable>
             <Pressable
               onPress={() => setLocalProfile('hygiene_student')}
@@ -127,7 +127,6 @@ export default function Onboarding() {
                 styles.choiceLabel,
                 profile === 'hygiene_student' && styles.choiceLabelActive,
               ]}>Hygiene Student</Text>
-              <Text style={styles.choiceSub}>I'm training to become a dental hygienist.</Text>
             </Pressable>
             <Pressable
               onPress={() => setLocalProfile('assistant')}
@@ -141,7 +140,6 @@ export default function Onboarding() {
                 styles.choiceLabel,
                 profile === 'assistant' && styles.choiceLabelActive,
               ]}>Dental Assistant</Text>
-              <Text style={styles.choiceSub}>I assist chairside and work directly with patients.</Text>
             </Pressable>
           </View>
         )}
@@ -149,6 +147,12 @@ export default function Onboarding() {
         {step > 0 && (
           <View>
             <Text style={styles.title}>{screens[step]!.title}</Text>
+            {!!screens[step]!.quote && (
+              <View style={styles.quoteBlock}>
+                <Text style={styles.quoteText}>{screens[step]!.quote}</Text>
+                <Text style={styles.quoteAttr}>{screens[step]!.quoteAttribution}</Text>
+              </View>
+            )}
             <Text style={styles.bodyText}>{screens[step]!.body}</Text>
             {screens[step]!.showRatings && (
               <View style={styles.miniRatings}>
@@ -322,5 +326,24 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.inkFaint,
     textDecorationLine: 'underline',
+  },
+  quoteBlock: {
+    borderLeftWidth: 3,
+    borderLeftColor: colors.terracotta,
+    paddingLeft: spacing.md,
+    marginLeft: spacing.xs,
+    marginBottom: spacing.lg,
+  },
+  quoteText: {
+    fontFamily: fonts.italic,
+    fontSize: 15,
+    color: colors.inkSoft,
+    lineHeight: 24,
+    marginBottom: spacing.xs,
+  },
+  quoteAttr: {
+    fontFamily: fonts.italic,
+    fontSize: 12,
+    color: colors.inkMuted,
   },
 });

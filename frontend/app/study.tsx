@@ -8,13 +8,14 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { EyeOff } from 'lucide-react-native';
+import { EyeOff, Undo2 } from 'lucide-react-native';
 import Flashcard from '../src/components/Flashcard';
 import RatingButtons from '../src/components/RatingButtons';
 import { useApp } from '../src/store/AppContext';
 import {
   newRecord,
   Rating,
+  SM2Record,
 } from '../src/store/sm2';
 import {
   getCardById,
@@ -46,6 +47,7 @@ export default function StudyScreen() {
   const {
     records,
     rateCard,
+    applyRecord,
     toggleSuspend,
     markLessonCompleteIfDone,
     tutorialComplete,
@@ -123,6 +125,11 @@ export default function StudyScreen() {
   const [currentIdx, setCurrentIdx] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const [previous, setPrevious] = useState<{
+    cardId: string;
+    rec: SM2Record | undefined;
+    queueSnapshot: QueueItem[];
+  } | null>(null);
   const [tutorialStep, setTutorialStep] = useState<number>(
     mode === 'learn' && !tutorialComplete ? 1 : 0
   );
@@ -217,6 +224,13 @@ export default function StudyScreen() {
       // flipped=true state (which would briefly expose the answer).
       setFlipped(false);
 
+      // Snapshot for undo BEFORE mutation.
+      setPrevious({
+        cardId,
+        rec: records[cardId] ? { ...records[cardId] } : undefined,
+        queueSnapshot: queue.slice(),
+      });
+
       const next = rateCard(cardId, rating);
       posthog.capture('card_rated', { rating });
 
@@ -278,15 +292,32 @@ export default function StudyScreen() {
     toggleSuspend(item.cardId);
     // Remove from session immediately.
     setQueue((prev) => prev.filter((_, i) => i !== currentIdx));
+    setPrevious(null);
   }, [currentIdx, queue, toggleSuspend]);
+
+  const handleUndo = useCallback(() => {
+    if (!previous) return;
+    if (previous.rec) {
+      applyRecord(previous.rec);
+    } else {
+      applyRecord(newRecord(previous.cardId, Date.now()));
+    }
+    setQueue(previous.queueSnapshot);
+    setPrevious(null);
+    setFlipped(false);
+  }, [previous, applyRecord]);
 
   const exit = useCallback(() => {
     router.back();
   }, [router]);
 
-  // Acknowledge tutorial step 4 dismiss (after rating, last tooltip about Review tab).
+  // Acknowledge tutorial step dismissals.
   const acknowledgeTutorial = useCallback(() => {
     if (tutorialStep === 4) {
+      setTutorialStep(5);
+    } else if (tutorialStep === 5) {
+      setTutorialStep(6);
+    } else if (tutorialStep === 6) {
       setTutorialStep(0);
       finishTutorial();
     }
@@ -351,6 +382,13 @@ export default function StudyScreen() {
         />
       </View>
 
+      {/* Undo — below card, left-aligned, only when previous exists */}
+      {previous && (
+        <Pressable onPress={handleUndo} hitSlop={12} style={styles.undoBtn} testID="undo-btn">
+          <Undo2 size={18} color={colors.inkMuted} />
+        </Pressable>
+      )}
+
       {/* Rating buttons — always visible */}
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + spacing.md }]}>
         <RatingButtons
@@ -394,6 +432,47 @@ function TutorialOverlay({
   step: number;
   onAcknowledge: () => void;
 }) {
+  const insets = useSafeAreaInsets();
+
+  // Step 5: undo tooltip — bottom-left, above undo button, downward caret
+  if (step === 5) {
+    return (
+      <Pressable
+        onPress={onAcknowledge}
+        style={[styles.tutorialWrap, styles.tutorialDim]}
+        testID="tutorial-5"
+      >
+        <View style={[styles.anchoredBubble, { bottom: insets.bottom + 120, left: spacing.md }]}>
+          <View style={styles.tutorialBubble}>
+            <Text style={styles.tutorialText}>Made a mistake? Tap to go back to the last card.</Text>
+          </View>
+          <View style={styles.caretDown} />
+        </View>
+      </Pressable>
+    );
+  }
+
+  // Step 6: suspend tooltip — top-right, below EyeOff icon, upward caret
+  if (step === 6) {
+    return (
+      <Pressable
+        onPress={onAcknowledge}
+        style={[styles.tutorialWrap, styles.tutorialDim]}
+        testID="tutorial-6"
+      >
+        <View style={[styles.anchoredBubble, { top: 48, right: spacing.md }]}>
+          <View style={styles.caretUp} />
+          <View style={styles.tutorialBubble}>
+            <Text style={styles.tutorialText}>
+              {"Don't need a card? Tap the icon or long press the card to hide it from your queue."}
+            </Text>
+          </View>
+        </View>
+      </Pressable>
+    );
+  }
+
+  // Steps 1–4: existing behavior unchanged
   const messages: Record<number, { text: string; align: 'top' | 'middle' | 'bottom' }> = {
     1: { text: 'Tap the card to reveal the Spanish.', align: 'top' },
     2: { text: 'Rate how well you knew it — be honest.', align: 'bottom' },
@@ -480,6 +559,11 @@ const styles = StyleSheet.create({
   bottomBar: {
     paddingTop: spacing.md,
   },
+  undoBtn: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
+    alignSelf: 'flex-start',
+  },
   empty: {
     flex: 1,
     alignItems: 'center',
@@ -545,5 +629,32 @@ const styles = StyleSheet.create({
     fontSize: 11,
     textAlign: 'center',
     marginTop: 6,
+  },
+  anchoredBubble: {
+    position: 'absolute',
+    maxWidth: 240,
+  },
+  caretDown: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 8,
+    borderRightWidth: 8,
+    borderTopWidth: 8,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderTopColor: '#fff',
+    marginLeft: 12,
+  },
+  caretUp: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 8,
+    borderRightWidth: 8,
+    borderBottomWidth: 8,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderBottomColor: '#fff',
+    alignSelf: 'flex-end' as const,
+    marginRight: 12,
   },
 });
