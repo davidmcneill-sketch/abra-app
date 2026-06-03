@@ -1,6 +1,6 @@
 {
   "meta": {
-    "dataVersion": 2,
+    "dataVersion": 3,
     "paywallEnabled": false
   },
   "intro": {
@@ -179,6 +179,33 @@
             "spanish": "Soy estudiante de odontología",
             "pronunciation": "soy · ehs-too-DYAN-teh · deh · oh-don-toh-loh-HEE-ah",
             "tip": "The -o ending on verbs signals \"I\" (first person). Hablo = I speak. This holds for most verbs: entiendo (I understand), puedo (I can), tengo (I have)",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_007",
+            "type": "provider",
+            "english": "I am your dental hygienist",
+            "spanish": "Soy su higienista dental",
+            "pronunciation": "soy · soo · ee-HYEN-ees-tah · den-TAL",
+            "tip": "Higienista is the same word for male and female — no gender change needed.",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_008",
+            "type": "provider",
+            "english": "I am a dental hygiene student",
+            "spanish": "Soy estudiante de higiene dental",
+            "pronunciation": "soy · ehs-too-DYAN-teh · deh · ee-HYEN-eh · den-TAL",
+            "tip": "Same -o ending on estudiante regardless of gender — it doesn't change.",
+            "what_you_hear": null
+          },
+          {
+            "id": "i_03_009",
+            "type": "provider",
+            "english": "I am a dental assistant",
+            "spanish": "Soy asistente dental",
+            "pronunciation": "soy · ah-sees-TEN-teh · den-TAL",
+            "tip": "Asistente stays the same for male and female — no gender change needed.",
             "what_you_hear": null
           },
           {
