@@ -118,6 +118,11 @@ export default function LearnTab() {
     [introLessons, lessonComplete]
   );
 
+  const firstNewIntroLesson = useMemo(
+    () => introLessons.find((l) => lessonsWithNewCards.has(l.id)) ?? null,
+    [introLessons, lessonsWithNewCards]
+  );
+
   const startLesson = (lesson: Lesson) => {
     router.push({ pathname: '/study', params: { mode: 'learn', lessonId: lesson.id } });
   };
@@ -148,7 +153,7 @@ export default function LearnTab() {
               const SummaryContainer: any = introHasNewCards ? Pressable : View;
               const summaryProps = introHasNewCards
                 ? {
-                    onPress: () => setExpandedIntro((v) => !v),
+                    onPress: () => firstNewIntroLesson && startLessonOnlyNew(firstNewIntroLesson),
                     testID: 'intro-summary',
                   }
                 : { testID: 'intro-summary' };
