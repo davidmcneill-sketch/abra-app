@@ -7,6 +7,7 @@ import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getDataset } from '../../src/data/dataset';
 import { Lesson } from '../../src/data/types';
+import AddCardSheet from '../../src/components/AddCardSheet';
 
 // Pure-RN circular progress ring using two clipped rotating half-discs.
 // A white "hole" punched over the fill creates the stroke arc effect.
@@ -90,13 +91,11 @@ function SectionProgressRing({ completed, total }: { completed: number; total: n
         <Text
           style={{
             fontFamily: fonts.regular,
-            fontSize: 9,
+            fontSize: 8,
             color: colors.inkMuted,
             textAlign: 'center',
-            lineHeight: 11,
           }}
           numberOfLines={1}
-          adjustsFontSizeToFit
         >
           {completed}/{total}
         </Text>
@@ -111,6 +110,7 @@ export default function LearnTab() {
   const ds = getDataset();
   const [showLockMsg, setShowLockMsg] = useState(false);
   const [expandedIntro, setExpandedIntro] = useState(false);
+  const [addCardVisible, setAddCardVisible] = useState(false);
 
   const introLessons = ds.intro.lessons;
   const firstIncompleteIdx = useMemo(
@@ -136,10 +136,19 @@ export default function LearnTab() {
   return (
     <SafeAreaView style={styles.container} edges={['top']} testID="learn-tab">
       <View style={styles.header}>
-        <Text style={styles.title}>Learn</Text>
-        <Text style={styles.subtitle}>
-          {introComplete ? 'All Categories' : 'Introduction'}
-        </Text>
+        <View>
+          <Text style={styles.title}>Learn</Text>
+          <Text style={styles.subtitle}>
+            {introComplete ? 'All Categories' : 'Introduction'}
+          </Text>
+        </View>
+        <Pressable
+          onPress={() => setAddCardVisible(true)}
+          hitSlop={12}
+          style={styles.addBtn}
+        >
+          <Ionicons name="add" size={26} color={colors.terracotta} />
+        </Pressable>
       </View>
 
       <ScrollView
@@ -356,6 +365,8 @@ export default function LearnTab() {
           </>
         )}
       </ScrollView>
+
+      <AddCardSheet visible={addCardVisible} onClose={() => setAddCardVisible(false)} />
     </SafeAreaView>
   );
 }
@@ -365,6 +376,13 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
+    paddingBottom: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  addBtn: {
+    padding: 4,
   },
   title: {
     fontFamily: fonts.bold,
