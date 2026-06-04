@@ -221,7 +221,7 @@ export default function ProgressTab() {
 
 function SegmentBar({ s }: { s: LessonStat }) {
   const total = Math.max(1, s.total);
-  const seg = (n: number) => `${(n / total) * 100}%`;
+  const seg = (n: number) => `${(n / total) * 100}%` as `${number}%`;
   return (
     <View style={styles.segBar}>
       <View style={[styles.seg, { width: seg(s.mature), backgroundColor: colors.goodInk }]} />
