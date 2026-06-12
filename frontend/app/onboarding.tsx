@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { colors, fonts, radius, spacing } from '../src/theme';
 import { useApp } from '../src/store/AppContext';
 import { posthog } from '../src/analytics';
+import { Storage } from '../src/store/storage';
 
 const screens = [
   null, // index 0 — profile selection screen handled separately
@@ -51,6 +52,8 @@ export default function Onboarding() {
     }
     if (step >= screens.length - 1) {
       await finishOnboarding();
+      const userId = await Storage.getUserId();
+      posthog.identify(userId, { role: profile ?? 'unknown' });
       posthog.capture('onboarding_completed', { role: profile ?? 'unknown' });
       router.replace('/(tabs)/learn');
       return;

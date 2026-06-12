@@ -290,6 +290,15 @@ export default function StudyScreen() {
     const item = queue[currentIdx];
     if (!item) return;
     toggleSuspend(item.cardId);
+    const entry = getCardIndex().get(item.cardId);
+    if (entry) {
+      posthog.capture('card_suspended', {
+        card_id: item.cardId,
+        card_english: entry.card.english,
+        card_type: entry.card.type,
+        lesson_id: entry.occurrences[0]?.lessonId ?? null,
+      });
+    }
     // Remove from session immediately.
     setQueue((prev) => prev.filter((_, i) => i !== currentIdx));
     setPrevious(null);

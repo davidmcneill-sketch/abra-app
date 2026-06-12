@@ -12,6 +12,7 @@ const K_PROFILE = 'abra:profileType'; // 'dentist' | 'student'
 const K_STREAK = 'abra:streak';
 const K_LONGEST_STREAK = 'abra:longestStreak';
 const K_CUSTOM_CARDS = 'abra:customCards';
+const K_USER_ID = 'abra:userId';
 // Tracks whether we've already shown the OS notification permission dialog.
 // Not cleared on resetAll — we only ever ask once per device install.
 export const K_NOTIF_ASKED = 'abra:notifPermissionAsked';
@@ -113,6 +114,17 @@ export const Storage = {
   },
   async setCustomCards(cards: CustomCard[]) {
     await AsyncStorage.setItem(K_CUSTOM_CARDS, JSON.stringify(cards));
+  },
+
+  async getUserId(): Promise<string> {
+    const existing = await AsyncStorage.getItem(K_USER_ID);
+    if (existing) return existing;
+    const id = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+    });
+    await AsyncStorage.setItem(K_USER_ID, id);
+    return id;
   },
 
   async resetAll() {

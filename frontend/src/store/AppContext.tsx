@@ -83,7 +83,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const ds = getDataset();
       await runMigration(ds.meta.dataVersion);
 
-      const [recs, lc, ic, oc, tc, prof, streak, longest, cc] = await Promise.all([
+      const [recs, lc, ic, oc, tc, prof, streak, longest, cc, userId] = await Promise.all([
         Storage.getAllSM2(),
         Storage.getLessonComplete(),
         Storage.getIntroComplete(),
@@ -93,6 +93,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         Storage.getStreak(),
         Storage.getLongestStreak(),
         Storage.getCustomCards(),
+        Storage.getUserId(),
       ]);
       setRecords(recs);
       setLessonComplete(lc);
@@ -105,6 +106,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setCardsToday(streak.lastDay === todayKey() ? streak.cardsToday : 0);
       setCustomCards(cc);
       setCustomCardsInDataset(cc);
+      if (oc && prof) {
+        posthog.identify(userId, { role: prof });
+      }
       setReady(true);
     })();
   }, []);
