@@ -3,12 +3,10 @@ import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Check } from 'lucide-react-native';
-import { useRouter } from 'expo-router';
 import { useApp } from '../../src/store/AppContext';
 import { colors, fonts, radius, spacing } from '../../src/theme';
 import { getDataset } from '../../src/data/dataset';
 import { newRecord } from '../../src/store/sm2';
-import { Storage } from '../../src/store/storage';
 
 interface LessonStat {
   unseen: number;
@@ -27,8 +25,7 @@ interface SectionEntry {
 }
 
 export default function ProgressTab() {
-  const router = useRouter();
-  const { totals, records, resetAll, streakCount, longestStreak, reloadFromStorage } = useApp();
+  const { totals, records, resetAll, streakCount, longestStreak } = useApp();
   const ds = getDataset();
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -216,17 +213,6 @@ export default function ProgressTab() {
               <Text style={styles.resetInModalLabel}>Reset all progress</Text>
             </Pressable>
 
-            <Pressable
-              style={styles.resetInModal}
-              onPress={async () => {
-                await Storage.setOnboardingComplete(false);
-                await reloadFromStorage();
-                setSettingsOpen(false);
-                router.replace('/');
-              }}
-            >
-              <Text style={styles.devResetLabel}>Reset Onboarding (dev)</Text>
-            </Pressable>
           </Pressable>
         </Pressable>
       </Modal>
@@ -453,11 +439,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.againInk,
   },
-  devResetLabel: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: colors.inkMuted,
-  },
+
   privacyLink: {
     alignSelf: 'center',
     paddingVertical: spacing.sm,
