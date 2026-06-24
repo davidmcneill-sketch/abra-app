@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   KeyboardAvoidingView,
-  Linking,
   Modal,
   PanResponder,
   Platform,
@@ -111,19 +110,13 @@ export default function AddCardSheet({
     await addCustomCard(card);
     posthog.capture('custom_card_created', { suggest_toggled: suggest });
     if (suggest) {
-      const role = profileType ?? 'Unknown';
-      const subject = encodeURIComponent('Card Suggestion');
-      const body = encodeURIComponent(
-        `English: ${card.english}\nSpanish: ${card.spanish}` +
-          `\nPronunciation: ${card.pronunciation || 'N/A'}` +
-          `\nTip: ${card.tip || 'N/A'}` +
-          `\nRole: ${role}`
-      );
-      try {
-        await Linking.openURL(
-          `mailto:dave@tryabra.com?subject=${subject}&body=${body}`
-        );
-      } catch {}
+      posthog.capture('custom_card_suggested', {
+        english: card.english,
+        spanish: card.spanish,
+        pronunciation: card.pronunciation ?? '',
+        tip: card.tip ?? '',
+        role: profileType ?? '',
+      });
     }
     reset();
     doClose();
