@@ -320,7 +320,9 @@ function CardDetailModal({
           <View style={styles.detailMeta}>
             <Text style={styles.detailMetaLabel}>Appears in</Text>
             <Text style={styles.detailMetaValue} numberOfLines={2}>
-              {entry.occurrences.map((o) => o.lessonTitle).join(', ')}
+              {Array.from(new Set(entry.occurrences.map((o) =>
+              o.parentLabel === 'Intro' ? 'Introduction' : o.parentLabel
+            ))).join(', ')}
             </Text>
           </View>
           <Pressable
