@@ -232,7 +232,14 @@ export default function StudyScreen() {
       });
 
       const next = rateCard(cardId, rating);
-      posthog.capture('card_rated', { rating });
+      const ratedEntry = getCardIndex().get(cardId);
+      posthog.capture('card_rated', {
+        rating,
+        card_id: cardId,
+        card_english: ratedEntry?.card.english ?? null,
+        card_type: ratedEntry?.card.type ?? null,
+        lesson_id: ratedEntry?.occurrences[0]?.lessonId ?? null,
+      });
 
       // Decide if card stays in active session.
       // Stays if: rating put it back to learning, or rating is again on a
