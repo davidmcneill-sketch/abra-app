@@ -2,13 +2,19 @@ import React, { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors, fonts, radius, spacing } from '../src/theme';
 import { useApp } from '../src/store/AppContext';
 import { posthog } from '../src/analytics';
 import { Storage } from '../src/store/storage';
 
+// Steps 0–3: data-collection screens (role, spanish level, patient frequency, learning goal)
+// Steps 4–7: informational screens (screens[1] through screens[4])
+const TOTAL_STEPS = 8;
+const INFO_STEP_OFFSET = 3; // screens[step - INFO_STEP_OFFSET] for steps 4–7
+
 const screens = [
-  null, // index 0 — profile selection screen handled separately
+  null, // index 0 — placeholder; profile selection is rendered separately
   {
     title: "Language is a clinical skill.",
     quote:
@@ -37,11 +43,36 @@ const screens = [
   },
 ];
 
+const SPANISH_LEVEL_OPTIONS = [
+  'No Spanish at all',
+  'A few words and phrases',
+  'Can get by in basic conversations',
+  'Conversational but not fluent',
+  'Fluent or near-fluent',
+];
+
+const PATIENT_FREQUENCY_OPTIONS = [
+  'Rarely or never yet',
+  'A few times a month',
+  'A few times a week',
+  'Almost every day',
+];
+
+const LEARNING_GOAL_OPTIONS = [
+  'I want to greet patients and introduce myself',
+  'I want to give basic chairside commands without an interpreter',
+  'I want to handle a full appointment without an interpreter',
+  'Other',
+];
+
 export default function Onboarding() {
   const router = useRouter();
   const { setProfile, finishOnboarding } = useApp();
   const [step, setStep] = useState(0);
   const [profile, setLocalProfile] = useState<string | null>(null);
+  const [spanishLevel, setSpanishLevel] = useState<string | null>(null);
+  const [patientFrequency, setPatientFrequency] = useState<string | null>(null);
+  const [learningGoal, setLearningGoal] = useState<string | null>(null);
 
   const next = async () => {
     if (step === 0) {
@@ -50,21 +81,55 @@ export default function Onboarding() {
       setStep(1);
       return;
     }
-    if (step >= screens.length - 1) {
+    if (step === 1) {
+      if (!spanishLevel) return;
+      await AsyncStorage.setItem('onboarding_spanish_level', spanishLevel);
+      setStep(2);
+      return;
+    }
+    if (step === 2) {
+      if (!patientFrequency) return;
+      await AsyncStorage.setItem('onboarding_patient_frequency', patientFrequency);
+      setStep(3);
+      return;
+    }
+    if (step === 3) {
+      if (!learningGoal) return;
+      await AsyncStorage.setItem('onboarding_learning_goal', learningGoal);
+      setStep(4);
+      return;
+    }
+    if (step >= TOTAL_STEPS - 1) {
       await finishOnboarding();
       const userId = await Storage.getUserId();
-      posthog.identify(userId, { role: profile ?? 'unknown' });
-      posthog.capture('onboarding_completed', { role: profile ?? 'unknown' });
+      posthog.identify(userId, {
+        role: profile ?? 'unknown',
+        spanish_level: spanishLevel ?? '',
+        patient_frequency: patientFrequency ?? '',
+        learning_goal: learningGoal ?? '',
+      });
+      posthog.capture('onboarding_completed', {
+        role: profile ?? 'unknown',
+        spanish_level: spanishLevel ?? '',
+        patient_frequency: patientFrequency ?? '',
+        learning_goal: learningGoal ?? '',
+      });
       router.replace('/(tabs)/learn');
       return;
     }
     setStep(step + 1);
   };
 
+  const ctaDisabled =
+    (step === 0 && !profile) ||
+    (step === 1 && !spanishLevel) ||
+    (step === 2 && !patientFrequency) ||
+    (step === 3 && !learningGoal);
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <View style={styles.dots}>
-        {screens.map((_, i) => (
+        {Array.from({ length: TOTAL_STEPS }, (_, i) => (
           <View
             key={i}
             style={[styles.dot, i === step && styles.dotActive]}
@@ -147,17 +212,80 @@ export default function Onboarding() {
           </View>
         )}
 
-        {step > 0 && (
+        {step === 1 && (
           <View>
-            <Text style={styles.title}>{screens[step]!.title}</Text>
-            {!!screens[step]!.quote && (
+            <Text style={styles.title}>How much Spanish do you know?</Text>
+            {SPANISH_LEVEL_OPTIONS.map((option) => (
+              <Pressable
+                key={option}
+                onPress={() => setSpanishLevel(option)}
+                style={[
+                  styles.choice,
+                  spanishLevel === option && styles.choiceActive,
+                ]}
+              >
+                <Text style={[
+                  styles.surveyChoiceLabel,
+                  spanishLevel === option && styles.choiceLabelActive,
+                ]}>{option}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+
+        {step === 2 && (
+          <View>
+            <Text style={styles.title}>How often do you see Spanish-speaking patients?</Text>
+            {PATIENT_FREQUENCY_OPTIONS.map((option) => (
+              <Pressable
+                key={option}
+                onPress={() => setPatientFrequency(option)}
+                style={[
+                  styles.choice,
+                  patientFrequency === option && styles.choiceActive,
+                ]}
+              >
+                <Text style={[
+                  styles.surveyChoiceLabel,
+                  patientFrequency === option && styles.choiceLabelActive,
+                ]}>{option}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+
+        {step === 3 && (
+          <View>
+            <Text style={styles.title}>What's your goal?</Text>
+            {LEARNING_GOAL_OPTIONS.map((option) => (
+              <Pressable
+                key={option}
+                onPress={() => setLearningGoal(option)}
+                style={[
+                  styles.choice,
+                  learningGoal === option && styles.choiceActive,
+                ]}
+              >
+                <Text style={[
+                  styles.surveyChoiceLabel,
+                  learningGoal === option && styles.choiceLabelActive,
+                ]}>{option}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+
+        {step >= 4 && (
+          <View>
+            <Text style={styles.title}>{screens[step - INFO_STEP_OFFSET]!.title}</Text>
+            {!!screens[step - INFO_STEP_OFFSET]!.quote && (
               <View style={styles.quoteBlock}>
-                <Text style={styles.quoteText}>{screens[step]!.quote}</Text>
-                <Text style={styles.quoteAttr}>{screens[step]!.quoteAttribution}</Text>
+                <Text style={styles.quoteText}>{screens[step - INFO_STEP_OFFSET]!.quote}</Text>
+                <Text style={styles.quoteAttr}>{screens[step - INFO_STEP_OFFSET]!.quoteAttribution}</Text>
               </View>
             )}
-            <Text style={styles.bodyText}>{screens[step]!.body}</Text>
-            {screens[step]!.showRatings && (
+            <Text style={styles.bodyText}>{screens[step - INFO_STEP_OFFSET]!.body}</Text>
+            {screens[step - INFO_STEP_OFFSET]!.showRatings && (
               <View style={styles.miniRatings}>
                 <View style={[styles.miniBtn, { backgroundColor: colors.againBg }]}>
                   <Text style={[styles.miniLabel, { color: colors.againInk }]}>Again</Text>
@@ -173,8 +301,8 @@ export default function Onboarding() {
                 </View>
               </View>
             )}
-            {!!screens[step]!.sub && (
-              <Text style={styles.bodySub}>{screens[step]!.sub}</Text>
+            {!!screens[step - INFO_STEP_OFFSET]!.sub && (
+              <Text style={styles.bodySub}>{screens[step - INFO_STEP_OFFSET]!.sub}</Text>
             )}
           </View>
         )}
@@ -191,17 +319,17 @@ export default function Onboarding() {
           onPress={next}
           style={[
             styles.cta,
-            step === 0 && !profile && styles.ctaDisabled,
+            ctaDisabled && styles.ctaDisabled,
           ]}
-          disabled={step === 0 && !profile}
+          disabled={ctaDisabled}
           testID="onboarding-next"
         >
           <Text style={styles.ctaLabel}>
-            {step === screens.length - 1 ? 'Start Learning' : 'Continue'}
+            {step === TOTAL_STEPS - 1 ? 'Start Learning' : 'Continue'}
           </Text>
         </Pressable>
       </View>
-      {step === screens.length - 1 && (
+      {step === TOTAL_STEPS - 1 && (
         <Pressable
           onPress={() => Linking.openURL('https://www.notion.so/Privacy-Policy-36131b1faf0480759697e23f4434389c?source=copy_link')}
           style={styles.privacyLink}
@@ -279,6 +407,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.italic,
     fontSize: 13,
     color: colors.inkMuted,
+  },
+  surveyChoiceLabel: {
+    fontFamily: fonts.semibold,
+    fontSize: 16,
+    color: colors.ink,
   },
   miniRatings: {
     flexDirection: 'row',
