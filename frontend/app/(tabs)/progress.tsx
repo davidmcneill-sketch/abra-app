@@ -197,6 +197,15 @@ export default function ProgressTab() {
             </Pressable>
 
             <Pressable
+              style={styles.settingsRow}
+              onPress={() => Linking.openURL('https://github.com/davidmcneill-sketch/abra-app/releases/download/v1.0/abra_dental_spanish.apkg')}
+            >
+              <Ionicons name="download-outline" size={20} color={colors.terracotta} style={styles.settingsRowIcon} />
+              <Text style={styles.settingsRowLabel}>Download Abra Anki</Text>
+              <Ionicons name="chevron-forward" size={16} color={colors.inkFaint} />
+            </Pressable>
+
+            <Pressable
               style={styles.resetInModal}
               testID="reset-progress"
               onPress={() =>
