@@ -2370,10 +2370,287 @@
           {
             "id": "sec_radiographs",
             "title": "Radiographs",
-            "description": "Everything you need to take X-rays with a Spanish-speaking patient.",
+            "description": "The X-ray workflow, high yield only — panoramic series and intraoral series.",
             "free": false,
-            "coming_soon": true,
-            "lessons": []
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "rad_setup",
+                "number": 1,
+                "title": "Setting Up the X-ray",
+                "type": "provider",
+                "free": false,
+                "description": "What you say before any X-ray, panoramic or intraoral.",
+                "cards": [
+                  {
+                    "id": "rad_001",
+                    "type": "provider",
+                    "english": "We need to take X-rays",
+                    "spanish": "Necesitamos tomar radiografías",
+                    "pronunciation": "neh-seh-see-TAH-mohs · toh-MAR · rah-dyoh-grah-FEE-ahs",
+                    "tip": "Necesitamos = we need. The -amos ending marks “we”: necesito (I need), necesita (you need), necesitamos (we need).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_002",
+                    "type": "provider",
+                    "english": "It doesn't hurt",
+                    "spanish": "No duele",
+                    "pronunciation": "noh · DWEH-leh",
+                    "tip": "Duele alone = it hurts, with no one named. Add a pronoun to aim it: le duele (it hurts you), me duele (it hurts me).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_003",
+                    "type": "provider",
+                    "english": "Please remove ___",
+                    "spanish": "Por favor, quítese ___",
+                    "pronunciation": "por · fah-VOR · KEE-teh-seh",
+                    "tip": "Quítese los lentes (glasses), los aretes (earrings), la dentadura (dentures), el retenedor (retainer).",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_panoramic",
+                "number": 2,
+                "title": "At the Panoramic Machine",
+                "type": "provider",
+                "free": false,
+                "description": "Getting the patient standing and positioned at the panoramic unit.",
+                "cards": [
+                  {
+                    "id": "rad_014",
+                    "type": "provider",
+                    "english": "Stand here",
+                    "spanish": "Párese aquí",
+                    "pronunciation": "PAH-reh-seh · ah-KEE",
+                    "tip": "Careful: pare (from the intro) = stop; párese = stand. The reflexive -se flips the meaning. From pararse, same -se ending as siéntese, quítese.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_015",
+                    "type": "provider",
+                    "english": "Rest your chin here",
+                    "spanish": "Descanse la barbilla aquí",
+                    "pronunciation": "dehs-KAHN-seh · lah · bar-BEE-yah · ah-KEE",
+                    "tip": "Descanse from descansar (to rest) like in puede descansar. Barbilla is the everyday word for chin; mentón is the clinical one.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_016",
+                    "type": "provider",
+                    "english": "Hold the handles",
+                    "spanish": "Sostenga las agarraderas",
+                    "pronunciation": "sohs-TEN-gah · lahs · ah-gah-rrah-DEH-rahs",
+                    "tip": "Sostenga from sostener (to hold). Agarraderas (handles) comes from agarrar, to grab.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_017",
+                    "type": "provider",
+                    "english": "Bite on this piece",
+                    "spanish": "Muerda esta pieza",
+                    "pronunciation": "MWER-dah · EHS-tah · PYEH-sah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_018",
+                    "type": "provider",
+                    "english": "The machine is going to spin",
+                    "spanish": "La máquina va a girar",
+                    "pronunciation": "lah · MAH-kee-nah · bah · ah · hee-RAR",
+                    "tip": "Va a + infinitive = is going to ___, the same frame as va a sentir presión. Girar (to spin) is the verb behind gire hacia mí.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_pose",
+                "number": 3,
+                "title": "Holding the Pose",
+                "type": "provider",
+                "free": false,
+                "description": "The hold-still moment, from positioning the tongue to the exposure.",
+                "cards": [
+                  {
+                    "id": "rad_019",
+                    "type": "provider",
+                    "english": "Put your tongue on the roof of your mouth",
+                    "spanish": "Ponga la lengua en el paladar",
+                    "pronunciation": "POHN-gah · lah · LEN-gwah · en · el · pah-lah-DAR",
+                    "tip": "Ponga from poner (to put)",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_020",
+                    "type": "provider",
+                    "english": "Stand still",
+                    "spanish": "Quédese quieto / quieta",
+                    "pronunciation": "KEH-deh-seh · KYEH-toh / KYEH-tah",
+                    "tip": "Quédese from quedarse (to stay) with reflexive -se like siéntese. Quieto for men, quieta for women.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "SHARED_un_poco_mas",
+                    "type": "provider",
+                    "english": "A little more",
+                    "spanish": "Un poco más",
+                    "pronunciation": "oon · POH-koh · mahs",
+                    "tip": "Stacks on many commands.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_007",
+                    "type": "provider",
+                    "english": "Just like that",
+                    "spanish": "Así",
+                    "pronunciation": "ah-SEE",
+                    "tip": "Así = like this / that way / so. You’ll hear it everywhere: así está bien (that’s good like that), ¿así? (like this?).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_006",
+                    "type": "provider",
+                    "english": "Perfect",
+                    "spanish": "Perfecto",
+                    "pronunciation": "per-FEK-toh",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_sensor",
+                "number": 4,
+                "title": "The Intraoral Sensor",
+                "type": "provider",
+                "free": false,
+                "description": "Placing the sensor and keeping the patient comfortable through it.",
+                "cards": [
+                  {
+                    "id": "rad_004",
+                    "type": "provider",
+                    "english": "Bite on this",
+                    "spanish": "Muerda esto",
+                    "pronunciation": "MWER-dah · EHS-toh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_005",
+                    "type": "provider",
+                    "english": "Bite gently",
+                    "spanish": "Muerda suavemente",
+                    "pronunciation": "MWER-dah · swah-veh-MEN-teh",
+                    "tip": "Suave (soft) → suavemente (softly/gently). The -mente suffix = English -ly.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_021",
+                    "type": "provider",
+                    "english": "I know it's uncomfortable",
+                    "spanish": "Sé que es incómodo",
+                    "pronunciation": "seh · keh · ehs · een-KOH-moh-doh",
+                    "tip": "Sé = I know (from saber). Sé que… = I know that…",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_retakes",
+                "number": 5,
+                "title": "Retakes and Image Quality",
+                "type": "provider",
+                "free": false,
+                "description": "Naming the problem and resetting for another shot.",
+                "cards": [
+                  {
+                    "id": "rad_008",
+                    "type": "provider",
+                    "english": "It didn't come out well",
+                    "spanish": "No salió bien",
+                    "pronunciation": "noh · sah-LYOH · byen",
+                    "tip": "Salió = it came out (past tense of salir). The -ó ending marks a completed “it/he/she” action: salió (it came out), empezó (it started).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_022",
+                    "type": "provider",
+                    "english": "The image came out blurry",
+                    "spanish": "La imagen salió borrosa",
+                    "pronunciation": "lah · ee-MAH-hen · sah-LYOH · boh-RROH-sah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_023",
+                    "type": "provider",
+                    "english": "We need a clearer image",
+                    "spanish": "Necesitamos una imagen más clara",
+                    "pronunciation": "neh-seh-see-TAH-mohs · OO-nah · ee-MAH-hen · mahs · KLAH-rah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_009",
+                    "type": "provider",
+                    "english": "One more",
+                    "spanish": "Una más",
+                    "pronunciation": "OO-nah · mahs",
+                    "tip": "Una (feminine) because it stands in for una radiografía. Más = more.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_010",
+                    "type": "provider",
+                    "english": "A few more",
+                    "spanish": "Unas más",
+                    "pronunciation": "OO-nahs · mahs",
+                    "tip": "Unas = the plural of una. Una más (one more) → unas más (a few more).",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "rad_discomfort",
+                "number": 6,
+                "title": "Sensor Discomfort",
+                "type": "patient",
+                "free": false,
+                "description": "The complaints you'll hear when the sensor isn't sitting right.",
+                "cards": [
+                  {
+                    "id": "rad_011",
+                    "type": "patient_response",
+                    "english": "It's too big",
+                    "spanish": "Es muy grande",
+                    "pronunciation": "ehs · mooy · GRAHN-deh",
+                    "tip": "Muy = very. Grande takes no gender ending — same form for a masculine or feminine noun.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_012",
+                    "type": "patient_response",
+                    "english": "It's poking me",
+                    "spanish": "Me está picando",
+                    "pronunciation": "meh · ehs-TAH · pee-KAHN-doh",
+                    "tip": "Está + -ando = is ___-ing right now, the same frame as me está doliendo.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "rad_013",
+                    "type": "patient_response",
+                    "english": "How many?",
+                    "spanish": "¿Cuántas?",
+                    "pronunciation": "KWAN-tahs",
+                    "tip": "Cuántas is feminine plural because it’s asking about radiografías. You’d hear cuántos for masculine nouns.",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "sec_exams_coming_soon",
