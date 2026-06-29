@@ -140,10 +140,10 @@ export async function scheduleOrCancelDailyNotification(): Promise<void> {
 
   if (streakVal === 0 && reviewsDue > 0) {
     // Case 1 — no active streak, but cards are due
-    body = `Start your streak today! ${reviewsDue} ${rLabel} due today.`;
+    body = `Start your streak today! Your reviews are ready.`;
   } else if (streakVal >= 1 && reviewsDue > 0) {
     // Case 2 — active streak + cards due
-    body = `Don't break your ${streakVal} day streak! ${reviewsDue} ${rLabel} due today.`;
+    body = `Don't break your ${streakVal} day streak! Your reviews are waiting.`;
   } else if (streakVal >= 1 && reviewsDue === 0) {
     // Case 3 — active streak but nothing due
     body = `No reviews today · Start a new lesson to keep your streak alive`;

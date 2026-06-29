@@ -1,6 +1,6 @@
 {
   "meta": {
-    "dataVersion": 3,
+    "dataVersion": 4,
     "paywallEnabled": false
   },
   "intro": {
@@ -1797,10 +1797,10 @@
                   {
                     "id": "ie_06_002",
                     "type": "provider",
-                    "english": "A crack",
-                    "spanish": "Una quebradura / rajadura",
-                    "pronunciation": "OO-nah · keh-brah-DOO-rah / rah-hah-DOO-rah",
-                    "tip": "\"Encontré una grieta en este diente\" = I found a crack on this tooth.",
+                    "english": "A crack / fracture",
+                    "spanish": "Una grieta / fractura",
+                    "pronunciation": "OO-nah · GRYEH-tah / frak-TOO-rah",
+                    "tip": "\"Grieta\" is the natural lay term: \"Tiene una grieta en este diente.\" Use \"fractura\" when the damage is more significant; it's a cognate patients recognize.",
                     "what_you_hear": null
                   },
                   {
