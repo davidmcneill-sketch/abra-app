@@ -37,6 +37,9 @@ interface AppCtxValue {
   customCards: CustomCard[];
   addCustomCard: (card: CustomCard) => Promise<void>;
 
+  autoplay: boolean;
+  setAutoplayPref: (v: boolean) => Promise<void>;
+
   // mutations:
   setProfile: (p: string) => Promise<void>;
   finishOnboarding: () => Promise<void>;
@@ -69,6 +72,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [longestStreak, setLongestStreak] = useState(0);
   const [cardsToday, setCardsToday] = useState(0);
   const [customCards, setCustomCards] = useState<CustomCard[]>([]);
+  const [autoplay, setAutoplay] = useState(false);
   const [, forceTick] = useState(0);
 
   // Periodically retick so due labels stay fresh.
@@ -83,7 +87,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const ds = getDataset();
       await runMigration(ds.meta.dataVersion);
 
-      const [recs, lc, ic, oc, tc, prof, streak, longest, cc, userId] = await Promise.all([
+      const [recs, lc, ic, oc, tc, prof, streak, longest, cc, userId, ap] = await Promise.all([
         Storage.getAllSM2(),
         Storage.getLessonComplete(),
         Storage.getIntroComplete(),
@@ -94,6 +98,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         Storage.getLongestStreak(),
         Storage.getCustomCards(),
         Storage.getUserId(),
+        Storage.getAutoplay(),
       ]);
       setRecords(recs);
       setLessonComplete(lc);
@@ -106,6 +111,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setCardsToday(streak.lastDay === todayKey() ? streak.cardsToday : 0);
       setCustomCards(cc);
       setCustomCardsInDataset(cc);
+      setAutoplay(ap);
       if (oc && prof) {
         posthog.identify(userId, { role: prof });
       }
@@ -240,6 +246,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       posthog.capture('intro_path_completed');
     }
   }, [introComplete]);
+
+  const setAutoplayPref = useCallback(async (v: boolean) => {
+    setAutoplay(v);
+    await Storage.setAutoplay(v);
+  }, []);
 
   const setProfile = useCallback(async (p: string) => {
     setProfileType(p);
@@ -380,6 +391,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     introHasNewCards,
     customCards,
     addCustomCard,
+    autoplay,
+    setAutoplayPref,
     setProfile,
     finishOnboarding,
     finishTutorial,

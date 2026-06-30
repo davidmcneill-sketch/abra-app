@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Volume2 } from 'lucide-react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -19,6 +20,7 @@ interface Props {
   onAgain: () => void;
   onGood: () => void;
   onLongPress: () => void;
+  onPlayAudio?: () => void;
   // Tutorial highlight target callbacks
   onMeasureCard?: (x: number, y: number, w: number, h: number) => void;
   onMeasureLeftZone?: (x: number, y: number, w: number, h: number) => void;
@@ -31,6 +33,7 @@ export default function Flashcard({
   onAgain,
   onGood,
   onLongPress,
+  onPlayAudio,
   onMeasureCard,
   onMeasureLeftZone,
 }: Props) {
@@ -167,6 +170,20 @@ export default function Flashcard({
               testID="zone-good"
             />
           </View>
+
+          {/* Speaker replay — box-none so only the icon itself intercepts touches;
+              gesture zones remain operative everywhere except directly on the button */}
+          {!!onPlayAudio && (
+            <View style={styles.speakerLayer} pointerEvents="box-none">
+              <Pressable
+                style={styles.speakerBtn}
+                onPress={onPlayAudio}
+                testID="card-speaker-btn"
+              >
+                <Volume2 size={18} color={colors.terracotta} />
+              </Pressable>
+            </View>
+          )}
         </Animated.View>
       )}
     </View>
@@ -191,9 +208,7 @@ const styles = StyleSheet.create({
     elevation: 4,
     overflow: 'hidden',
   },
-  backFace: {
-    // Backface starts rotated 180deg; opacity gating handles flicker.
-  },
+  backFace: {},
   faceInner: {
     flex: 1,
     padding: spacing.lg,
@@ -341,5 +356,18 @@ const styles = StyleSheet.create({
   zoneRight: {
     flex: 1,
     height: '100%',
+  },
+  speakerLayer: {
+    position: 'absolute',
+    top: 0, left: 0, right: 0, bottom: 0,
+    zIndex: 20,
+    elevation: 20,
+  },
+  speakerBtn: {
+    position: 'absolute',
+    bottom: spacing.md,
+    right: spacing.md,
+    padding: spacing.xs,
+    opacity: 0.7,
   },
 });

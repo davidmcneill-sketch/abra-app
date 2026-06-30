@@ -13,6 +13,7 @@ const K_STREAK = 'abra:streak';
 const K_LONGEST_STREAK = 'abra:longestStreak';
 const K_CUSTOM_CARDS = 'abra:customCards';
 const K_USER_ID = 'abra:userId';
+const K_AUTOPLAY = 'abra:autoplay';
 // Tracks whether we've already shown the OS notification permission dialog.
 // Not cleared on resetAll — we only ever ask once per device install.
 export const K_NOTIF_ASKED = 'abra:notifPermissionAsked';
@@ -125,6 +126,13 @@ export const Storage = {
     });
     await AsyncStorage.setItem(K_USER_ID, id);
     return id;
+  },
+
+  async getAutoplay(): Promise<boolean> {
+    return (await AsyncStorage.getItem(K_AUTOPLAY)) === 'true';
+  },
+  async setAutoplay(v: boolean) {
+    await AsyncStorage.setItem(K_AUTOPLAY, v ? 'true' : 'false');
   },
 
   async resetAll() {

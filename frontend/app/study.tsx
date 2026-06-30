@@ -8,7 +8,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { EyeOff, Undo2 } from 'lucide-react-native';
+import { Eye, EyeOff, MoreVertical, Undo2, Volume2, VolumeX } from 'lucide-react-native';
 import Flashcard from '../src/components/Flashcard';
 import RatingButtons from '../src/components/RatingButtons';
 import { useApp } from '../src/store/AppContext';
@@ -22,6 +22,7 @@ import {
   getCardIndex,
   getLessonById,
 } from '../src/data/dataset';
+import { play, prefetchSection } from '../src/audio/audioHelper';
 import { colors, fonts, radius, spacing } from '../src/theme';
 import { posthog } from '../src/analytics';
 
@@ -52,7 +53,11 @@ export default function StudyScreen() {
     markLessonCompleteIfDone,
     tutorialComplete,
     finishTutorial,
+    autoplay,
+    setAutoplayPref,
   } = useApp();
+  const autoplayRef = useRef(autoplay);
+  autoplayRef.current = autoplay;
   const insets = useSafeAreaInsets();
 
   // Build initial queue. Lock it once at mount — session is its own world.
@@ -121,9 +126,21 @@ export default function StudyScreen() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Background prefetch audio for the current session's cards.
+  useEffect(() => {
+    if (mode === 'learn' && lessonId) {
+      const lesson = getLessonById(lessonId);
+      if (lesson) prefetchSection(lesson.cards.map((c) => c.id));
+    } else if (mode === 'review') {
+      prefetchSection(initialQueue.map((q) => q.cardId));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
   const [currentIdx, setCurrentIdx] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [previous, setPrevious] = useState<{
     cardId: string;
@@ -183,6 +200,29 @@ export default function StudyScreen() {
   useEffect(() => {
     setFlipped(false);
   }, [currentCardId]);
+
+  // Close menu when card changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [currentCardId]);
+
+  // Autoplay: patient cards (Spanish front) play when the card appears face-up;
+  // provider cards (Spanish back) play on flip to back.
+  useEffect(() => {
+    if (!currentCardId) return;
+    const c = getCardById(currentCardId);
+    if (!c) return;
+    const isPatient = c.type === 'patient' || c.type === 'patient_response';
+    if (isPatient && autoplayRef.current) play(currentCardId);
+  }, [currentCardId]);
+
+  useEffect(() => {
+    if (!flipped || !currentCardId) return;
+    const c = getCardById(currentCardId);
+    if (!c) return;
+    const isPatient = c.type === 'patient' || c.type === 'patient_response';
+    if (!isPatient && autoplayRef.current) play(currentCardId);
+  }, [flipped, currentCardId]);
 
   // Tick.
   useEffect(() => {
@@ -381,10 +421,52 @@ export default function StudyScreen() {
           <Counter color={colors.hardInk} value={counts.learning} label="Learning" />
           <Counter color={colors.terracotta} value={counts.review} label="Review" />
         </View>
-        <Pressable onPress={handleSuspend} hitSlop={12} testID="suspend-btn">
-          <EyeOff size={20} color={colors.inkMuted} />
+        <Pressable
+          onPress={() => setMenuOpen((o) => !o)}
+          hitSlop={12}
+          testID="study-menu-btn"
+        >
+          <MoreVertical size={20} color={colors.inkMuted} />
         </Pressable>
       </View>
+
+      {/* Three-dot dropdown — positioned absolute below header */}
+      {menuOpen && (
+        <>
+          <Pressable
+            style={styles.menuBackdrop}
+            onPress={() => setMenuOpen(false)}
+            testID="study-menu-backdrop"
+          />
+          <View style={styles.menuDropdown}>
+            <Pressable
+              style={styles.menuRow}
+              onPress={() => { setMenuOpen(false); handleSuspend(); }}
+              testID="menu-suspend"
+            >
+              {rec.suspended
+                ? <EyeOff size={16} color={colors.inkSoft} />
+                : <Eye size={16} color={colors.inkSoft} />}
+              <Text style={styles.menuRowLabel}>
+                {rec.suspended ? 'Suspended' : 'Suspend'}
+              </Text>
+            </Pressable>
+            <View style={styles.menuDivider} />
+            <Pressable
+              style={styles.menuRow}
+              onPress={() => { setMenuOpen(false); setAutoplayPref(!autoplay); }}
+              testID="menu-autoplay"
+            >
+              {autoplay
+                ? <Volume2 size={16} color={colors.inkSoft} />
+                : <VolumeX size={16} color={colors.inkSoft} />}
+              <Text style={styles.menuRowLabel}>
+                {autoplay ? 'Autoplay on' : 'Autoplay off'}
+              </Text>
+            </Pressable>
+          </View>
+        </>
+      )}
 
       {/* Card */}
       <View style={styles.cardArea}>
@@ -395,6 +477,7 @@ export default function StudyScreen() {
           onAgain={() => flipped && handleRate('again')}
           onGood={() => flipped && handleRate('good')}
           onLongPress={handleSuspend}
+          onPlayAudio={() => play(card.id)}
         />
       </View>
 
@@ -468,7 +551,7 @@ function TutorialOverlay({
     );
   }
 
-  // Step 6: suspend tooltip — top-right, below EyeOff icon, upward caret
+  // Step 6: suspend tooltip — centered, references the three-dot menu on the card back
   if (step === 6) {
     return (
       <Pressable
@@ -476,12 +559,12 @@ function TutorialOverlay({
         style={[styles.tutorialWrap, styles.tutorialDim]}
         testID="tutorial-6"
       >
-        <View style={[styles.anchoredBubble, { top: 48, right: spacing.md }]}>
-          <View style={styles.caretUp} />
+        <View style={[styles.tutorialAlign, { justifyContent: 'flex-start', paddingTop: 90 }]}>
           <View style={styles.tutorialBubble}>
             <Text style={styles.tutorialText}>
-              {"Don't need a card? Tap the icon or long press the card to hide it from your queue."}
+              {"Tap ⋮ in the top corner to suspend a card or turn audio on. Tap the speaker on a card to hear it again."}
             </Text>
+            <Text style={styles.tutorialHint}>Tap to dismiss</Text>
           </View>
         </View>
       </Pressable>
@@ -672,5 +755,43 @@ const styles = StyleSheet.create({
     borderBottomColor: '#fff',
     alignSelf: 'flex-end' as const,
     marginRight: 12,
+  },
+  menuBackdrop: {
+    position: 'absolute',
+    top: 0, left: 0, right: 0, bottom: 0,
+    zIndex: 39,
+  },
+  menuDropdown: {
+    position: 'absolute',
+    top: 44,
+    right: spacing.md,
+    backgroundColor: colors.cardBg,
+    borderRadius: radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.divider,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 8,
+    minWidth: 168,
+    zIndex: 40,
+  },
+  menuRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.md,
+    paddingVertical: 12,
+    gap: spacing.sm,
+  },
+  menuRowLabel: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.ink,
+  },
+  menuDivider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.divider,
+    marginHorizontal: spacing.sm,
   },
 });
