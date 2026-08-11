@@ -2687,6 +2687,990 @@
         "coming_soon": false,
         "sections": [
           {
+            "id": "sec_scheduling",
+            "title": "Scheduling",
+            "description": "The front desk and end-of-visit handoff: booking appointments, confirming details, and bringing patients back.",
+            "free": false,
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "sched_lesson_01",
+                "number": 1,
+                "title": "Booking the Appointment",
+                "type": "provider",
+                "free": false,
+                "description": "The core transaction — opening the scheduling conversation and finding a time.",
+                "cards": [
+                  {
+                    "id": "sched_01_001",
+                    "type": "provider",
+                    "english": "Would you like to make an appointment?",
+                    "spanish": "¿Quiere hacer una cita?",
+                    "pronunciation": "KYEH-reh · ah-SER · OO-nah · SEE-tah",
+                    "tip": "\"Cita\" = appointment. The same word is used for any scheduled meeting — dental, medical, or otherwise.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_01_002",
+                    "type": "provider",
+                    "english": "We're going to make your next appointment",
+                    "spanish": "Vamos a hacer su próxima cita",
+                    "pronunciation": "BAH-mohs · ah · ah-SER · soo · PROHK-see-mah · SEE-tah",
+                    "tip": "Vamos a + infinitive = we're going to ___. The -amos ending marks \"we.\" Compare: voy a (I'm going to), va a (you're going to).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_01_003",
+                    "type": "provider",
+                    "english": "When are you available?",
+                    "spanish": "¿Cuándo está disponible?",
+                    "pronunciation": "KWAN-doh · ehs-TAH · dees-poh-NEE-bleh",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "El lunes", "english": "Monday" },
+                      { "spanish": "Esta semana", "english": "This week" },
+                      { "spanish": "La próxima semana", "english": "Next week" },
+                      { "spanish": "No sé todavía", "english": "I don't know yet" }
+                    ]
+                  },
+                  {
+                    "id": "sched_01_004",
+                    "type": "provider",
+                    "english": "Morning or afternoon?",
+                    "spanish": "¿Por la mañana o por la tarde?",
+                    "pronunciation": "por · lah · mah-NYAH-nah · oh · por · lah · TAR-deh",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "Por la mañana", "english": "Morning" },
+                      { "spanish": "Por la tarde", "english": "Afternoon" },
+                      { "spanish": "Me da igual", "english": "Either is fine" },
+                      { "spanish": "Depende del día", "english": "Depends on the day" }
+                    ]
+                  },
+                  {
+                    "id": "sched_01_005",
+                    "type": "provider",
+                    "english": "We have an opening on ___",
+                    "spanish": "Tenemos un espacio el ___",
+                    "pronunciation": "teh-NEH-mohs · oon · ehs-PAH-syoh · el",
+                    "tip": "Fill in with a day: \"Tenemos un espacio el martes\" = We have an opening on Tuesday.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_01_006",
+                    "type": "provider",
+                    "english": "At ___ o'clock",
+                    "spanish": "A las ___",
+                    "pronunciation": "ah · lahs",
+                    "tip": "\"A las dos\" = at two. Exception: one o'clock uses the singular — \"A la una,\" not \"A las una.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_01_007",
+                    "type": "provider",
+                    "english": "Does that work for you?",
+                    "spanish": "¿Le queda bien?",
+                    "pronunciation": "leh · KEH-dah · byen",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "Sí, perfecto", "english": "Yes, perfect" },
+                      { "spanish": "¿Tienen algo más temprano?", "english": "Do you have anything earlier?" },
+                      { "spanish": "¿Tienen algo más tarde?", "english": "Do you have anything later?" },
+                      { "spanish": "No, ese día no puedo", "english": "No, I can't that day" }
+                    ]
+                  },
+                  {
+                    "id": "sched_01_008",
+                    "type": "provider",
+                    "english": "Let me check",
+                    "spanish": "Déjeme revisar",
+                    "pronunciation": "DEH-heh-meh · rreh-bee-SAR",
+                    "tip": "Déjeme = let me / allow me. Same -me pattern as permítame (allow me) and sígame (follow me).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_01_009",
+                    "type": "provider",
+                    "english": "We don't have anything that day",
+                    "spanish": "No tenemos nada ese día",
+                    "pronunciation": "noh · teh-NEH-mohs · NAH-dah · EH-seh · DEE-ah",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "sched_lesson_02",
+                "number": 2,
+                "title": "Days and Months",
+                "type": "provider",
+                "free": false,
+                "description": "The vocabulary that makes Lesson 1 usable — days, months, and time expressions.",
+                "cards": [
+                  {
+                    "id": "sched_02_001",
+                    "type": "provider",
+                    "english": "Monday / Tuesday / Wednesday",
+                    "spanish": "Lunes / Martes / Miércoles",
+                    "pronunciation": "LOO-nehs / MAR-tehs / MYER-koh-lehs",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_002",
+                    "type": "provider",
+                    "english": "Thursday / Friday",
+                    "spanish": "Jueves / Viernes",
+                    "pronunciation": "HWEH-behs / BYER-nehs",
+                    "tip": "The j in jueves = H sound. Jueves rhymes with \"web-ess\" with an H start.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_003",
+                    "type": "provider",
+                    "english": "Saturday / Sunday",
+                    "spanish": "Sábado / Domingo",
+                    "pronunciation": "SAH-bah-doh / doh-MEEN-goh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_004",
+                    "type": "provider",
+                    "english": "This week / Next week",
+                    "spanish": "Esta semana / La próxima semana",
+                    "pronunciation": "EHS-tah · seh-MAH-nah / lah · PROHK-see-mah · seh-MAH-nah",
+                    "tip": "\"La semana que viene\" is an equally common way to say next week.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_005",
+                    "type": "provider",
+                    "english": "In the morning / In the afternoon",
+                    "spanish": "Por la mañana / Por la tarde",
+                    "pronunciation": "por · lah · mah-NYAH-nah / por · lah · TAR-deh",
+                    "tip": "These are time-of-day zones, not clock times. For a specific clock time, use \"de la mañana\" / \"de la tarde\" after the hour.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_006",
+                    "type": "provider",
+                    "english": "In ___ months",
+                    "spanish": "En ___ meses",
+                    "pronunciation": "en · MEH-sehs",
+                    "tip": "\"En seis meses\" = in six months — the standard six-month recall phrase.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_007",
+                    "type": "provider",
+                    "english": "January / February / March",
+                    "spanish": "Enero / Febrero / Marzo",
+                    "pronunciation": "eh-NEH-roh / feh-BREH-roh / MAR-soh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_008",
+                    "type": "provider",
+                    "english": "April / May / June",
+                    "spanish": "Abril / Mayo / Junio",
+                    "pronunciation": "ah-BREEL / MAH-yoh / HOO-nyoh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_009",
+                    "type": "provider",
+                    "english": "July / August / September",
+                    "spanish": "Julio / Agosto / Septiembre",
+                    "pronunciation": "HOO-lyoh / ah-GOHS-toh / sep-TYEM-breh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_02_010",
+                    "type": "provider",
+                    "english": "October / November / December",
+                    "spanish": "Octubre / Noviembre / Diciembre",
+                    "pronunciation": "ok-TOO-breh / noh-BYEM-breh / dee-SYEM-breh",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "sched_lesson_03",
+                "number": 3,
+                "title": "Numbers, Dates, and Clock Times",
+                "type": "provider",
+                "free": false,
+                "description": "The building blocks for saying any date or time.",
+                "cards": [
+                  {
+                    "id": "sched_03_001",
+                    "type": "provider",
+                    "english": "one / two / three",
+                    "spanish": "uno / dos / tres",
+                    "pronunciation": "OO-noh / dohs / trehs",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_002",
+                    "type": "provider",
+                    "english": "four / five / six",
+                    "spanish": "cuatro / cinco / seis",
+                    "pronunciation": "KWAH-troh · SEEN-koh · SEY-s",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_003",
+                    "type": "provider",
+                    "english": "seven / eight / nine",
+                    "spanish": "siete / ocho / nueve",
+                    "pronunciation": "SYEH-teh / OH-choh / NWEH-beh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_004",
+                    "type": "provider",
+                    "english": "ten / eleven / twelve",
+                    "spanish": "diez / once / doce",
+                    "pronunciation": "dyehs / OHN-seh / DOH-seh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_005",
+                    "type": "provider",
+                    "english": "thirteen / fourteen / fifteen",
+                    "spanish": "trece / catorce / quince",
+                    "pronunciation": "TREH-seh / kah-TOR-seh / KEEN-seh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_006",
+                    "type": "provider",
+                    "english": "sixteen / seventeen / eighteen / nineteen",
+                    "spanish": "dieciséis / diecisiete / dieciocho / diecinueve",
+                    "pronunciation": "dyeh-see-SEY-s / dyeh-see-SYEH-teh / dyeh-see-OH-choh / dyeh-see-NWEH-beh",
+                    "tip": "All four are diez + y + the single digit fused into one word — the same pattern as the tens.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_007",
+                    "type": "provider",
+                    "english": "twenty / twenty-one through twenty-nine",
+                    "spanish": "veinte / veintiuno … veintinueve",
+                    "pronunciation": "BEYN-teh / beyn-tee-OO-noh … beyn-tee-NWEH-beh",
+                    "tip": "Veinte + the single digit, fused: veintiuno, veintidós, veintitrés… veintinueve. Same fused pattern as the teens.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_008",
+                    "type": "provider",
+                    "english": "thirty / thirty-one",
+                    "spanish": "treinta / treinta y uno",
+                    "pronunciation": "TREYN-tah / TREYN-tah · ee · OO-noh",
+                    "tip": "From 30 onward the digits separate with y: treinta y uno, treinta y dos — never fused.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_009",
+                    "type": "provider",
+                    "english": "Quarter past ___ / Half past ___",
+                    "spanish": "___ y cuarto / ___ y media",
+                    "pronunciation": "ee · KWAR-toh / ee · MEH-dyah",
+                    "tip": "\"A las dos y cuarto\" = 2:15. \"A las tres y media\" = 3:30. Literally \"and a quarter\" / \"and a half.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_010",
+                    "type": "provider",
+                    "english": "In the morning (a.m.) / In the afternoon (p.m.) / At night",
+                    "spanish": "de la mañana / de la tarde / de la noche",
+                    "pronunciation": "deh · lah · mah-NYAH-nah / deh · lah · TAR-deh / deh · lah · NOH-cheh",
+                    "tip": "Used after a clock time: \"a las ocho de la mañana\" = at 8 a.m. Different from \"por la mañana\" (morning in general, no specific time).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_03_011",
+                    "type": "provider",
+                    "english": "The (date) of (month)",
+                    "spanish": "El ___ de ___",
+                    "pronunciation": "el · deh",
+                    "tip": "Day comes first, then month — opposite of English. \"El quince de abril\" = April 15th. Only the first of the month uses an ordinal: \"el primero.\" All other dates use the plain number.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "sched_lesson_04",
+                "number": 4,
+                "title": "Confirming the Details",
+                "type": "provider",
+                "free": false,
+                "description": "Closing the booking and making sure the patient has what they need before they leave.",
+                "cards": [
+                  {
+                    "id": "sched_04_001",
+                    "type": "provider",
+                    "english": "Your appointment is on ___ at ___",
+                    "spanish": "Su cita es el ___ a las ___",
+                    "pronunciation": "soo · SEE-tah · ehs · el / ah · lahs",
+                    "tip": "\"Su cita es el martes a las dos\" = Your appointment is Tuesday at two.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_04_002",
+                    "type": "provider",
+                    "english": "We'll call to remind you",
+                    "spanish": "Le vamos a llamar para recordarle",
+                    "pronunciation": "leh · BAH-mohs · ah · yah-MAR · pah-rah · rreh-kor-DAR-leh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_04_003",
+                    "type": "provider",
+                    "english": "Is this phone number still correct?",
+                    "spanish": "¿Sigue siendo este su número de teléfono?",
+                    "pronunciation": "SEE-geh · SYEN-doh · EHS-teh · soo · NOO-meh-roh · deh · teh-LEH-foh-noh",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "Sí", "english": "Yes" },
+                      { "spanish": "No, cambié de número", "english": "No, I changed numbers" },
+                      { "spanish": "No tengo teléfono", "english": "I don't have a phone" },
+                      { "spanish": "Es el mismo", "english": "It's the same" }
+                    ]
+                  },
+                  {
+                    "id": "sched_04_004",
+                    "type": "provider",
+                    "english": "We'll send you a reminder",
+                    "spanish": "Le vamos a mandar un recordatorio",
+                    "pronunciation": "leh · BAH-mohs · ah · man-DAR · oon · rreh-kor-dah-TOH-ryoh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_04_005",
+                    "type": "provider",
+                    "english": "Please arrive 10 minutes early",
+                    "spanish": "Por favor, llegue 10 minutos antes",
+                    "pronunciation": "por · fah-VOR · YEH-geh · DYEHS · mee-NOO-tohs · AN-tehs",
+                    "tip": "Llegar → llegue. The -ar command pattern: drop -ar, add -e.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_04_006",
+                    "type": "provider",
+                    "english": "Please bring your insurance card",
+                    "spanish": "Por favor, traiga su tarjeta de seguro",
+                    "pronunciation": "por · fah-VOR · TRY-gah · soo · tar-HEH-tah · deh · seh-GOO-roh",
+                    "tip": "Traer (to bring) → traiga. Irregular command — one of the few that doesn't follow the standard -ar/-er pattern.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "ie_10_005",
+                    "type": "provider",
+                    "english": "Do you have any questions?",
+                    "spanish": "¿Tiene alguna pregunta?",
+                    "pronunciation": "TYEH-neh · al-GOO-nah · preh-GOON-tah",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "No, gracias", "english": "No, thank you" },
+                      { "spanish": "Sí, una", "english": "Yes, one" },
+                      { "spanish": "¿Cuándo regreso?", "english": "When do I come back?" },
+                      { "spanish": "¿Cuánto cuesta?", "english": "How much does it cost?" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sched_lesson_05",
+                "number": 5,
+                "title": "What the Patient Says",
+                "type": "patient",
+                "free": false,
+                "description": "What you'll hear at the front desk — requests, cancellations, and questions about the appointment.",
+                "cards": [
+                  {
+                    "id": "sched_05_001",
+                    "type": "patient_response",
+                    "english": "I want to make an appointment",
+                    "spanish": "Quiero hacer una cita",
+                    "pronunciation": "KYEH-roh · ah-SER · OO-nah · SEE-tah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_002",
+                    "type": "patient_response",
+                    "english": "I want to cancel my appointment",
+                    "spanish": "Quiero cancelar mi cita",
+                    "pronunciation": "KYEH-roh · kan-seh-LAR · mee · SEE-tah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_003",
+                    "type": "patient_response",
+                    "english": "I want to change my appointment",
+                    "spanish": "Quiero cambiar mi cita",
+                    "pronunciation": "KYEH-roh · kam-BYAR · mee · SEE-tah",
+                    "tip": "Cambiar = to change. Compare: cancelar (cancel) vs. cambiar (reschedule to a different time).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_004",
+                    "type": "patient_response",
+                    "english": "I can't make it that day",
+                    "spanish": "No puedo ir ese día",
+                    "pronunciation": "noh · PWEH-doh · eer · EH-seh · DEE-ah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_005",
+                    "type": "patient_response",
+                    "english": "What time is my appointment?",
+                    "spanish": "¿A qué hora es mi cita?",
+                    "pronunciation": "ah · keh · OH-rah · ehs · mee · SEE-tah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_006",
+                    "type": "patient_response",
+                    "english": "Is there anything earlier?",
+                    "spanish": "¿Hay algo más temprano?",
+                    "pronunciation": "eye · AL-goh · mahs · tem-PRAH-noh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_007",
+                    "type": "patient_response",
+                    "english": "How long does it take?",
+                    "spanish": "¿Cuánto tiempo dura?",
+                    "pronunciation": "KWAN-toh · TYEM-poh · DOO-rah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_008",
+                    "type": "patient_response",
+                    "english": "Do I need to bring anything?",
+                    "spanish": "¿Necesito traer algo?",
+                    "pronunciation": "neh-seh-SEE-toh · trah-ER · AL-goh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_009",
+                    "type": "patient_response",
+                    "english": "I arrived late",
+                    "spanish": "Llegué tarde",
+                    "pronunciation": "yeh-GEH · TAR-deh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_05_010",
+                    "type": "patient_response",
+                    "english": "I'm waiting",
+                    "spanish": "Estoy esperando",
+                    "pronunciation": "ehs-TOY · ehs-peh-RAN-doh",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "sched_lesson_06",
+                "number": 6,
+                "title": "Recall and Follow-Up",
+                "type": "provider",
+                "free": false,
+                "description": "Bringing patients back — the six-month recall and end-of-visit close.",
+                "cards": [
+                  {
+                    "id": "sched_06_001",
+                    "type": "provider",
+                    "english": "You're due for a cleaning in six months",
+                    "spanish": "Le toca una limpieza en seis meses",
+                    "pronunciation": "leh · TOH-kah · OO-nah · leem-PYEH-sah · en · SEY-s · MEH-sehs",
+                    "tip": "\"Le toca\" = it's your turn / it's due for you. More natural than \"necesita\" here — patients hear it as routine, not a warning.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_06_002",
+                    "type": "provider",
+                    "english": "We'll call you",
+                    "spanish": "Le vamos a llamar",
+                    "pronunciation": "leh · BAH-mohs · ah · yah-MAR",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_06_003",
+                    "type": "provider",
+                    "english": "It's important to come back",
+                    "spanish": "Es importante regresar",
+                    "pronunciation": "ehs · eem-por-TAN-teh · rreh-greh-SAR",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_06_004",
+                    "type": "provider",
+                    "english": "Would you like to schedule your next visit now?",
+                    "spanish": "¿Quiere agendar su próxima cita ahora?",
+                    "pronunciation": "KYEH-reh · ah-hen-DAR · soo · PROHK-see-mah · SEE-tah · ah-OH-rah",
+                    "tip": "\"Agendar\" is the most common verb for scheduling in Latin American Spanish. More natural in a front desk context than \"hacer una cita.\"",
+                    "what_you_hear": [
+                      { "spanish": "Sí", "english": "Yes" },
+                      { "spanish": "No, les llamo", "english": "No, I'll call you" },
+                      { "spanish": "Sí, en seis meses", "english": "Yes, in six months" },
+                      { "spanish": "Todavía no sé", "english": "I don't know yet" }
+                    ]
+                  },
+                  {
+                    "id": "sched_06_005",
+                    "type": "provider",
+                    "english": "If anything comes up, call us",
+                    "spanish": "Si pasa algo, llámenos",
+                    "pronunciation": "see · PAH-sah · AL-goh · YAH-meh-nohs",
+                    "tip": "Covers post-op concerns and general follow-up.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "sched_06_006",
+                    "type": "provider",
+                    "english": "Take care",
+                    "spanish": "Cuídese",
+                    "pronunciation": "KWEE-deh-seh",
+                    "tip": "Warm close. The -se is reflexive — same pattern as siéntese, relájese. Cuidar → cuídese.",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_vitals",
+            "title": "Taking Vitals",
+            "description": "Taking vitals before treatment — blood pressure most of all, plus pulse and how the patient feels. Built around the blood-pressure check.",
+            "free": false,
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "vit_lesson_01",
+                "number": 1,
+                "title": "Explaining the Check",
+                "type": "provider",
+                "free": false,
+                "description": "Opening the interaction — telling the patient what's coming and that it's routine.",
+                "cards": [
+                  {
+                    "id": "vit_01_001",
+                    "type": "provider",
+                    "english": "I'm going to take your blood pressure",
+                    "spanish": "Le voy a tomar la presión",
+                    "pronunciation": "leh · boy · ah · toh-MAR · lah · preh-SYOHN",
+                    "tip": "\"Presión\" = pressure, a cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_01_002",
+                    "type": "provider",
+                    "english": "I'm going to check your pulse",
+                    "spanish": "Le voy a revisar el pulso",
+                    "pronunciation": "leh · boy · ah · rreh-bee-SAR · el · POOL-soh",
+                    "tip": "\"Pulso\" = pulse, a cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_01_003",
+                    "type": "provider",
+                    "english": "It's just a routine check",
+                    "spanish": "Es solo un chequeo de rutina",
+                    "pronunciation": "ehs · SOH-loh · oon · cheh-KEH-oh · deh · rroo-TEE-nah",
+                    "tip": "\"Rutina\" = routine; \"chequeo\" = check-up, borrowed from English \"check.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_01_004",
+                    "type": "provider",
+                    "english": "It only takes a moment",
+                    "spanish": "Solo toma un momento",
+                    "pronunciation": "SOH-loh · TOH-mah · oon · moh-MEN-toh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_01_005",
+                    "type": "provider",
+                    "english": "We do this for every patient",
+                    "spanish": "Lo hacemos con todos los pacientes",
+                    "pronunciation": "loh · ah-SEH-mohs · kon · TOH-dohs · lohs · pah-SYEN-tehs",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "vit_lesson_02",
+                "number": 2,
+                "title": "Positioning the Arm",
+                "type": "provider",
+                "free": false,
+                "description": "Setting up for the cuff — real-time physical coordination.",
+                "cards": [
+                  {
+                    "id": "vit_02_001",
+                    "type": "provider",
+                    "english": "Give me your arm",
+                    "spanish": "Deme el brazo",
+                    "pronunciation": "DEH-meh · el · BRAH-soh",
+                    "tip": "\"Brazo\" = arm. \"Deme\" = give me, the formal command of dar.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_002",
+                    "type": "provider",
+                    "english": "Roll up your sleeve",
+                    "spanish": "Súbase la manga",
+                    "pronunciation": "SOO-bah-seh · lah · MAN-gah",
+                    "tip": "\"Súbase\" = pull/roll up (reflexive formal command). \"Manga\" = sleeve.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_003",
+                    "type": "provider",
+                    "english": "Remove your jacket",
+                    "spanish": "Quítese la chamarra",
+                    "pronunciation": "KEE-teh-seh · lah · chah-MAH-rrah",
+                    "tip": "\"Quítese\" = take off (reflexive formal command of quitarse).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_004",
+                    "type": "provider",
+                    "english": "Rest your arm here",
+                    "spanish": "Ponga el brazo aquí",
+                    "pronunciation": "PON-gah · el · BRAH-soh · ah-KEE",
+                    "tip": "\"Ponga\" = put/place, the formal command of poner.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_005",
+                    "type": "provider",
+                    "english": "Relax your arm",
+                    "spanish": "Relaje el brazo",
+                    "pronunciation": "rreh-LAH-heh · el · BRAH-soh",
+                    "tip": "The j in \"relaje\" is an H sound. Same -e formal-command ending as ponga and deme.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_006",
+                    "type": "provider",
+                    "english": "Sit still, please",
+                    "spanish": "Quédese quieto, por favor",
+                    "pronunciation": "KEH-deh-seh · KYEH-toh · por · fah-VOR",
+                    "tip": "Say \"quieta\" for a female patient — the -o/-a ending agrees with the patient's gender.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_007",
+                    "type": "provider",
+                    "english": "Uncross your legs",
+                    "spanish": "Descruce las piernas",
+                    "pronunciation": "dehs-KROO-seh · lahs · PYER-nahs",
+                    "tip": "\"Piernas\" = legs. \"No cruce las piernas\" (don't cross your legs) is often more natural.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_02_008",
+                    "type": "provider",
+                    "english": "The cuff is going to squeeze",
+                    "spanish": "El brazalete va a apretar",
+                    "pronunciation": "el · brah-sah-LEH-teh · bah · ah · ah-preh-TAR",
+                    "tip": "\"Apretar\" = to squeeze/tighten. \"Brazalete\" (cuff) shares the root \"brazo\" (arm).",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "vit_lesson_03",
+                "number": 3,
+                "title": "Sharing the Results",
+                "type": "provider",
+                "free": false,
+                "description": "Giving the reading in lay terms — qualitative, not numeric.",
+                "cards": [
+                  {
+                    "id": "vit_03_001",
+                    "type": "provider",
+                    "english": "Your blood pressure is normal",
+                    "spanish": "Su presión está normal",
+                    "pronunciation": "soo · preh-SYOHN · ehs-TAH · nor-MAL",
+                    "tip": "Use \"está\" (a temporary state), not \"es\" (permanent state).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_03_002",
+                    "type": "provider",
+                    "english": "Your blood pressure is a little high",
+                    "spanish": "Su presión está un poco alta",
+                    "pronunciation": "soo · preh-SYOHN · ehs-TAH · oon · POH-koh · AL-tah",
+                    "tip": "\"Alta\" is feminine to agree with \"presión.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_03_003",
+                    "type": "provider",
+                    "english": "Your blood pressure is high",
+                    "spanish": "Su presión está alta",
+                    "pronunciation": "soo · preh-SYOHN · ehs-TAH · AL-tah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_03_004",
+                    "type": "provider",
+                    "english": "Your blood pressure is low",
+                    "spanish": "Su presión está baja",
+                    "pronunciation": "soo · preh-SYOHN · ehs-TAH · BAH-hah",
+                    "tip": "\"Baja\" — the j is an H sound.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_03_005",
+                    "type": "provider",
+                    "english": "Everything looks good",
+                    "spanish": "Todo se ve bien",
+                    "pronunciation": "TOH-doh · seh · beh · byen",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_03_006",
+                    "type": "provider",
+                    "english": "I'm going to take it again",
+                    "spanish": "La voy a tomar otra vez",
+                    "pronunciation": "lah · boy · ah · toh-MAR · OH-trah · behs",
+                    "tip": "\"La\" refers back to \"la presión.\" \"Otra vez\" = again.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_03_007",
+                    "type": "provider",
+                    "english": "Let's wait a few minutes and check again",
+                    "spanish": "Vamos a esperar unos minutos y revisar otra vez",
+                    "pronunciation": "BAH-mohs · ah · ehs-peh-RAR · OO-nohs · mee-NOO-tohs · ee · rreh-bee-SAR · OH-trah · behs",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "vit_lesson_04",
+                "number": 4,
+                "title": "When the Reading Is High",
+                "type": "provider",
+                "free": false,
+                "description": "The follow-up questions a high reading demands.",
+                "cards": [
+                  {
+                    "id": "vit_04_001",
+                    "type": "provider",
+                    "english": "Do you have high blood pressure?",
+                    "spanish": "¿Tiene la presión alta?",
+                    "pronunciation": "TYEH-neh · lah · preh-SYOHN · AL-tah",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "Sí", "english": "Yes" },
+                      { "spanish": "No", "english": "No" },
+                      { "spanish": "No sé", "english": "I don't know" },
+                      { "spanish": "A veces", "english": "Sometimes" }
+                    ]
+                  },
+                  {
+                    "id": "vit_04_002",
+                    "type": "provider",
+                    "english": "Do you take medication for your blood pressure?",
+                    "spanish": "¿Toma medicina para la presión?",
+                    "pronunciation": "TOH-mah · meh-dee-SEE-nah · PAH-rah · lah · preh-SYOHN",
+                    "tip": "\"Medicina\" = medicine, a cognate. \"Medicamento\" also works and is slightly more formal.",
+                    "what_you_hear": [
+                      { "spanish": "Sí", "english": "Yes" },
+                      { "spanish": "No", "english": "No" },
+                      { "spanish": "Sí, todos los días", "english": "Yes, every day" },
+                      { "spanish": "Ya no la tomo", "english": "I don't take it anymore" }
+                    ]
+                  },
+                  {
+                    "id": "vit_04_003",
+                    "type": "provider",
+                    "english": "Did you take it today?",
+                    "spanish": "¿La tomó hoy?",
+                    "pronunciation": "lah · toh-MOH · oy",
+                    "tip": "\"Tomó\" (past) vs. \"toma\" (present) — the accent on the final -ó marks past tense.",
+                    "what_you_hear": [
+                      { "spanish": "Sí", "english": "Yes" },
+                      { "spanish": "No", "english": "No" },
+                      { "spanish": "Se me olvidó", "english": "I forgot" },
+                      { "spanish": "Todavía no", "english": "Not yet" }
+                    ]
+                  },
+                  {
+                    "id": "vit_04_004",
+                    "type": "provider",
+                    "english": "What is the medication called?",
+                    "spanish": "¿Cómo se llama la medicina?",
+                    "pronunciation": "KOH-moh · seh · YAH-mah · lah · meh-dee-SEE-nah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_04_005",
+                    "type": "provider",
+                    "english": "Do you feel dizzy?",
+                    "spanish": "¿Se siente mareado?",
+                    "pronunciation": "seh · SYEN-teh · mah-reh-AH-doh",
+                    "tip": "Say \"mareada\" for a female patient.",
+                    "what_you_hear": [
+                      { "spanish": "No", "english": "No" },
+                      { "spanish": "Un poco", "english": "A little" },
+                      { "spanish": "Sí, un poco mareado", "english": "Yes, a little dizzy" },
+                      { "spanish": "Estoy bien", "english": "I'm fine" }
+                    ]
+                  },
+                  {
+                    "id": "vit_04_006",
+                    "type": "provider",
+                    "english": "Do you feel okay?",
+                    "spanish": "¿Se siente bien?",
+                    "pronunciation": "seh · SYEN-teh · byen",
+                    "tip": "",
+                    "what_you_hear": [
+                      { "spanish": "Sí", "english": "Yes" },
+                      { "spanish": "Más o menos", "english": "So-so" },
+                      { "spanish": "Estoy nervioso", "english": "I'm nervous" },
+                      { "spanish": "No muy bien", "english": "Not very well" }
+                    ]
+                  },
+                  {
+                    "id": "vit_04_007",
+                    "type": "provider",
+                    "english": "We may need to reschedule today",
+                    "spanish": "Puede que tengamos que reprogramar hoy",
+                    "pronunciation": "PWEH-deh · keh · ten-GAH-mohs · keh · rreh-proh-grah-MAR · oy",
+                    "tip": "\"Reprogramar\" = to reschedule: re- + programar. \"Reagendar\" is an equally common alternative.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "vit_lesson_05",
+                "number": 5,
+                "title": "What the Patient Says",
+                "type": "patient",
+                "free": false,
+                "description": "What patients volunteer during vitals — conditions, medications, and how they feel.",
+                "cards": [
+                  {
+                    "id": "vit_05_001",
+                    "type": "patient_response",
+                    "english": "I have high blood pressure",
+                    "spanish": "Tengo la presión alta",
+                    "pronunciation": "TEN-goh · lah · preh-SYOHN · AL-tah",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_002",
+                    "type": "patient_response",
+                    "english": "I take medication for my blood pressure",
+                    "spanish": "Tomo medicina para la presión",
+                    "pronunciation": "TOH-moh · meh-dee-SEE-nah · PAH-rah · lah · preh-SYOHN",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_003",
+                    "type": "patient_response",
+                    "english": "I didn't take my medicine today",
+                    "spanish": "No tomé mi medicina hoy",
+                    "pronunciation": "noh · toh-MEH · mee · meh-dee-SEE-nah · oy",
+                    "tip": "\"Tomé\" (I took) — the accent on -é marks the past.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_004",
+                    "type": "patient_response",
+                    "english": "I forgot to take it",
+                    "spanish": "Se me olvidó tomarla",
+                    "pronunciation": "seh · meh · ol-bee-DOH · toh-MAR-lah",
+                    "tip": "A very common construction — literally \"it forgot itself to me.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_005",
+                    "type": "patient_response",
+                    "english": "I'm nervous",
+                    "spanish": "Estoy nervioso",
+                    "pronunciation": "ehs-TOY · ner-BYOH-soh",
+                    "tip": "\"Nerviosa\" if the speaker is female. Often the explanation for a high reading.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_006",
+                    "type": "patient_response",
+                    "english": "I feel dizzy",
+                    "spanish": "Me siento mareado",
+                    "pronunciation": "meh · SYEN-toh · mah-reh-AH-doh",
+                    "tip": "\"Mareada\" if the speaker is female.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_007",
+                    "type": "patient_response",
+                    "english": "It's always high here",
+                    "spanish": "Siempre la tengo alta aquí",
+                    "pronunciation": "SYEM-preh · lah · TEN-goh · AL-tah · ah-KEE",
+                    "tip": "White coat syndrome.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_008",
+                    "type": "patient_response",
+                    "english": "I drank a lot of coffee",
+                    "spanish": "Tomé mucho café",
+                    "pronunciation": "toh-MEH · MOO-choh · kah-FEH",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "vit_05_009",
+                    "type": "patient_response",
+                    "english": "Is my blood pressure okay?",
+                    "spanish": "¿Está bien mi presión?",
+                    "pronunciation": "ehs-TAH · byen · mee · preh-SYOHN",
+                    "tip": "",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "sec_mph",
             "title": "Medical & Dental History",
             "description": "Taking a complete health history in Spanish.",
