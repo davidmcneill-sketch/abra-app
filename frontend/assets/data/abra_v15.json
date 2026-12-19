@@ -6258,6 +6258,602 @@
             ]
           },
           {
+            "id": "sec_chief_complaint",
+            "title": "Chief Complaint",
+            "description": "The first clinical question of the visit, and the answers patients actually give.",
+            "free": false,
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "cc_opening",
+                "number": 1,
+                "title": "Opening the Visit",
+                "type": "provider",
+                "free": false,
+                "description": "Asking why the patient came in, getting them to show you, and confirming you understood.",
+                "cards": [
+                  {
+                    "id": "cc_001",
+                    "type": "provider",
+                    "english": "How can I help you today?",
+                    "spanish": "¿En qué le puedo ayudar hoy?",
+                    "pronunciation": "en · keh · leh · PWEH-doh · ah-yoo-DAR · oy",
+                    "tip": "Literally \"in what can I help you today?\" Puedo = I can (-o = I).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Me duele una muela",
+                        "english": "A tooth hurts"
+                      },
+                      {
+                        "spanish": "Vengo a mi limpieza",
+                        "english": "I'm here for my cleaning"
+                      },
+                      {
+                        "spanish": "Se me rompió un diente",
+                        "english": "I broke a tooth"
+                      },
+                      {
+                        "spanish": "Solo un chequeo",
+                        "english": "Just a checkup"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cc_002",
+                    "type": "provider",
+                    "english": "What brings you in today?",
+                    "spanish": "¿Qué le trae por aquí hoy?",
+                    "pronunciation": "keh · leh · TRAH-eh · por · ah-KEE · oy",
+                    "tip": "Trae = brings (from traer). Por aquí = around here.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_003",
+                    "type": "provider",
+                    "english": "Do you have any pain or discomfort?",
+                    "spanish": "¿Tiene algún dolor o molestia?",
+                    "pronunciation": "TYEH-neh · al-GOON · doh-LOR · oh · moh-LEHS-tyah",
+                    "tip": "Molestia = discomfort — a false friend, unrelated to \"molest.\" Alguno drops its -o before a masculine noun: algún dolor.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, nada",
+                        "english": "No, nothing"
+                      },
+                      {
+                        "spanish": "Sí, aquí",
+                        "english": "Yes, here"
+                      },
+                      {
+                        "spanish": "Un poco, cuando como",
+                        "english": "A little, when I eat"
+                      },
+                      {
+                        "spanish": "Solo con el frío",
+                        "english": "Only with cold things"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cc_004",
+                    "type": "provider",
+                    "english": "Tell me what happened",
+                    "spanish": "Cuénteme qué pasó",
+                    "pronunciation": "KWEN-teh-meh · keh · pah-SOH",
+                    "tip": "Contar (o→ue) → cuente → cuénteme. Contar means both \"to count\" and \"to tell.\" Same -me ending as sígame and permítame.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_005",
+                    "type": "provider",
+                    "english": "Can you show me where?",
+                    "spanish": "¿Me puede enseñar dónde?",
+                    "pronunciation": "meh · PWEH-deh · en-seh-NYAR · DOHN-deh",
+                    "tip": "Enseñar = to show (and to teach). ¿Me puede ___? = can you ___ for me?",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Aquí",
+                        "english": "Here"
+                      },
+                      {
+                        "spanish": "Esta de aquí",
+                        "english": "This one here"
+                      },
+                      {
+                        "spanish": "Abajo, de este lado",
+                        "english": "Lower, on this side"
+                      },
+                      {
+                        "spanish": "Por todo este lado",
+                        "english": "All along this side"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cc_006",
+                    "type": "provider",
+                    "english": "Anything else?",
+                    "spanish": "¿Algo más?",
+                    "pronunciation": "AL-goh · mahs",
+                    "tip": "Algo = something; más = more.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, nada más",
+                        "english": "No, nothing else"
+                      },
+                      {
+                        "spanish": "Eso es todo",
+                        "english": "That's all"
+                      },
+                      {
+                        "spanish": "También me sangran las encías",
+                        "english": "My gums bleed too"
+                      },
+                      {
+                        "spanish": "Sí, otra cosa",
+                        "english": "Yes, one more thing"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cc_007",
+                    "type": "provider",
+                    "english": "So, ___, right?",
+                    "spanish": "Entonces, ___, ¿verdad?",
+                    "pronunciation": "en-TOHN-sehs · ber-DAHD",
+                    "tip": "¿Verdad? at the end turns any statement into a check, like \"right?\" \"Entonces, le duele una muela, ¿verdad?\"",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, eso",
+                        "english": "Yes, that's it"
+                      },
+                      {
+                        "spanish": "Sí, exacto",
+                        "english": "Yes, exactly"
+                      },
+                      {
+                        "spanish": "No, la de abajo",
+                        "english": "No, the lower one"
+                      },
+                      {
+                        "spanish": "Más o menos",
+                        "english": "Sort of"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "cc_pain",
+                "number": 2,
+                "title": "Pain and Sensitivity",
+                "type": "patient",
+                "free": false,
+                "description": "The most common reason a patient walks in — and the most urgent.",
+                "cards": [
+                  {
+                    "id": "cc_008",
+                    "type": "patient_response",
+                    "english": "My tooth hurts",
+                    "spanish": "Me duele una muela / un diente",
+                    "pronunciation": "meh · DWEH-leh · OO-nah · MWEH-lah / oon · DYEN-teh",
+                    "tip": "Muela = back tooth; diente = tooth, usually a front one. Most patients say muela for anything behind the canine.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_009",
+                    "type": "patient_response",
+                    "english": "I have a toothache",
+                    "spanish": "Tengo dolor de muela",
+                    "pronunciation": "TEN-goh · doh-LOR · deh · MWEH-lah",
+                    "tip": "Tener dolor de ___ = to have a ___-ache: dolor de cabeza (headache), dolor de oído (earache). Also heard plural: dolor de muelas.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_010",
+                    "type": "patient_response",
+                    "english": "I have a decayed tooth",
+                    "spanish": "Tengo una muela picada",
+                    "pronunciation": "TEN-goh · OO-nah · MWEH-lah · pee-KAH-dah",
+                    "tip": "Picada (literally \"pecked\") = decayed. Same root as picadura, the patient word for a cavity.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_011",
+                    "type": "patient_response",
+                    "english": "My teeth are sensitive",
+                    "spanish": "Tengo los dientes sensibles",
+                    "pronunciation": "TEN-goh · lohs · DYEN-tehs · sen-SEE-blehs",
+                    "tip": "Sensible = sensitive, not \"sensible\" — a false friend. The adjective goes plural to match dientes.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_012",
+                    "type": "patient_response",
+                    "english": "My jaw hurts",
+                    "spanish": "Me duele la quijada",
+                    "pronunciation": "meh · DWEH-leh · lah · kee-HAH-dah",
+                    "tip": "Quijada is the everyday word; mandíbula is clinical.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_013",
+                    "type": "patient_response",
+                    "english": "My wisdom tooth is coming in",
+                    "spanish": "Me está saliendo la muela del juicio",
+                    "pronunciation": "meh · ehs-TAH · sah-LYEN-doh · lah · MWEH-lah · del · HWEE-syoh",
+                    "tip": "Juicio = judgment: the \"tooth of judgment.\" Salir (to come out) is the verb for a tooth coming in.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_014",
+                    "type": "patient_response",
+                    "english": "I haven't been able to sleep because of the pain",
+                    "spanish": "No he podido dormir por el dolor",
+                    "pronunciation": "noh · eh · poh-DEE-doh · dor-MEER · por · el · doh-LOR",
+                    "tip": "He podido = I have been able (he + -ido). Por here = because of.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "cc_routine",
+                "number": 3,
+                "title": "Routine Visits and Referrals",
+                "type": "patient",
+                "free": false,
+                "description": "No complaint, a scheduled follow-up, or another provider sent them.",
+                "cards": [
+                  {
+                    "id": "cc_015",
+                    "type": "patient_response",
+                    "english": "I'm here for my cleaning",
+                    "spanish": "Vengo a mi limpieza",
+                    "pronunciation": "BEN-goh · ah · mee · leem-PYEH-sah",
+                    "tip": "Vengo = I come (from venir). Vengo a ___ is the standard way to say what you're here for.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_016",
+                    "type": "patient_response",
+                    "english": "I'm just here for a checkup",
+                    "spanish": "Solo vengo a un chequeo",
+                    "pronunciation": "SOH-loh · BEN-goh · ah · oon · cheh-KEH-oh",
+                    "tip": "Solo = just / only. Chequeo is borrowed from English \"checkup.\" In Mexico you'll often hear nada más (literally \"nothing more\") instead: nada más vengo a un chequeo.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_017",
+                    "type": "patient_response",
+                    "english": "I came to get checked",
+                    "spanish": "Vengo a que me revisen",
+                    "pronunciation": "BEN-goh · ah · keh · meh · rreh-BEE-sehn",
+                    "tip": "A que + revisen = so that they check. Same verb as your \"Voy a revisar.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_018",
+                    "type": "patient_response",
+                    "english": "Nothing hurts",
+                    "spanish": "No me duele nada",
+                    "pronunciation": "noh · meh · DWEH-leh · NAH-dah",
+                    "tip": "No … nada = nothing. Spanish double negatives are standard and correct.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_019",
+                    "type": "patient_response",
+                    "english": "My dentist sent me",
+                    "spanish": "Me mandó mi dentista",
+                    "pronunciation": "meh · man-DOH · mee · den-TEES-tah",
+                    "tip": "Mandar = to send. Also heard: me mandaron (they sent me).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_020",
+                    "type": "patient_response",
+                    "english": "I'm here about the tooth",
+                    "spanish": "Vengo por lo de la muela",
+                    "pronunciation": "BEN-goh · por · loh · deh · lah · MWEH-lah",
+                    "tip": "Por lo de ___ = about the ___ thing. Points back to something already discussed.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_021",
+                    "type": "patient_response",
+                    "english": "I was supposed to get a tooth pulled",
+                    "spanish": "Me iban a sacar una muela",
+                    "pronunciation": "meh · EE-bahn · ah · sah-KAR · OO-nah · MWEH-lah",
+                    "tip": "Sacar = to take out, the everyday verb for an extraction (extraer is clinical). Iban a = were going to.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_022",
+                    "type": "patient_response",
+                    "english": "It's been a long time since I went to the dentist",
+                    "spanish": "Hace mucho que no voy al dentista",
+                    "pronunciation": "AH-seh · MOO-choh · keh · noh · boy · al · den-TEES-tah",
+                    "tip": "Hace mucho que no + verb = it's been a long time since ___. Al = a + el.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "cc_broken",
+                "number": 4,
+                "title": "Something Broke or Came Out",
+                "type": "patient",
+                "free": false,
+                "description": "Fractures, lost restorations, and trauma — almost all built on the se me frame.",
+                "cards": [
+                  {
+                    "id": "cc_023",
+                    "type": "patient_response",
+                    "english": "I broke a tooth",
+                    "spanish": "Se me rompió un diente",
+                    "pronunciation": "seh · meh · rrohm-PYOH · oon · DYEN-teh",
+                    "tip": "Se me + past verb = it happened to me by accident; literally \"a tooth broke on me.\" In Mexico you'll often hear quebrar instead: se me quebró un diente.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_024",
+                    "type": "patient_response",
+                    "english": "I chipped a tooth",
+                    "spanish": "Se me partió un pedacito del diente",
+                    "pronunciation": "seh · meh · par-TYOH · oon · peh-dah-SEE-toh · del · DYEN-teh",
+                    "tip": "Partir = to split; pedacito = little piece (pedazo + -ito). In Mexico: se me despostilló un diente (despostillar = to chip, as with a dish).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_025",
+                    "type": "patient_response",
+                    "english": "My filling fell out",
+                    "spanish": "Se me cayó el empaste",
+                    "pronunciation": "seh · meh · kah-YOH · el · em-PAHS-teh",
+                    "tip": "Cayó = fell (from caer). The word for a filling varies by country: calza (Mexico), tapadura (Central America), relleno (Caribbean), emplomadura (Argentina). Resina is heard everywhere.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_026",
+                    "type": "patient_response",
+                    "english": "My crown came off",
+                    "spanish": "Se me cayó la corona",
+                    "pronunciation": "seh · meh · kah-YOH · lah · koh-ROH-nah",
+                    "tip": "Corona is understood everywhere. In Mexico you'll often hear la funda (literally \"cover\" or \"case\").",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_027",
+                    "type": "patient_response",
+                    "english": "I fell and hit my teeth",
+                    "spanish": "Me caí y me golpeé los dientes",
+                    "pronunciation": "meh · kah-EE · ee · meh · gol-peh-EH · lohs · DYEN-tehs",
+                    "tip": "Golpear = to hit; me golpeé = I hit myself. Me caí = I fell. In Mexico: me pegué (pegar = to hit, and also to stick / glue).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_028",
+                    "type": "patient_response",
+                    "english": "A tooth fell out",
+                    "spanish": "Se me cayó un diente",
+                    "pronunciation": "seh · meh · kah-YOH · oon · DYEN-teh",
+                    "tip": "Same frame as se me cayó el empaste — only the object changes.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "cc_swelling",
+                "number": 5,
+                "title": "Swelling, Gums, and Sores",
+                "type": "patient",
+                "free": false,
+                "description": "Signs of infection and soft-tissue complaints.",
+                "cards": [
+                  {
+                    "id": "cc_029",
+                    "type": "patient_response",
+                    "english": "My face is swollen",
+                    "spanish": "Tengo la cara hinchada / Se me hinchó la cara",
+                    "pronunciation": "TEN-goh · lah · KAH-rah · een-CHAH-dah / seh · meh · een-CHOH · lah · KAH-rah",
+                    "tip": "Hinchado/a = swollen; also heard as inflamada. Se me hinchó = it swelled up on me (se me frame).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_030",
+                    "type": "patient_response",
+                    "english": "I have a little bump on my gum",
+                    "spanish": "Tengo una bolita en la encía",
+                    "pronunciation": "TEN-goh · OO-nah · boh-LEE-tah · en · lah · en-SEE-ah",
+                    "tip": "Bola (ball) + -ita = little ball. The everyday word for any small lump or bump.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_031",
+                    "type": "patient_response",
+                    "english": "I have an abscess",
+                    "spanish": "Tengo un absceso",
+                    "pronunciation": "TEN-goh · oon · ahb-SEH-soh",
+                    "tip": "Cognate: absceso = abscess. In Mexico and parts of Central America: tengo una postemilla.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_032",
+                    "type": "patient_response",
+                    "english": "Pus is coming out",
+                    "spanish": "Me sale pus",
+                    "pronunciation": "meh · SAH-leh · poos",
+                    "tip": "Salir = to come out. Me sale ___ = ___ is coming out: me sale sangre (I'm bleeding). Pus is a cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_033",
+                    "type": "patient_response",
+                    "english": "My gums bleed",
+                    "spanish": "Me sangran las encías",
+                    "pronunciation": "meh · SAN-gran · lahs · en-SEE-ahs",
+                    "tip": "The answer form of ¿Le sangran las encías? — le (your) becomes me (my).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_034",
+                    "type": "patient_response",
+                    "english": "I have a bad taste in my mouth",
+                    "spanish": "Tengo mal sabor de boca",
+                    "pronunciation": "TEN-goh · mal · sah-BOR · deh · BOH-kah",
+                    "tip": "Sabor = taste / flavor. Mal before a noun = bad: mal sabor, mal aliento.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_035",
+                    "type": "patient_response",
+                    "english": "I have bad breath",
+                    "spanish": "Tengo mal aliento",
+                    "pronunciation": "TEN-goh · mal · ah-LYEN-toh",
+                    "tip": "Aliento = breath. Same mal + noun pattern as mal sabor.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_036",
+                    "type": "patient_response",
+                    "english": "I have a sore in my mouth",
+                    "spanish": "Tengo una llaga en la boca",
+                    "pronunciation": "TEN-goh · OO-nah · YAH-gah · en · lah · BOH-kah",
+                    "tip": "Llaga is the everyday word for a mouth sore; úlcera is clinical.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "cc_dentures",
+                "number": 6,
+                "title": "Loose Teeth, Missing Teeth, and Dentures",
+                "type": "patient",
+                "free": false,
+                "description": "Mobility, replacement, and problems with a removable appliance.",
+                "cards": [
+                  {
+                    "id": "cc_037",
+                    "type": "patient_response",
+                    "english": "I have a loose tooth",
+                    "spanish": "Tengo un diente flojo / Se me mueve un diente",
+                    "pronunciation": "TEN-goh · oon · DYEN-teh · FLOH-hoh / seh · meh · MWEH-beh · oon · DYEN-teh",
+                    "tip": "Flojo = loose (it also means \"lazy\"). Se me mueve = it moves on me, another se me construction.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_038",
+                    "type": "patient_response",
+                    "english": "I'm missing a tooth",
+                    "spanish": "Me falta un diente",
+                    "pronunciation": "meh · FAL-tah · oon · DYEN-teh",
+                    "tip": "Faltar works like doler: me falta = it's missing for me. Me faltan dos = I'm missing two.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_039",
+                    "type": "patient_response",
+                    "english": "I want to get a tooth put in",
+                    "spanish": "Quiero ponerme un diente",
+                    "pronunciation": "KYEH-roh · poh-NER-meh · oon · DYEN-teh",
+                    "tip": "Poner = to put; ponerme = to put on myself. Patients use it for any tooth replacement.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_040",
+                    "type": "patient_response",
+                    "english": "My denture is hurting me",
+                    "spanish": "La dentadura me lastima",
+                    "pronunciation": "lah · den-tah-DOO-rah · meh · lahs-TEE-mah",
+                    "tip": "Lastimar = to hurt / injure. Also heard: dentadura postiza (literally \"false teeth\"). In Mexico patients often say la placa, which also means plaque.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_041",
+                    "type": "patient_response",
+                    "english": "My denture is loose",
+                    "spanish": "La dentadura me queda floja",
+                    "pronunciation": "lah · den-tah-DOO-rah · meh · KEH-dah · FLOH-hah",
+                    "tip": "Quedar = to fit. Me queda floja = it's loose on me; me queda apretada = it's tight. Same verb as ¿Le queda bien?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_042",
+                    "type": "patient_response",
+                    "english": "My denture broke",
+                    "spanish": "Se me rompió la dentadura",
+                    "pronunciation": "seh · meh · rrohm-PYOH · lah · den-tah-DOO-rah",
+                    "tip": "Same se me + rompió frame as se me rompió un diente.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "cc_appearance",
+                "number": 7,
+                "title": "Appearance and Other Concerns",
+                "type": "patient",
+                "free": false,
+                "description": "Cosmetic requests, alignment, jaw joint, and habits.",
+                "cards": [
+                  {
+                    "id": "cc_043",
+                    "type": "patient_response",
+                    "english": "I don't like how my teeth look",
+                    "spanish": "No me gusta cómo se ven mis dientes",
+                    "pronunciation": "noh · meh · GOOS-tah · KOH-moh · seh · ben · mees · DYEN-tehs",
+                    "tip": "Verse = to look (appearance). Se ven = they look, same verb as \"Todo se ve bien.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_044",
+                    "type": "patient_response",
+                    "english": "I want to whiten my teeth",
+                    "spanish": "Quiero blanquearme los dientes",
+                    "pronunciation": "KYEH-roh · blan-keh-AR-meh · lohs · DYEN-tehs",
+                    "tip": "Blanco (white) → blanquear (to whiten). The -me = myself, as in ponerme.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_045",
+                    "type": "patient_response",
+                    "english": "My teeth are crooked",
+                    "spanish": "Tengo los dientes torcidos",
+                    "pronunciation": "TEN-goh · lohs · DYEN-tehs · tor-SEE-dohs",
+                    "tip": "Torcido = twisted / crooked. In Mexico: chuecos.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_046",
+                    "type": "patient_response",
+                    "english": "My jaw clicks / pops",
+                    "spanish": "Me suena la quijada",
+                    "pronunciation": "meh · SWEH-nah · lah · kee-HAH-dah",
+                    "tip": "Sonar = to make a sound. Stem change o→ue, like doler → duele. In Mexico: me truena la quijada (tronar = to thunder or crack).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_047",
+                    "type": "patient_response",
+                    "english": "I grind my teeth at night",
+                    "spanish": "Rechino los dientes en la noche",
+                    "pronunciation": "rreh-CHEE-noh · lohs · DYEN-tehs · en · lah · NOH-cheh",
+                    "tip": "Rechinar = to creak or squeak. Also heard: aprieto los dientes (I clench my teeth).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "cc_048",
+                    "type": "patient_response",
+                    "english": "I can't open my mouth all the way",
+                    "spanish": "No puedo abrir bien la boca",
+                    "pronunciation": "noh · PWEH-doh · ah-BREER · byen · lah · BOH-kah",
+                    "tip": "Bien here = properly / all the way. Abrir is the same verb as your command abra.",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "id": "sec_hpi",
             "title": "History of Present Illness",
             "description": "Building a full HPI — location, quality, severity, timing.",
