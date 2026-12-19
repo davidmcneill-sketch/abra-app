@@ -6855,11 +6855,1538 @@
           },
           {
             "id": "sec_hpi",
-            "title": "History of Present Illness",
-            "description": "Building a full HPI — location, quality, severity, timing.",
+            "title": "Getting to the Root",
+            "description": "Follow-up questions that clarify any chief complaint — where, when, what it's like, what's been done.",
             "free": false,
-            "coming_soon": true,
-            "lessons": []
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "hpi_where_q",
+                "number": 1,
+                "title": "Where Is It?",
+                "type": "provider",
+                "free": false,
+                "description": "Narrowing down the location — which tooth, which side, how far it spreads, how big it is.",
+                "cards": [
+                  {
+                    "id": "hpi_001",
+                    "type": "provider",
+                    "english": "Which tooth is it?",
+                    "spanish": "¿Qué diente es?",
+                    "pronunciation": "keh · DYEN-teh · ehs",
+                    "tip": "Qué before a noun = which: qué diente, qué lado.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Este",
+                        "english": "This one"
+                      },
+                      {
+                        "spanish": "La de atrás",
+                        "english": "The back one"
+                      },
+                      {
+                        "spanish": "No sé cuál es",
+                        "english": "I don't know which one"
+                      },
+                      {
+                        "spanish": "Creo que es este",
+                        "english": "I think it's this one"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_002",
+                    "type": "provider",
+                    "english": "Upper or lower?",
+                    "spanish": "¿Arriba o abajo?",
+                    "pronunciation": "ah-RREE-bah · oh · ah-BAH-hoh",
+                    "tip": "Same words as \"Arriba / Abajo\" from the intro, now offered as a choice.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Arriba",
+                        "english": "Upper"
+                      },
+                      {
+                        "spanish": "Abajo",
+                        "english": "Lower"
+                      },
+                      {
+                        "spanish": "No sé, me duele todo",
+                        "english": "I don't know, it all hurts"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_003",
+                    "type": "provider",
+                    "english": "Which side?",
+                    "spanish": "¿De qué lado?",
+                    "pronunciation": "deh · keh · LAH-doh",
+                    "tip": "Lado = side. Answers use de: del lado derecho (del = de + el).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Del lado derecho",
+                        "english": "On the right side"
+                      },
+                      {
+                        "spanish": "Del lado izquierdo",
+                        "english": "On the left side"
+                      },
+                      {
+                        "spanish": "De los dos lados",
+                        "english": "On both sides"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_004",
+                    "type": "provider",
+                    "english": "Is it one tooth or the whole area?",
+                    "spanish": "¿Es un solo diente o toda el área?",
+                    "pronunciation": "ehs · oon · SOH-loh · DYEN-teh · oh · TOH-dah · el · AH-reh-ah",
+                    "tip": "Área is feminine but takes el because it starts with a stressed a, like el agua. Toda still agrees: toda el área.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Es uno solo",
+                        "english": "Just one"
+                      },
+                      {
+                        "spanish": "Es toda esta parte",
+                        "english": "This whole part"
+                      },
+                      {
+                        "spanish": "Son varios",
+                        "english": "Several"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_005",
+                    "type": "provider",
+                    "english": "Does the pain spread anywhere?",
+                    "spanish": "¿El dolor se extiende a otra parte?",
+                    "pronunciation": "el · doh-LOR · seh · ehks-TYEN-deh · ah · OH-trah · PAR-teh",
+                    "tip": "Extender (e→ie) = to spread. In Mexico you may hear ¿se le corre el dolor? (correr = to run).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, al oído",
+                        "english": "Yes, to my ear"
+                      },
+                      {
+                        "spanish": "Sí, a la cabeza",
+                        "english": "Yes, to my head"
+                      },
+                      {
+                        "spanish": "No, solo aquí",
+                        "english": "No, just here"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_006",
+                    "type": "provider",
+                    "english": "How big is it?",
+                    "spanish": "¿Qué tan grande es?",
+                    "pronunciation": "keh · tahn · GRAN-deh · ehs",
+                    "tip": "Qué tan + adjective = how ___: qué tan grande, qué tan fuerte.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Chiquito",
+                        "english": "Small"
+                      },
+                      {
+                        "spanish": "Como una canica",
+                        "english": "Like a marble"
+                      },
+                      {
+                        "spanish": "Está creciendo",
+                        "english": "It's growing"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hpi_where_a",
+                "number": 2,
+                "title": "Where Is It?",
+                "type": "patient",
+                "free": false,
+                "description": "How patients point you to the spot.",
+                "cards": [
+                  {
+                    "id": "hpi_007",
+                    "type": "patient_response",
+                    "english": "It's this one",
+                    "spanish": "Es este",
+                    "pronunciation": "ehs · EHS-teh",
+                    "tip": "Este for a masculine noun (diente); esta for a feminine one (muela): es esta.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_008",
+                    "type": "patient_response",
+                    "english": "It's the back one",
+                    "spanish": "Es la de atrás",
+                    "pronunciation": "ehs · lah · deh · ah-TRAHS",
+                    "tip": "La de atrás = the one in back; la stands in for muela. Atrás = behind / in back.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_009",
+                    "type": "patient_response",
+                    "english": "I don't know which one it is",
+                    "spanish": "No sé cuál es",
+                    "pronunciation": "noh · seh · kwal · ehs",
+                    "tip": "Sé = I know (from saber), written with an accent to set it apart from se. Cuál = which one.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_010",
+                    "type": "patient_response",
+                    "english": "This whole side hurts",
+                    "spanish": "Me duele todo este lado",
+                    "pronunciation": "meh · DWEH-leh · TOH-doh · EHS-teh · LAH-doh",
+                    "tip": "Todo + este + noun = this whole ___.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_011",
+                    "type": "patient_response",
+                    "english": "It goes to my ear",
+                    "spanish": "Se me va al oído",
+                    "pronunciation": "seh · meh · bah · al · oh-EE-doh",
+                    "tip": "Se me va = it goes on me, the se me frame again. Oído = inner ear; oreja = outer ear. Also heard: se me va a la cabeza.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_012",
+                    "type": "patient_response",
+                    "english": "It's in the gum, not the tooth",
+                    "spanish": "Es en la encía, no en el diente",
+                    "pronunciation": "ehs · en · lah · en-SEE-ah · noh · en · el · DYEN-teh",
+                    "tip": "En = in / on.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "hpi_onset_q",
+                "number": 3,
+                "title": "When and How It Started",
+                "type": "provider",
+                "free": false,
+                "description": "Onset, cause, recurrence, and direction — the timeline of any complaint.",
+                "cards": [
+                  {
+                    "id": "hpi_013",
+                    "type": "provider",
+                    "english": "How long have you had this?",
+                    "spanish": "¿Desde cuándo tiene esto?",
+                    "pronunciation": "DEHS-deh · KWAN-doh · TYEH-neh · EHS-toh",
+                    "tip": "Spanish asks \"since when do you have this?\" in the present tense. Esto (this) fits any problem; for pain, ¿desde cuándo le duele?",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Desde ayer",
+                        "english": "Since yesterday"
+                      },
+                      {
+                        "spanish": "Hace una semana",
+                        "english": "A week ago"
+                      },
+                      {
+                        "spanish": "Hace meses",
+                        "english": "For months"
+                      },
+                      {
+                        "spanish": "No me acuerdo",
+                        "english": "I don't remember"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_014",
+                    "type": "provider",
+                    "english": "Did it start suddenly or little by little?",
+                    "spanish": "¿Empezó de repente o poco a poco?",
+                    "pronunciation": "em-peh-SOH · deh · rreh-PEN-teh · oh · POH-koh · ah · POH-koh",
+                    "tip": "Empezar (to start) → empezó (it started). Poco a poco = little by little.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "De repente",
+                        "english": "Suddenly"
+                      },
+                      {
+                        "spanish": "Poco a poco",
+                        "english": "Little by little"
+                      },
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_015",
+                    "type": "provider",
+                    "english": "Did something happen?",
+                    "spanish": "¿Le pasó algo?",
+                    "pronunciation": "leh · pah-SOH · AL-goh",
+                    "tip": "Pasar = to happen; le pasó = happened to you. Same verb as \"Cuénteme qué pasó.\"",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, nada",
+                        "english": "No, nothing"
+                      },
+                      {
+                        "spanish": "Me golpeé",
+                        "english": "I hit it"
+                      },
+                      {
+                        "spanish": "Estaba comiendo algo duro",
+                        "english": "I was eating something hard"
+                      },
+                      {
+                        "spanish": "Después de que me arreglaron el diente",
+                        "english": "After they fixed my tooth"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_016",
+                    "type": "provider",
+                    "english": "Has this happened to you before?",
+                    "spanish": "¿Le ha pasado antes?",
+                    "pronunciation": "leh · ah · pah-SAH-doh · AN-tehs",
+                    "tip": "Ha + -ado = has ___: ha pasado = has happened.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, varias veces",
+                        "english": "Yes, several times"
+                      },
+                      {
+                        "spanish": "Es la primera vez",
+                        "english": "It's the first time"
+                      },
+                      {
+                        "spanish": "Hace años",
+                        "english": "Years ago"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_017",
+                    "type": "provider",
+                    "english": "Does it come back often?",
+                    "spanish": "¿Le sale con frecuencia?",
+                    "pronunciation": "leh · SAH-leh · kon · freh-KWEN-syah",
+                    "tip": "Salir (to come out) is the verb for sores, bumps, and swelling appearing. Also heard: ¿le sale seguido? (seguido = often).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Cada mes",
+                        "english": "Every month"
+                      },
+                      {
+                        "spanish": "De vez en cuando",
+                        "english": "Once in a while"
+                      },
+                      {
+                        "spanish": "Siempre en el mismo lugar",
+                        "english": "Always in the same spot"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_018",
+                    "type": "provider",
+                    "english": "Is it getting better or worse?",
+                    "spanish": "¿Está mejorando o empeorando?",
+                    "pronunciation": "ehs-TAH · meh-hoh-RAN-doh · oh · em-peh-oh-RAN-doh",
+                    "tip": "Mejor (better) → mejorar; peor (worse) → empeorar. Está + -ando = is ___-ing.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Está peor",
+                        "english": "It's worse"
+                      },
+                      {
+                        "spanish": "Está igual",
+                        "english": "It's the same"
+                      },
+                      {
+                        "spanish": "Está un poco mejor",
+                        "english": "It's a little better"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hpi_onset_a",
+                "number": 4,
+                "title": "When and How It Started",
+                "type": "patient",
+                "free": false,
+                "description": "Timelines, causes, and recurrence in the patient's words.",
+                "cards": [
+                  {
+                    "id": "ie_13_003",
+                    "type": "patient_response",
+                    "english": "It started ___ days ago",
+                    "spanish": "Empezó hace ___ días",
+                    "pronunciation": "em-peh-SOH · AH-seh · DEE-ahs",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_019",
+                    "type": "patient_response",
+                    "english": "Since yesterday / Since last week",
+                    "spanish": "Desde ayer / Desde la semana pasada",
+                    "pronunciation": "DEHS-deh · ah-YER / DEHS-deh · lah · seh-MAH-nah · pah-SAH-dah",
+                    "tip": "Desde = since; the answer mirrors the question. Anteayer = the day before yesterday; in Mexico, antier.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_020",
+                    "type": "patient_response",
+                    "english": "Suddenly / Little by little",
+                    "spanish": "De repente / Poco a poco",
+                    "pronunciation": "deh · rreh-PEN-teh / POH-koh · ah · POH-koh",
+                    "tip": "De repente = all of a sudden. Poco a poco repeats the word for \"little.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_021",
+                    "type": "patient_response",
+                    "english": "I was eating something hard",
+                    "spanish": "Estaba comiendo algo duro",
+                    "pronunciation": "ehs-TAH-bah · koh-MYEN-doh · AL-goh · DOO-roh",
+                    "tip": "Estaba + -iendo = was ___-ing (past progressive).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_022",
+                    "type": "patient_response",
+                    "english": "It started after they fixed my tooth",
+                    "spanish": "Empezó después de que me arreglaron el diente",
+                    "pronunciation": "em-peh-SOH · dehs-PWEHS · deh · keh · meh · ah-rreh-GLAH-rohn · el · DYEN-teh",
+                    "tip": "Arreglar = to fix; patients use it for any filling, crown, or repair. Arreglaron = they fixed.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_023",
+                    "type": "patient_response",
+                    "english": "It's happened to me before",
+                    "spanish": "Ya me ha pasado antes",
+                    "pronunciation": "yah · meh · ah · pah-SAH-doh · AN-tehs",
+                    "tip": "Ya = already. Me ha pasado is the answer form of ¿le ha pasado?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_024",
+                    "type": "patient_response",
+                    "english": "It's the first time",
+                    "spanish": "Es la primera vez",
+                    "pronunciation": "ehs · lah · pree-MEH-rah · behs",
+                    "tip": "Vez = time / occurrence, as in otra vez and a veces.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_025",
+                    "type": "patient_response",
+                    "english": "I get it every ___",
+                    "spanish": "Me sale cada ___",
+                    "pronunciation": "meh · SAH-leh · KAH-dah",
+                    "tip": "Cada = each / every: cada mes, cada semana, cada rato (all the time).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_026",
+                    "type": "patient_response",
+                    "english": "It keeps getting worse",
+                    "spanish": "Cada vez está peor",
+                    "pronunciation": "KAH-dah · behs · ehs-TAH · peh-OR",
+                    "tip": "Cada vez + comparative = more and more: cada vez peor, cada vez más grande.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "hpi_feel_q",
+                "number": 5,
+                "title": "What It Feels Like",
+                "type": "provider",
+                "free": false,
+                "description": "Character, severity, and pattern — for pain and for complaints that aren't pain.",
+                "cards": [
+                  {
+                    "id": "hpi_027",
+                    "type": "provider",
+                    "english": "What is the pain like?",
+                    "spanish": "¿Cómo es el dolor?",
+                    "pronunciation": "KOH-moh · ehs · el · doh-LOR",
+                    "tip": "Cómo es = what is it like. Ser (es) describes what something is like; estar describes a temporary state.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Punzante",
+                        "english": "Sharp, stabbing"
+                      },
+                      {
+                        "spanish": "Me late",
+                        "english": "It throbs"
+                      },
+                      {
+                        "spanish": "Es como presión",
+                        "english": "It's like pressure"
+                      },
+                      {
+                        "spanish": "Como un toque",
+                        "english": "Like a shock"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_028",
+                    "type": "provider",
+                    "english": "From 1 to 10, how bad is it?",
+                    "spanish": "Del uno al diez, ¿qué tan fuerte es?",
+                    "pronunciation": "del · OO-noh · al · dyehs · keh · tahn · FWER-teh · ehs",
+                    "tip": "Del … al = from … to. Qué tan fuerte = how strong, the same frame as qué tan grande.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Como un ocho",
+                        "english": "About an eight"
+                      },
+                      {
+                        "spanish": "Un diez, no aguanto",
+                        "english": "A ten, I can't take it"
+                      },
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_029",
+                    "type": "provider",
+                    "english": "Is it constant, or does it come and go?",
+                    "spanish": "¿Es constante o va y viene?",
+                    "pronunciation": "ehs · kons-TAN-teh · oh · bah · ee · BYEH-neh",
+                    "tip": "Va y viene = \"goes and comes\" — Spanish reverses the English order.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Todo el tiempo",
+                        "english": "All the time"
+                      },
+                      {
+                        "spanish": "Va y viene",
+                        "english": "It comes and goes"
+                      },
+                      {
+                        "spanish": "Solo cuando como",
+                        "english": "Only when I eat"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_030",
+                    "type": "provider",
+                    "english": "How long does it last?",
+                    "spanish": "¿Cuánto le dura?",
+                    "pronunciation": "KWAN-toh · leh · DOO-rah",
+                    "tip": "Durar = to last. Cuánto alone means \"how long\" here.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Unos segundos",
+                        "english": "A few seconds"
+                      },
+                      {
+                        "spanish": "Unos minutos",
+                        "english": "A few minutes"
+                      },
+                      {
+                        "spanish": "Horas",
+                        "english": "Hours"
+                      },
+                      {
+                        "spanish": "Se me queda doliendo",
+                        "english": "It keeps hurting"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_031",
+                    "type": "provider",
+                    "english": "Does it hurt, or does it just bother you?",
+                    "spanish": "¿Le duele o solo le molesta?",
+                    "pronunciation": "leh · DWEH-leh · oh · SOH-loh · leh · moh-LEHS-tah",
+                    "tip": "Doler and molestar work the same way: le duele, le molesta.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Me duele",
+                        "english": "It hurts"
+                      },
+                      {
+                        "spanish": "Solo me molesta",
+                        "english": "It just bothers me"
+                      },
+                      {
+                        "spanish": "Un poco de los dos",
+                        "english": "A bit of both"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_032",
+                    "type": "provider",
+                    "english": "Does it bleed?",
+                    "spanish": "¿Le sangra?",
+                    "pronunciation": "leh · SAN-grah",
+                    "tip": "Sangre (blood) → sangrar (to bleed). For gums, plural: ¿le sangran las encías?",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, cuando me cepillo",
+                        "english": "Yes, when I brush"
+                      },
+                      {
+                        "spanish": "Un poquito",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_033",
+                    "type": "provider",
+                    "english": "Does it feel loose?",
+                    "spanish": "¿Lo siente flojo?",
+                    "pronunciation": "loh · SYEN-teh · FLOH-hoh",
+                    "tip": "Sentir (e→ie) + adjective = to feel ___. Lo = it (el diente); for a feminine noun, ¿la siente floja? (la corona, la dentadura).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, se mueve",
+                        "english": "Yes, it moves"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hpi_feel_a",
+                "number": 6,
+                "title": "What It Feels Like",
+                "type": "patient",
+                "free": false,
+                "description": "Descriptors — the largest recognition set in the section.",
+                "cards": [
+                  {
+                    "id": "hpi_034",
+                    "type": "patient_response",
+                    "english": "It's a sharp, stabbing pain",
+                    "spanish": "Es un dolor punzante",
+                    "pronunciation": "ehs · oon · doh-LOR · poon-SAN-teh",
+                    "tip": "Punzar = to prick or stab. In Mexico also: como piquetes (like jabs).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_035",
+                    "type": "patient_response",
+                    "english": "It throbs",
+                    "spanish": "Me late / Me palpita",
+                    "pronunciation": "meh · LAH-teh / meh · pal-PEE-tah",
+                    "tip": "Latir = to beat, as a heart does. Palpitar is a cognate of \"palpitate.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_036",
+                    "type": "patient_response",
+                    "english": "I feel pressure",
+                    "spanish": "Siento presión",
+                    "pronunciation": "SYEN-toh · preh-SYOHN",
+                    "tip": "Siento = I feel (sentir). Same word as your \"Va a sentir presión.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_037",
+                    "type": "patient_response",
+                    "english": "It's like an electric shock",
+                    "spanish": "Es como un toque / como corriente",
+                    "pronunciation": "ehs · KOH-moh · oon · TOH-keh / KOH-moh · koh-RRYEN-teh",
+                    "tip": "Toque = shock (also \"touch\"). Corriente = electric current.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_038",
+                    "type": "patient_response",
+                    "english": "It's really bad, I can't stand it",
+                    "spanish": "Es muy fuerte, no aguanto",
+                    "pronunciation": "ehs · mooy · FWER-teh · noh · ah-GWAN-toh",
+                    "tip": "Aguantar = to bear / endure. No aguanto = I can't take it.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "ie_13_001",
+                    "type": "patient_response",
+                    "english": "All the time",
+                    "spanish": "Todo el tiempo",
+                    "pronunciation": "TOH-doh · el · TYEM-poh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_039",
+                    "type": "patient_response",
+                    "english": "It comes and goes",
+                    "spanish": "Va y viene",
+                    "pronunciation": "bah · ee · BYEH-neh",
+                    "tip": "Ir (va) and venir (viene), in the reverse of the English order.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_040",
+                    "type": "patient_response",
+                    "english": "It doesn't hurt, but it bothers me",
+                    "spanish": "No me duele, pero me molesta",
+                    "pronunciation": "noh · meh · DWEH-leh · PEH-roh · meh · moh-LEHS-tah",
+                    "tip": "Pero = but. Molestar = to bother, softer than doler.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_041",
+                    "type": "patient_response",
+                    "english": "It feels loose",
+                    "spanish": "Se siente flojo",
+                    "pronunciation": "seh · SYEN-teh · FLOH-hoh",
+                    "tip": "Se siente = it feels. Floja for a feminine noun: la dentadura se siente floja.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "hpi_triggers_q",
+                "number": 7,
+                "title": "What Sets It Off and What Helps",
+                "type": "provider",
+                "free": false,
+                "description": "Triggers, lingering, spontaneous and night symptoms, and relief.",
+                "cards": [
+                  {
+                    "id": "hpi_042",
+                    "type": "provider",
+                    "english": "Does anything make it worse?",
+                    "spanish": "¿Hay algo que lo empeore?",
+                    "pronunciation": "eye · AL-goh · keh · loh · em-peh-OH-reh",
+                    "tip": "Empeore is the subjunctive of empeorar, used after \"is there anything that…\"",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Lo frío",
+                        "english": "Cold things"
+                      },
+                      {
+                        "spanish": "Cuando como",
+                        "english": "When I eat"
+                      },
+                      {
+                        "spanish": "Cuando me acuesto",
+                        "english": "When I lie down"
+                      },
+                      {
+                        "spanish": "Nada en especial",
+                        "english": "Nothing in particular"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_043",
+                    "type": "provider",
+                    "english": "Does it hurt with cold, hot, or sweets?",
+                    "spanish": "¿Le duele con lo frío, lo caliente o lo dulce?",
+                    "pronunciation": "leh · DWEH-leh · kon · loh · FREE-oh · loh · kah-LYEN-teh · oh · loh · DOOL-seh",
+                    "tip": "Lo + adjective = the ___ thing(s): lo frío (cold things), lo dulce (sweet things).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Con lo frío",
+                        "english": "With cold"
+                      },
+                      {
+                        "spanish": "Con lo caliente",
+                        "english": "With hot"
+                      },
+                      {
+                        "spanish": "Con lo dulce",
+                        "english": "With sweets"
+                      },
+                      {
+                        "spanish": "Con todo",
+                        "english": "With everything"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_044",
+                    "type": "provider",
+                    "english": "Does it hurt when you bite or chew?",
+                    "spanish": "¿Le duele al morder o al masticar?",
+                    "pronunciation": "leh · DWEH-leh · al · mor-DER · oh · al · mahs-tee-KAR",
+                    "tip": "Al + infinitive = when ___ing. Morder is the verb behind your command muerda.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, cuando muerdo",
+                        "english": "Yes, when I bite"
+                      },
+                      {
+                        "spanish": "Solo de ese lado",
+                        "english": "Only on that side"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_045",
+                    "type": "provider",
+                    "english": "When the cold goes away, does it keep hurting?",
+                    "spanish": "Cuando se quita el frío, ¿le sigue doliendo?",
+                    "pronunciation": "KWAN-doh · seh · KEE-tah · el · FREE-oh · leh · SEE-geh · doh-LYEN-doh",
+                    "tip": "Seguir (e→i) + -iendo = to keep ___ing. Se quita = it goes away.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, se me queda doliendo",
+                        "english": "Yes, it keeps hurting"
+                      },
+                      {
+                        "spanish": "No, se me quita rápido",
+                        "english": "No, it goes away fast"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_046",
+                    "type": "provider",
+                    "english": "Does it hurt even when you're not eating?",
+                    "spanish": "¿Le duele aunque no esté comiendo?",
+                    "pronunciation": "leh · DWEH-leh · OWN-keh · noh · ehs-TEH · koh-MYEN-doh",
+                    "tip": "Aunque = even though / even if. Esté is the subjunctive of estar.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, me duele solo",
+                        "english": "Yes, it hurts on its own"
+                      },
+                      {
+                        "spanish": "No, solo cuando como",
+                        "english": "No, only when I eat"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_047",
+                    "type": "provider",
+                    "english": "Does the pain wake you up?",
+                    "spanish": "¿Se despierta por el dolor?",
+                    "pronunciation": "seh · dehs-PYER-tah · por · el · doh-LOR",
+                    "tip": "Despertarse (e→ie) = to wake up. Por = because of.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, no me deja dormir",
+                        "english": "Yes, it won't let me sleep"
+                      },
+                      {
+                        "spanish": "A veces",
+                        "english": "Sometimes"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_048",
+                    "type": "provider",
+                    "english": "Does anything make it better?",
+                    "spanish": "¿Hay algo que lo mejore?",
+                    "pronunciation": "eye · AL-goh · keh · loh · meh-HOH-reh",
+                    "tip": "The mirror of ¿hay algo que lo empeore? Mejorar (to improve) → mejore.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "El agua fría",
+                        "english": "Cold water"
+                      },
+                      {
+                        "spanish": "Las pastillas",
+                        "english": "Pills"
+                      },
+                      {
+                        "spanish": "Nada",
+                        "english": "Nothing"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_049",
+                    "type": "provider",
+                    "english": "Have you taken anything for it?",
+                    "spanish": "¿Ha tomado algo para eso?",
+                    "pronunciation": "ah · toh-MAH-doh · AL-goh · PAH-rah · EH-soh",
+                    "tip": "Tomar = to take (medicine) and to drink. Ha tomado = have taken.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Ibuprofeno",
+                        "english": "Ibuprofen"
+                      },
+                      {
+                        "spanish": "Una pastilla para el dolor",
+                        "english": "A pain pill"
+                      },
+                      {
+                        "spanish": "Sí, pero no me ayudó",
+                        "english": "Yes, but it didn't help"
+                      },
+                      {
+                        "spanish": "Nada",
+                        "english": "Nothing"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hpi_triggers_a",
+                "number": 8,
+                "title": "What Sets It Off and What Helps",
+                "type": "patient",
+                "free": false,
+                "description": "Triggers, lingering, and relief in the patient's words.",
+                "cards": [
+                  {
+                    "id": "hpi_050",
+                    "type": "patient_response",
+                    "english": "With cold / With hot",
+                    "spanish": "Con lo frío / Con lo caliente",
+                    "pronunciation": "kon · loh · FREE-oh / kon · loh · kah-LYEN-teh",
+                    "tip": "Lo + adjective = cold things / hot things. Same frame: con lo dulce (with sweets).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_051",
+                    "type": "patient_response",
+                    "english": "When I bite / When I chew",
+                    "spanish": "Cuando muerdo / Cuando mastico",
+                    "pronunciation": "KWAN-doh · MWER-doh / KWAN-doh · mahs-TEE-koh",
+                    "tip": "-o = I: muerdo (I bite) vs. your command muerda (bite).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_052",
+                    "type": "patient_response",
+                    "english": "When I brush",
+                    "spanish": "Cuando me cepillo",
+                    "pronunciation": "KWAN-doh · meh · seh-PEE-yoh",
+                    "tip": "Cepillarse = to brush one's teeth. Cepillo = a brush, and also \"I brush.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_053",
+                    "type": "patient_response",
+                    "english": "It keeps hurting",
+                    "spanish": "Se me queda doliendo",
+                    "pronunciation": "seh · meh · KEH-dah · doh-LYEN-doh",
+                    "tip": "Quedarse + -iendo = to stay ___ing — the pain lingers. Another se me construction.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_054",
+                    "type": "patient_response",
+                    "english": "It goes away fast",
+                    "spanish": "Se me quita rápido",
+                    "pronunciation": "seh · meh · KEE-tah · RRAH-pee-doh",
+                    "tip": "Quitarse = to go away. Same verb as quítese (take off).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_055",
+                    "type": "patient_response",
+                    "english": "It hurts on its own, without me doing anything",
+                    "spanish": "Me duele solo, sin hacer nada",
+                    "pronunciation": "meh · DWEH-leh · SOH-loh · seen · ah-SER · NAH-dah",
+                    "tip": "Solo here = by itself, not \"only.\" Sin + infinitive = without ___ing.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_056",
+                    "type": "patient_response",
+                    "english": "It won't let me sleep",
+                    "spanish": "No me deja dormir",
+                    "pronunciation": "noh · meh · DEH-hah · dor-MEER",
+                    "tip": "Dejar = to let / allow. No me deja + verb = it won't let me ___.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_057",
+                    "type": "patient_response",
+                    "english": "Cold water calms it down",
+                    "spanish": "Con agua fría se me calma",
+                    "pronunciation": "kon · AH-gwah · FREE-ah · seh · meh · KAL-mah",
+                    "tip": "Calmarse = to calm down. Agua is feminine but takes el: el agua fría.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_058",
+                    "type": "patient_response",
+                    "english": "I took ___",
+                    "spanish": "Me tomé ___",
+                    "pronunciation": "meh · toh-MEH",
+                    "tip": "With medicine, Spanish often adds me: me tomé una pastilla, me tomé ibuprofeno. Acetaminofén is called paracetamol in many countries.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_059",
+                    "type": "patient_response",
+                    "english": "Nothing gets rid of it",
+                    "spanish": "Nada me lo quita",
+                    "pronunciation": "NAH-dah · meh · loh · KEE-tah",
+                    "tip": "Quitar = to take away. Me lo quita = takes it away from me.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "hpi_prior_q",
+                "number": 9,
+                "title": "What's Been Done So Far",
+                "type": "provider",
+                "free": false,
+                "description": "Prior care, other providers, medications, and what the patient brought with them.",
+                "cards": [
+                  {
+                    "id": "hpi_060",
+                    "type": "provider",
+                    "english": "Have you been to another dentist for this?",
+                    "spanish": "¿Ya fue a otro dentista por esto?",
+                    "pronunciation": "yah · fweh · ah · OH-troh · den-TEES-tah · por · EHS-toh",
+                    "tip": "Fue = you went (ir), and also \"was\" (ser). Ya = already.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, la semana pasada",
+                        "english": "Yes, last week"
+                      },
+                      {
+                        "spanish": "No, es la primera vez",
+                        "english": "No, it's the first time"
+                      },
+                      {
+                        "spanish": "Fui a urgencias",
+                        "english": "I went to the ER"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_061",
+                    "type": "provider",
+                    "english": "What did they tell you?",
+                    "spanish": "¿Qué le dijeron?",
+                    "pronunciation": "keh · leh · dee-HEH-rohn",
+                    "tip": "Dijeron = they said (decir, irregular).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Que tenía una infección",
+                        "english": "That I had an infection"
+                      },
+                      {
+                        "spanish": "Que había que sacarla",
+                        "english": "That it had to come out"
+                      },
+                      {
+                        "spanish": "Nada",
+                        "english": "Nothing"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_062",
+                    "type": "provider",
+                    "english": "What did they do?",
+                    "spanish": "¿Qué le hicieron?",
+                    "pronunciation": "keh · leh · ee-SYEH-rohn",
+                    "tip": "Hicieron = they did (hacer, irregular).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Me limpiaron",
+                        "english": "They cleaned it"
+                      },
+                      {
+                        "spanish": "Me pusieron algo temporal",
+                        "english": "They put in something temporary"
+                      },
+                      {
+                        "spanish": "Me dieron una receta",
+                        "english": "They gave me a prescription"
+                      },
+                      {
+                        "spanish": "Nada, solo me revisaron",
+                        "english": "Nothing, they just checked"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_063",
+                    "type": "provider",
+                    "english": "Did they give you antibiotics?",
+                    "spanish": "¿Le dieron antibióticos?",
+                    "pronunciation": "leh · DYEH-rohn · an-tee-BYOH-tee-kohs",
+                    "tip": "Dieron = they gave (dar). Antibióticos is a cognate.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, todavía los estoy tomando",
+                        "english": "Yes, I'm still taking them"
+                      },
+                      {
+                        "spanish": "Sí, ya me los terminé",
+                        "english": "Yes, I finished them"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_064",
+                    "type": "provider",
+                    "english": "When was this tooth fixed?",
+                    "spanish": "¿Cuándo le arreglaron este diente?",
+                    "pronunciation": "KWAN-doh · leh · ah-rreh-GLAH-rohn · EHS-teh · DYEN-teh",
+                    "tip": "Arreglar = to fix, the patient word for any filling, crown, or repair.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Hace poco",
+                        "english": "Recently"
+                      },
+                      {
+                        "spanish": "Hace años",
+                        "english": "Years ago"
+                      },
+                      {
+                        "spanish": "No me acuerdo",
+                        "english": "I don't remember"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_065",
+                    "type": "provider",
+                    "english": "Did you bring the piece?",
+                    "spanish": "¿Trajo el pedazo?",
+                    "pronunciation": "TRAH-hoh · el · peh-DAH-soh",
+                    "tip": "Trajo = you brought (traer, irregular). Swap in what came off: ¿trajo la corona?",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, aquí está",
+                        "english": "Yes, here it is"
+                      },
+                      {
+                        "spanish": "No, lo tiré",
+                        "english": "No, I threw it away"
+                      },
+                      {
+                        "spanish": "Me lo tragué",
+                        "english": "I swallowed it"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_066",
+                    "type": "provider",
+                    "english": "Do you have X-rays from before?",
+                    "spanish": "¿Tiene radiografías de antes?",
+                    "pronunciation": "TYEH-neh · rrah-dyoh-grah-FEE-ahs · deh · AN-tehs",
+                    "tip": "De antes = from before. Same radiografía as in the Radiographs section.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, en mi teléfono",
+                        "english": "Yes, on my phone"
+                      },
+                      {
+                        "spanish": "Las tiene el otro dentista",
+                        "english": "The other dentist has them"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hpi_prior_a",
+                "number": 10,
+                "title": "What's Been Done So Far",
+                "type": "patient",
+                "free": false,
+                "description": "Prior visits, diagnoses, and treatment as the patient reports them.",
+                "cards": [
+                  {
+                    "id": "hpi_067",
+                    "type": "patient_response",
+                    "english": "I already went to another dentist",
+                    "spanish": "Ya fui a otro dentista",
+                    "pronunciation": "yah · fwee · ah · OH-troh · den-TEES-tah",
+                    "tip": "Fui = I went (ir), and also \"I was\" (ser). Context tells you which.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_068",
+                    "type": "patient_response",
+                    "english": "I haven't gone to any dentist",
+                    "spanish": "No he ido a ningún dentista",
+                    "pronunciation": "noh · eh · EE-doh · ah · neen-GOON · den-TEES-tah",
+                    "tip": "Ido = gone (ir). Ninguno drops its -o before a masculine noun: ningún dentista.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_069",
+                    "type": "patient_response",
+                    "english": "They told me I had an infection",
+                    "spanish": "Me dijeron que tenía una infección",
+                    "pronunciation": "meh · dee-HEH-rohn · keh · teh-NEE-ah · OO-nah · een-fek-SYOHN",
+                    "tip": "Me dijeron que = they told me that. Tenía = I had (an ongoing state).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_070",
+                    "type": "patient_response",
+                    "english": "They told me it had to be pulled",
+                    "spanish": "Me dijeron que había que sacarla",
+                    "pronunciation": "meh · dee-HEH-rohn · keh · ah-BEE-ah · keh · sah-KAR-lah",
+                    "tip": "Había que + verb = it was necessary to ___. Sacarla: la = it (la muela).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_071",
+                    "type": "patient_response",
+                    "english": "I was going to get a root canal",
+                    "spanish": "Me iban a hacer un tratamiento de conducto",
+                    "pronunciation": "meh · EE-bahn · ah · ah-SER · oon · trah-tah-MYEN-toh · deh · kon-DOOK-toh",
+                    "tip": "Conducto = canal. Also heard: endodoncia, and the lay phrase matar el nervio (\"kill the nerve\").",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_072",
+                    "type": "patient_response",
+                    "english": "They put in something temporary",
+                    "spanish": "Me pusieron algo temporal",
+                    "pronunciation": "meh · poo-SYEH-rohn · AL-goh · tem-poh-RAL",
+                    "tip": "Pusieron = they put (poner, irregular). Temporal = temporary; provisional is also heard.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_073",
+                    "type": "patient_response",
+                    "english": "They gave me antibiotics",
+                    "spanish": "Me dieron antibióticos",
+                    "pronunciation": "meh · DYEH-rohn · an-tee-BYOH-tee-kohs",
+                    "tip": "The answer form of ¿le dieron antibióticos? — le (you) becomes me (me).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_074",
+                    "type": "patient_response",
+                    "english": "I have it with me / I didn't bring it",
+                    "spanish": "Aquí lo traigo / No lo traje",
+                    "pronunciation": "ah-KEE · loh · TRY-goh / noh · loh · TRAH-heh",
+                    "tip": "Traer is irregular: traigo (I bring), traje (I brought). Traje also means \"suit.\"",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "hpi_else_q",
+                "number": 11,
+                "title": "Anything Else?",
+                "type": "provider",
+                "free": false,
+                "description": "Swelling, systemic signs, and the questions that rule out something serious.",
+                "cards": [
+                  {
+                    "id": "hpi_075",
+                    "type": "provider",
+                    "english": "Have you had any swelling?",
+                    "spanish": "¿Ha tenido hinchazón?",
+                    "pronunciation": "ah · teh-NEE-doh · een-chah-SOHN",
+                    "tip": "Hinchazón = swelling, the noun from hinchar (to swell).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, aquí",
+                        "english": "Yes, here"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "Ya se me bajó",
+                        "english": "It already went down"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_076",
+                    "type": "provider",
+                    "english": "Has it gotten bigger?",
+                    "spanish": "¿Ha crecido?",
+                    "pronunciation": "ah · kreh-SEE-doh",
+                    "tip": "Crecer = to grow. Ha crecido = has grown.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, cada vez está más grande",
+                        "english": "Yes, it keeps getting bigger"
+                      },
+                      {
+                        "spanish": "Está igual",
+                        "english": "It's the same"
+                      },
+                      {
+                        "spanish": "Ya está más chico",
+                        "english": "It's smaller now"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_077",
+                    "type": "provider",
+                    "english": "Is it hard or soft?",
+                    "spanish": "¿Está duro o blando?",
+                    "pronunciation": "ehs-TAH · DOO-roh · oh · BLAN-doh",
+                    "tip": "Duro = hard; blando = soft. Dura / blanda for a feminine noun (la bolita).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Duro",
+                        "english": "Hard"
+                      },
+                      {
+                        "spanish": "Blando",
+                        "english": "Soft"
+                      },
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_078",
+                    "type": "provider",
+                    "english": "Have you had a fever?",
+                    "spanish": "¿Ha tenido fiebre?",
+                    "pronunciation": "ah · teh-NEE-doh · FYEH-breh",
+                    "tip": "Ha tenido = have had. Fiebre = fever.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, anoche",
+                        "english": "Yes, last night"
+                      },
+                      {
+                        "spanish": "Creo que sí",
+                        "english": "I think so"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_079",
+                    "type": "provider",
+                    "english": "Is it hard to swallow or breathe?",
+                    "spanish": "¿Le cuesta tragar o respirar?",
+                    "pronunciation": "leh · KWEHS-tah · trah-GAR · oh · rrehs-pee-RAR",
+                    "tip": "Costar (o→ue) = to cost; le cuesta + verb = it's hard for you to ___. Same verbs as your commands trague and respire.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Me duele al tragar",
+                        "english": "It hurts to swallow"
+                      },
+                      {
+                        "spanish": "Me cuesta tragar",
+                        "english": "It's hard to swallow"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_080",
+                    "type": "provider",
+                    "english": "Can you open your mouth all the way?",
+                    "spanish": "¿Puede abrir bien la boca?",
+                    "pronunciation": "PWEH-deh · ah-BREER · byen · lah · BOH-kah",
+                    "tip": "Bien = properly / all the way. Same verb as abra.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, solo hasta aquí",
+                        "english": "No, only this far"
+                      },
+                      {
+                        "spanish": "Me duele al abrir",
+                        "english": "It hurts to open"
+                      },
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_081",
+                    "type": "provider",
+                    "english": "Have you noticed a bad taste or pus?",
+                    "spanish": "¿Ha notado mal sabor o pus?",
+                    "pronunciation": "ah · noh-TAH-doh · mal · sah-BOR · oh · poos",
+                    "tip": "Notar = to notice, a cognate.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, me sale algo",
+                        "english": "Yes, something comes out"
+                      },
+                      {
+                        "spanish": "Sí, sabe feo",
+                        "english": "Yes, it tastes bad"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hpi_082",
+                    "type": "provider",
+                    "english": "Does anything feel numb, like your lip or face?",
+                    "spanish": "¿Siente algo dormido, como el labio o la cara?",
+                    "pronunciation": "SYEN-teh · AL-goh · dor-MEE-doh · KOH-moh · el · LAH-byoh · oh · lah · KAH-rah",
+                    "tip": "Dormido = asleep — Spanish says a numb area is \"asleep.\" Also heard: adormecido.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, el labio",
+                        "english": "Yes, my lip"
+                      },
+                      {
+                        "spanish": "Siento hormigueo",
+                        "english": "It tingles"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hpi_else_a",
+                "number": 12,
+                "title": "Anything Else?",
+                "type": "patient",
+                "free": false,
+                "description": "Associated signs, including the ones that change what happens next.",
+                "cards": [
+                  {
+                    "id": "hpi_083",
+                    "type": "patient_response",
+                    "english": "It keeps getting bigger",
+                    "spanish": "Cada vez está más grande",
+                    "pronunciation": "KAH-dah · behs · ehs-TAH · mahs · GRAN-deh",
+                    "tip": "The same cada vez frame as cada vez está peor.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_084",
+                    "type": "patient_response",
+                    "english": "It's hard / It's soft",
+                    "spanish": "Está duro / Está blando",
+                    "pronunciation": "ehs-TAH · DOO-roh / ehs-TAH · BLAN-doh",
+                    "tip": "In Mexico often blandito, with the -ito softener.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_085",
+                    "type": "patient_response",
+                    "english": "I had a fever",
+                    "spanish": "Tuve fiebre",
+                    "pronunciation": "TOO-beh · FYEH-breh",
+                    "tip": "Tuve = I had (tener, irregular past). In Mexico and Central America you'll also hear calentura.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_086",
+                    "type": "patient_response",
+                    "english": "It's hard for me to swallow",
+                    "spanish": "Me cuesta tragar",
+                    "pronunciation": "meh · KWEHS-tah · trah-GAR",
+                    "tip": "Me cuesta + verb = it's hard for me to ___. The answer form of ¿le cuesta tragar?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_087",
+                    "type": "patient_response",
+                    "english": "It's hard for me to breathe",
+                    "spanish": "Me cuesta respirar",
+                    "pronunciation": "meh · KWEHS-tah · rrehs-pee-RAR",
+                    "tip": "Same me cuesta frame. Respirar is the verb behind respire.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_088",
+                    "type": "patient_response",
+                    "english": "My lip is numb",
+                    "spanish": "Tengo el labio dormido",
+                    "pronunciation": "TEN-goh · el · LAH-byoh · dor-MEE-doh",
+                    "tip": "Dormido = asleep, Spanish's word for numb. Also heard: siento hormigueo (I feel tingling).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_089",
+                    "type": "patient_response",
+                    "english": "I feel sick",
+                    "spanish": "Me siento mal",
+                    "pronunciation": "meh · SYEN-toh · mal",
+                    "tip": "Sentirse = to feel (a state). Me siento mal = I feel unwell; me siento bien = I feel fine.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_090",
+                    "type": "patient_response",
+                    "english": "I have a little lump on my neck",
+                    "spanish": "Tengo una bolita en el cuello",
+                    "pronunciation": "TEN-goh · OO-nah · boh-LEE-tah · en · el · KWEH-yoh",
+                    "tip": "Bolita = little ball, the patient word for any lump. Cuello = neck.",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "sec_ohi",
