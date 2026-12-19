@@ -4516,11 +4516,1746 @@
           },
           {
             "id": "sec_mph",
-            "title": "Medical & Dental History",
-            "description": "Taking a complete health history in Spanish.",
+            "title": "Medical History",
+            "description": "Taking a health history in Spanish: the conditions, medications, and allergies that change dental care.",
             "free": false,
-            "coming_soon": true,
-            "lessons": []
+            "coming_soon": false,
+            "lessons": [
+              {
+                "id": "mph_opening",
+                "number": 1,
+                "title": "Opening the History",
+                "type": "provider",
+                "free": false,
+                "description": "The three questions every history starts with, plus the frames that the rest of the section plugs into.",
+                "cards": [
+                  {
+                    "id": "mph_001",
+                    "type": "provider",
+                    "english": "Do you have any health problems?",
+                    "spanish": "¿Tiene algún problema de salud?",
+                    "pronunciation": "TYEH-neh · al-GOON · proh-BLEH-mah · deh · sah-LOOD",
+                    "tip": "Problema is masculine despite ending in -a: el problema, algún problema. \"Condición médica\" is understood but sounds like a form, not a person.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, ninguno",
+                        "english": "No, none"
+                      },
+                      {
+                        "spanish": "Nada más la presión",
+                        "english": "Just blood pressure"
+                      },
+                      {
+                        "spanish": "No que yo sepa",
+                        "english": "Not that I know of"
+                      },
+                      {
+                        "spanish": "Tengo ___",
+                        "english": "I have ___"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_002",
+                    "type": "provider",
+                    "english": "Are you taking any medications?",
+                    "spanish": "¿Está tomando algún medicamento?",
+                    "pronunciation": "ehs-TAH · toh-MAN-doh · al-GOON · meh-dee-kah-MEN-toh",
+                    "tip": "Tomar covers pills, liquids, and drinks. Patients also say medicina, which means the same thing.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, nada",
+                        "english": "No, nothing"
+                      },
+                      {
+                        "spanish": "Sí, unas pastillas",
+                        "english": "Yes, some pills"
+                      },
+                      {
+                        "spanish": "Nada más vitaminas",
+                        "english": "Just vitamins"
+                      },
+                      {
+                        "spanish": "No me acuerdo cómo se llama",
+                        "english": "I don't remember what it's called"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_003",
+                    "type": "provider",
+                    "english": "Do you have any allergies?",
+                    "spanish": "¿Tiene alguna alergia?",
+                    "pronunciation": "TYEH-neh · al-GOO-nah · ah-LEHR-hee-ah",
+                    "tip": "Alergia is a cognate. The g is a soft h sound: ah-LEHR-hee-ah.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, ninguna",
+                        "english": "No, none"
+                      },
+                      {
+                        "spanish": "A la penicilina",
+                        "english": "To penicillin"
+                      },
+                      {
+                        "spanish": "Nada más al polvo",
+                        "english": "Just to dust"
+                      },
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_004",
+                    "type": "provider",
+                    "english": "Do you take medicine for ___?",
+                    "spanish": "¿Toma medicina para ___?",
+                    "pronunciation": "TOH-mah · meh-dee-SEE-nah · PAH-rah",
+                    "tip": "Para + condition: para la presión, para el azúcar, para el corazón.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_005",
+                    "type": "provider",
+                    "english": "Any changes in your health?",
+                    "spanish": "¿Algún cambio en su salud?",
+                    "pronunciation": "al-GOON · KAM-byoh · en · soo · sah-LOOD",
+                    "tip": "The quick check-in for returning patients. Spanish drops the verb here just like English does.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, todo igual",
+                        "english": "No, all the same"
+                      },
+                      {
+                        "spanish": "Me cambiaron una medicina",
+                        "english": "They changed a medication"
+                      },
+                      {
+                        "spanish": "Me operaron",
+                        "english": "I had surgery"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mph_blood_pressure",
+                "number": 2,
+                "title": "Blood Pressure",
+                "type": "provider",
+                "free": false,
+                "description": "History questions only. The phrases for taking a reading live in Vitals.",
+                "cards": [
+                  {
+                    "id": "vit_04_001",
+                    "type": "provider",
+                    "english": "Do you have high blood pressure?",
+                    "spanish": "¿Tiene la presión alta?",
+                    "pronunciation": "TYEH-neh · lah · preh-SYOHN · AL-tah",
+                    "tip": "",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      },
+                      {
+                        "spanish": "A veces",
+                        "english": "Sometimes"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_006",
+                    "type": "provider",
+                    "english": "Is it under control?",
+                    "spanish": "¿La tiene controlada?",
+                    "pronunciation": "lah · TYEH-neh · kon-troh-LAH-dah",
+                    "tip": "La refers back to la presión, so controlada is feminine to match.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_007",
+                    "type": "provider",
+                    "english": "Did you take your blood pressure pill today?",
+                    "spanish": "¿Se tomó su pastilla de la presión hoy?",
+                    "pronunciation": "seh · toh-MOH · soo · pahs-TEE-yah · deh · lah · preh-SYOHN · oy",
+                    "tip": "Tomarse (reflexive) is the natural form for taking your own medicine. Pastilla is the everyday word for pill.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, en la mañana",
+                        "english": "Yes, this morning"
+                      },
+                      {
+                        "spanish": "Se me olvidó",
+                        "english": "I forgot"
+                      },
+                      {
+                        "spanish": "Me la tomo en la noche",
+                        "english": "I take it at night"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_008",
+                    "type": "provider",
+                    "english": "How long have you had high blood pressure?",
+                    "spanish": "¿Desde cuándo tiene la presión alta?",
+                    "pronunciation": "DEHS-deh · KWAN-doh · TYEH-neh · lah · preh-SYOHN · AL-tah",
+                    "tip": "Desde cuándo = since when. Same frame as ¿Desde cuándo le duele? from the Intraoral Exam.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_009",
+                    "type": "provider",
+                    "english": "Do you get dizzy when you stand up?",
+                    "spanish": "¿Se marea cuando se levanta?",
+                    "pronunciation": "seh · mah-REH-ah · KWAN-doh · seh · leh-BAN-tah",
+                    "tip": "Marearse = to get dizzy. Levantarse = to get up. Both reflexive.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_diabetes",
+                "number": 3,
+                "title": "Diabetes",
+                "type": "provider",
+                "free": false,
+                "description": "Asking about diabetes, insulin, and blood sugar.",
+                "cards": [
+                  {
+                    "id": "mph_010",
+                    "type": "provider",
+                    "english": "Do you have diabetes?",
+                    "spanish": "¿Tiene diabetes?",
+                    "pronunciation": "TYEH-neh · dyah-BEH-tehs",
+                    "tip": "Cognate. Many patients call it el azúcar instead: \"tengo azúcar.\"",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, tengo azúcar",
+                        "english": "Yes, I have diabetes"
+                      },
+                      {
+                        "spanish": "Soy diabético/a",
+                        "english": "I'm diabetic"
+                      },
+                      {
+                        "spanish": "Estoy en el límite",
+                        "english": "I'm borderline"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_011",
+                    "type": "provider",
+                    "english": "Do you use insulin?",
+                    "spanish": "¿Se pone insulina?",
+                    "pronunciation": "seh · POH-neh · een-soo-LEE-nah",
+                    "tip": "Ponerse = to put on yourself. Injections are \"puestas,\" not \"tomadas.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_012",
+                    "type": "provider",
+                    "english": "Have you eaten today?",
+                    "spanish": "¿Ya comió hoy?",
+                    "pronunciation": "yah · koh-MYOH · oy",
+                    "tip": "Ya + past tense = already. ¿Ya comió? = have you eaten yet?",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, desayuné",
+                        "english": "Yes, I had breakfast"
+                      },
+                      {
+                        "spanish": "No, nada",
+                        "english": "No, nothing"
+                      },
+                      {
+                        "spanish": "Nomás un café",
+                        "english": "Just a coffee"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_013",
+                    "type": "provider",
+                    "english": "What was your last sugar reading?",
+                    "spanish": "¿Cuánto le salió el azúcar la última vez?",
+                    "pronunciation": "KWAN-toh · leh · sah-LYOH · el · ah-SOO-kar · lah · OOL-tee-mah · behs",
+                    "tip": "Salir here means \"to come out\" as a result. Same verb for lab results: ¿Cómo le salieron los análisis?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_014",
+                    "type": "provider",
+                    "english": "Do you know your most recent A1c?",
+                    "spanish": "¿Sabe cuánto le salió su última prueba de A1c?",
+                    "pronunciation": "SAH-beh · KWAN-toh · leh · sah-LYOH · soo · OOL-tee-mah · PRWEH-bah · deh · ah · OO-noh · seh",
+                    "tip": "A1c is read letter by letter: a-uno-ce. The formal name is hemoglobina glicosilada, and some patients call it la prueba de los tres meses.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      },
+                      {
+                        "spanish": "Como siete",
+                        "english": "Around seven"
+                      },
+                      {
+                        "spanish": "Nunca me la han hecho",
+                        "english": "I've never had it done"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_015",
+                    "type": "provider",
+                    "english": "Does your sugar ever drop?",
+                    "spanish": "¿Se le baja el azúcar?",
+                    "pronunciation": "seh · leh · BAH-hah · el · ah-SOO-kar",
+                    "tip": "Se le + verb = it happens to you. Bajarse = to drop.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_016",
+                    "type": "provider",
+                    "english": "Let me know if you feel your sugar dropping",
+                    "spanish": "Avíseme si siente que se le baja el azúcar",
+                    "pronunciation": "ah-BEE-seh-meh · see · SYEN-teh · keh · seh · leh · BAH-hah · el · ah-SOO-kar",
+                    "tip": "Avíseme = let me know. Builds directly on the previous card.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_blood_thinners",
+                "number": 4,
+                "title": "Blood Thinners",
+                "type": "provider",
+                "free": false,
+                "description": "Asking about blood thinners, aspirin, and bleeding.",
+                "cards": [
+                  {
+                    "id": "mph_017",
+                    "type": "provider",
+                    "english": "Do you take medicine to thin your blood?",
+                    "spanish": "¿Toma medicina para adelgazar la sangre?",
+                    "pronunciation": "TOH-mah · meh-dee-SEE-nah · PAH-rah · ah-del-gah-SAR · lah · SAN-greh",
+                    "tip": "Adelgazar = to thin (also to lose weight). Anticoagulante is the formal cognate.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, Eliquis",
+                        "english": "Yes, Eliquis"
+                      },
+                      {
+                        "spanish": "Una aspirina diaria",
+                        "english": "A daily aspirin"
+                      },
+                      {
+                        "spanish": "Algo para la circulación",
+                        "english": "Something for circulation"
+                      },
+                      {
+                        "spanish": "No sé",
+                        "english": "I don't know"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_018",
+                    "type": "provider",
+                    "english": "Do you take an aspirin every day?",
+                    "spanish": "¿Toma una aspirina diaria?",
+                    "pronunciation": "TOH-mah · OO-nah · ahs-pee-REE-nah · DYAH-ryah",
+                    "tip": "Diaria agrees with aspirina (feminine).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_019",
+                    "type": "provider",
+                    "english": "Do you take Eliquis, Xarelto, or Coumadin?",
+                    "spanish": "¿Toma Eliquis, Xarelto o Coumadin?",
+                    "pronunciation": "TOH-mah · EH-lee-kees · sah-REL-toh · oh · KOO-mah-deen",
+                    "tip": "Brand names stay the same in Spanish. Warfarina is the generic for Coumadin.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_020",
+                    "type": "provider",
+                    "english": "Do you bleed a lot when you cut yourself?",
+                    "spanish": "¿Sangra mucho cuando se corta?",
+                    "pronunciation": "SAN-grah · MOO-choh · KWAN-doh · seh · KOR-tah",
+                    "tip": "Sangrar = to bleed. Cortarse = to cut yourself (reflexive).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_021",
+                    "type": "provider",
+                    "english": "Do you bruise easily?",
+                    "spanish": "¿Le salen moretones fácilmente?",
+                    "pronunciation": "leh · SAH-len · moh-reh-TOH-nehs · FAH-seel-men-teh",
+                    "tip": "Moretón is the everyday Mexican word for bruise. Patients may also say \"me pongo morado/a.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_022",
+                    "type": "provider",
+                    "english": "Did you bleed a lot when you had a tooth pulled?",
+                    "spanish": "¿Sangró mucho cuando le sacaron un diente?",
+                    "pronunciation": "san-GROH · MOO-choh · KWAN-doh · leh · sah-KAH-ron · oon · DYEN-teh",
+                    "tip": "Sacar un diente is the lay phrase for extraction. Sacaron = \"they pulled,\" the impersonal plural.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_allergies",
+                "number": 5,
+                "title": "Allergies",
+                "type": "provider",
+                "free": false,
+                "description": "Follow-ups to \"¿Tiene alguna alergia?\" from Lesson 1.",
+                "cards": [
+                  {
+                    "id": "mph_023",
+                    "type": "provider",
+                    "english": "Are you allergic to any medication?",
+                    "spanish": "¿Es alérgico/a a algún medicamento?",
+                    "pronunciation": "ehs · ah-LEHR-hee-koh / kah · ah · al-GOON · meh-dee-kah-MEN-toh",
+                    "tip": "Ser alérgico, not estar: allergy is treated as a trait. Match -o/-a to the patient.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, a ninguno",
+                        "english": "No, none"
+                      },
+                      {
+                        "spanish": "A la penicilina",
+                        "english": "To penicillin"
+                      },
+                      {
+                        "spanish": "A uno, pero no me acuerdo cuál",
+                        "english": "To one, but I don't remember which"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_024",
+                    "type": "provider",
+                    "english": "Are you allergic to penicillin?",
+                    "spanish": "¿Es alérgico/a a la penicilina?",
+                    "pronunciation": "ehs · ah-LEHR-hee-koh / kah · ah · lah · peh-nee-see-LEE-nah",
+                    "tip": "Cognate. Stress falls on LEE.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_025",
+                    "type": "provider",
+                    "english": "Are you allergic to latex?",
+                    "spanish": "¿Es alérgico/a al látex?",
+                    "pronunciation": "ehs · ah-LEHR-hee-koh / kah · al · LAH-tehks",
+                    "tip": "A + el = al. Patients may know it as \"los guantes de hule\" (rubber gloves).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_026",
+                    "type": "provider",
+                    "english": "Are you allergic to codeine or other pain medicine?",
+                    "spanish": "¿Es alérgico/a a la codeína o a otra medicina para el dolor?",
+                    "pronunciation": "ehs · ah-LEHR-hee-koh / kah · ah · lah · koh-deh-EE-nah · oh · ah · OH-trah · meh-dee-SEE-nah · PAH-rah · el · doh-LOR",
+                    "tip": "The accent in codeína splits it into four syllables: koh-deh-EE-nah.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_027",
+                    "type": "provider",
+                    "english": "Are you allergic to ibuprofen or aspirin?",
+                    "spanish": "¿Es alérgico/a al ibuprofeno o a la aspirina?",
+                    "pronunciation": "ehs · ah-LEHR-hee-koh / kah · al · ee-boo-proh-FEH-noh · oh · ah · lah · ahs-pee-REE-nah",
+                    "tip": "Ibuprofeno is masculine (al), aspirina is feminine (a la).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_028",
+                    "type": "provider",
+                    "english": "Have you ever had a reaction to anesthesia?",
+                    "spanish": "¿Alguna vez ha tenido una reacción a la anestesia?",
+                    "pronunciation": "al-GOO-nah · behs · ah · teh-NEE-doh · OO-nah · rreh-ak-SYOHN · ah · lah · ah-nehs-TEH-syah",
+                    "tip": "Alguna vez = ever. Anestesia is a cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_029",
+                    "type": "provider",
+                    "english": "What happened? / What reaction did you have?",
+                    "spanish": "¿Qué le pasó? / ¿Qué reacción tuvo?",
+                    "pronunciation": "keh · leh · pah-SOH / keh · rreh-ak-SYOHN · TOO-boh",
+                    "tip": "¿Qué le pasó? is warmer and gets a story. The answers are drilled in Lesson 6.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Me salieron ronchas",
+                        "english": "I broke out in hives"
+                      },
+                      {
+                        "spanish": "Se me hinchó la cara",
+                        "english": "My face swelled"
+                      },
+                      {
+                        "spanish": "Me cayó mal",
+                        "english": "It didn't agree with me"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mph_reactions",
+                "number": 6,
+                "title": "Hearing the Reaction",
+                "type": "patient",
+                "free": false,
+                "description": "How patients describe a past reaction. Some are true allergies and some are side effects.",
+                "cards": [
+                  {
+                    "id": "mph_030",
+                    "type": "patient_response",
+                    "english": "I broke out in hives",
+                    "spanish": "Me salieron ronchas",
+                    "pronunciation": "meh · sah-LYEH-ron · RROHN-chahs",
+                    "tip": "Ronchas = hives or welts. Salir again: things \"come out\" on the skin.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_031",
+                    "type": "patient_response",
+                    "english": "I got itchy",
+                    "spanish": "Me dio comezón",
+                    "pronunciation": "meh · dyoh · koh-meh-SOHN",
+                    "tip": "Dar + symptom = to get a symptom. Comezón is Mexican; picazón is heard elsewhere.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_032",
+                    "type": "patient_response",
+                    "english": "My face swelled up",
+                    "spanish": "Se me hinchó la cara",
+                    "pronunciation": "seh · meh · een-CHOH · lah · KAH-rah",
+                    "tip": "The h is silent: een-CHOH. Hinchado/a = swollen.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_033",
+                    "type": "patient_response",
+                    "english": "My throat closed up",
+                    "spanish": "Se me cerró la garganta",
+                    "pronunciation": "seh · meh · seh-RROH · lah · gar-GAN-tah",
+                    "tip": "Same se me pattern: it happened to me.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_034",
+                    "type": "patient_response",
+                    "english": "I couldn't breathe",
+                    "spanish": "No podía respirar",
+                    "pronunciation": "noh · poh-DEE-ah · rrehs-pee-RAR",
+                    "tip": "Podía is the imperfect: an ongoing state in the past.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_035",
+                    "type": "patient_response",
+                    "english": "I got dizzy",
+                    "spanish": "Me dio mareo",
+                    "pronunciation": "meh · dyoh · mah-REH-oh",
+                    "tip": "Same dar + symptom frame as me dio comezón.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_036",
+                    "type": "patient_response",
+                    "english": "It made me throw up",
+                    "spanish": "Me dio vómito",
+                    "pronunciation": "meh · dyoh · BOH-mee-toh",
+                    "tip": "Also heard: me dieron náuseas (I got nauseous), me dio asco (it made me sick).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_037",
+                    "type": "patient_response",
+                    "english": "It didn't agree with me",
+                    "spanish": "Me cayó mal",
+                    "pronunciation": "meh · kah-YOH · mal",
+                    "tip": "Caer mal = to disagree with you. Used for food and medicine, and also for a person you dislike.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_heart",
+                "number": 7,
+                "title": "The Heart",
+                "type": "provider",
+                "free": false,
+                "description": "Heart attacks, stents, and chest pain.",
+                "cards": [
+                  {
+                    "id": "mph_038",
+                    "type": "provider",
+                    "english": "Do you have heart problems?",
+                    "spanish": "¿Tiene problemas del corazón?",
+                    "pronunciation": "TYEH-neh · proh-BLEH-mahs · del · koh-rah-SOHN",
+                    "tip": "De + el = del.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Me dio un infarto",
+                        "english": "I had a heart attack"
+                      },
+                      {
+                        "spanish": "Me operaron del corazón",
+                        "english": "I had heart surgery"
+                      },
+                      {
+                        "spanish": "Tengo un soplo",
+                        "english": "I have a murmur"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_039",
+                    "type": "provider",
+                    "english": "Have you had a heart attack?",
+                    "spanish": "¿Ha tenido un infarto?",
+                    "pronunciation": "ah · teh-NEE-doh · oon · een-FAR-toh",
+                    "tip": "Infarto is the everyday word. Ataque al corazón is also common.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_040",
+                    "type": "provider",
+                    "english": "When was it?",
+                    "spanish": "¿Cuándo fue?",
+                    "pronunciation": "KWAN-doh · fweh",
+                    "tip": "Fue = it was (from ser). Short follow-up for any past event.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Hace un mes",
+                        "english": "A month ago"
+                      },
+                      {
+                        "spanish": "El año pasado",
+                        "english": "Last year"
+                      },
+                      {
+                        "spanish": "Hace mucho",
+                        "english": "A long time ago"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_041",
+                    "type": "provider",
+                    "english": "Did they put in a stent?",
+                    "spanish": "¿Le pusieron un stent?",
+                    "pronunciation": "leh · poo-SYEH-ron · oon · ehs-TENT",
+                    "tip": "Pusieron = they put. Spanish speakers add a vowel before s + consonant: ehs-TENT.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_042",
+                    "type": "provider",
+                    "english": "Do you get chest pain?",
+                    "spanish": "¿Le da dolor de pecho?",
+                    "pronunciation": "leh · dah · doh-LOR · deh · PEH-choh",
+                    "tip": "Dar again: le da = you get. Pecho = chest.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_043",
+                    "type": "provider",
+                    "english": "Do you have your nitroglycerin with you?",
+                    "spanish": "¿Trae su nitroglicerina?",
+                    "pronunciation": "TRAH-eh · soo · nee-troh-glee-seh-REE-nah",
+                    "tip": "Traer = to bring or have on you. Same verb as ¿Trajo su inhalador? in Lesson 10.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_pregnancy",
+                "number": 8,
+                "title": "Pregnancy",
+                "type": "provider",
+                "free": false,
+                "description": "Asking about pregnancy and breastfeeding.",
+                "cards": [
+                  {
+                    "id": "mph_044",
+                    "type": "provider",
+                    "english": "Are you pregnant?",
+                    "spanish": "¿Está embarazada?",
+                    "pronunciation": "ehs-TAH · em-bah-rah-SAH-dah",
+                    "tip": "False friend: embarazada means pregnant, not embarrassed (that's avergonzada).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Sí, de cuatro meses",
+                        "english": "Yes, four months"
+                      },
+                      {
+                        "spanish": "No creo",
+                        "english": "I don't think so"
+                      },
+                      {
+                        "spanish": "Puede ser",
+                        "english": "It's possible"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_045",
+                    "type": "provider",
+                    "english": "Could you be pregnant?",
+                    "spanish": "¿Podría estar embarazada?",
+                    "pronunciation": "poh-DREE-ah · ehs-TAR · em-bah-rah-SAH-dah",
+                    "tip": "Podría = could. Softer than asking directly.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_046",
+                    "type": "provider",
+                    "english": "How many months along are you?",
+                    "spanish": "¿De cuántos meses está?",
+                    "pronunciation": "deh · KWAN-tohs · MEH-sehs · ehs-TAH",
+                    "tip": "Patients usually count in months, not weeks.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_047",
+                    "type": "provider",
+                    "english": "Are you breastfeeding?",
+                    "spanish": "¿Está dando pecho?",
+                    "pronunciation": "ehs-TAH · DAN-doh · PEH-choh",
+                    "tip": "Dar pecho is the everyday phrase. Amamantar is more formal.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_substances",
+                "number": 9,
+                "title": "Smoking, Alcohol & Drugs",
+                "type": "provider",
+                "free": false,
+                "description": "Asking about tobacco, vaping, alcohol, and drug use.",
+                "cards": [
+                  {
+                    "id": "mph_048",
+                    "type": "provider",
+                    "english": "Do you smoke?",
+                    "spanish": "¿Fuma?",
+                    "pronunciation": "FOO-mah",
+                    "tip": "Fumar = to smoke. One word is enough.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Ya lo dejé",
+                        "english": "I quit"
+                      },
+                      {
+                        "spanish": "Nomás cuando tomo",
+                        "english": "Only when I drink"
+                      },
+                      {
+                        "spanish": "Unos cuantos al día",
+                        "english": "A few a day"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_049",
+                    "type": "provider",
+                    "english": "How many cigarettes a day?",
+                    "spanish": "¿Cuántos cigarros al día?",
+                    "pronunciation": "KWAN-tohs · see-GAH-rrohs · al · DEE-ah",
+                    "tip": "In Mexico, cigarro means cigarette, not cigar.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_050",
+                    "type": "provider",
+                    "english": "Do you vape?",
+                    "spanish": "¿Vapea?",
+                    "pronunciation": "bah-PEH-ah",
+                    "tip": "A borrowed verb, conjugated like any -ar verb.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_051",
+                    "type": "provider",
+                    "english": "Do you drink alcohol?",
+                    "spanish": "¿Toma alcohol?",
+                    "pronunciation": "TOH-mah · al-KOHL",
+                    "tip": "Tomar alone often means drinking alcohol: \"¿Toma?\" The h in alcohol is silent.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Socialmente",
+                        "english": "Socially"
+                      },
+                      {
+                        "spanish": "Nomás los fines de semana",
+                        "english": "Only on weekends"
+                      },
+                      {
+                        "spanish": "Casi no",
+                        "english": "Hardly at all"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_052",
+                    "type": "provider",
+                    "english": "How many beers or drinks a week?",
+                    "spanish": "¿Cuántas cervezas o copas a la semana?",
+                    "pronunciation": "KWAN-tahs · ser-BEH-sahs · oh · KOH-pahs · ah · lah · seh-MAH-nah",
+                    "tip": "Copa = a drink (literally a stemmed glass). Naming beer gets more honest answers than \"bebidas.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_053",
+                    "type": "provider",
+                    "english": "Do you use any drugs?",
+                    "spanish": "¿Usa alguna droga?",
+                    "pronunciation": "OO-sah · al-GOO-nah · DROH-gah",
+                    "tip": "Droga means street drugs. For medicine, use medicamento or medicina.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_054",
+                    "type": "provider",
+                    "english": "When was the last time?",
+                    "spanish": "¿Cuándo fue la última vez?",
+                    "pronunciation": "KWAN-doh · fweh · lah · OOL-tee-mah · behs",
+                    "tip": "Builds on ¿Cuándo fue? from Lesson 7.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Ayer",
+                        "english": "Yesterday"
+                      },
+                      {
+                        "spanish": "Anoche",
+                        "english": "Last night"
+                      },
+                      {
+                        "spanish": "Hace años",
+                        "english": "Years ago"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mph_asthma",
+                "number": 10,
+                "title": "Asthma",
+                "type": "provider",
+                "free": false,
+                "description": "Asthma history and inhalers.",
+                "cards": [
+                  {
+                    "id": "mph_055",
+                    "type": "provider",
+                    "english": "Do you have asthma?",
+                    "spanish": "¿Tiene asma?",
+                    "pronunciation": "TYEH-neh · AHS-mah",
+                    "tip": "Asma is feminine but takes el: el asma, because it starts with a stressed a.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_056",
+                    "type": "provider",
+                    "english": "Did you bring your inhaler?",
+                    "spanish": "¿Trajo su inhalador?",
+                    "pronunciation": "TRAH-hoh · soo · een-ah-lah-DOR",
+                    "tip": "Trajo = you brought (from traer). The h in inhalador is silent.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, aquí está",
+                        "english": "Yes, here it is"
+                      },
+                      {
+                        "spanish": "Se me olvidó",
+                        "english": "I forgot it"
+                      },
+                      {
+                        "spanish": "Está en el carro",
+                        "english": "It's in the car"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_057",
+                    "type": "provider",
+                    "english": "When was your last asthma attack?",
+                    "spanish": "¿Cuándo fue su último ataque de asma?",
+                    "pronunciation": "KWAN-doh · fweh · soo · OOL-tee-moh · ah-TAH-keh · deh · AHS-mah",
+                    "tip": "Último (masculine) matches ataque. Compare la última vez.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_058",
+                    "type": "provider",
+                    "english": "Do aspirin or ibuprofen affect your asthma?",
+                    "spanish": "¿La aspirina o el ibuprofeno le afectan el asma?",
+                    "pronunciation": "lah · ahs-pee-REE-nah · oh · el · ee-boo-proh-FEH-noh · leh · ah-FEK-tan · el · AHS-mah",
+                    "tip": "Afectan is plural because there are two subjects.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_med_list",
+                "number": 11,
+                "title": "Your Medication List",
+                "type": "provider",
+                "free": false,
+                "description": "Follow-ups to \"¿Está tomando algún medicamento?\" from Lesson 1.",
+                "cards": [
+                  {
+                    "id": "mph_059",
+                    "type": "provider",
+                    "english": "What medications do you take?",
+                    "spanish": "¿Qué medicamentos toma?",
+                    "pronunciation": "keh · meh-dee-kah-MEN-tohs · TOH-mah",
+                    "tip": "Qué + noun = which.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_060",
+                    "type": "provider",
+                    "english": "What is it for?",
+                    "spanish": "¿Para qué es?",
+                    "pronunciation": "PAH-rah · keh · ehs",
+                    "tip": "Para qué = for what. Works for any medication the patient names.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Para la presión",
+                        "english": "For blood pressure"
+                      },
+                      {
+                        "spanish": "Para el azúcar",
+                        "english": "For diabetes"
+                      },
+                      {
+                        "spanish": "Para el colesterol",
+                        "english": "For cholesterol"
+                      },
+                      {
+                        "spanish": "No sé, me la dio el doctor",
+                        "english": "I don't know, the doctor gave it to me"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_061",
+                    "type": "provider",
+                    "english": "How often do you take it?",
+                    "spanish": "¿Cada cuánto lo toma?",
+                    "pronunciation": "KAH-dah · KWAN-toh · loh · TOH-mah",
+                    "tip": "Cada cuánto = how often. Lo refers back to the medication.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_062",
+                    "type": "provider",
+                    "english": "Do you have a list of your medications?",
+                    "spanish": "¿Tiene una lista de sus medicamentos?",
+                    "pronunciation": "TYEH-neh · OO-nah · LEES-tah · deh · soos · meh-dee-kah-MEN-tohs",
+                    "tip": "Lista is a cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_063",
+                    "type": "provider",
+                    "english": "Did you bring your medications?",
+                    "spanish": "¿Trajo sus medicinas?",
+                    "pronunciation": "TRAH-hoh · soos · meh-dee-SEE-nahs",
+                    "tip": "Same trajo as Lesson 10.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_064",
+                    "type": "provider",
+                    "english": "Do you take pills or get injections for your bones?",
+                    "spanish": "¿Toma pastillas o se pone inyecciones para los huesos?",
+                    "pronunciation": "TOH-mah · pahs-TEE-yahs · oh · seh · POH-neh · een-yek-SYOH-nehs · PAH-rah · lohs · WEH-sohs",
+                    "tip": "Pastillas get \"tomadas,\" injections get \"puestas,\" as with insulin in Lesson 3. The h in huesos is silent.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_065",
+                    "type": "provider",
+                    "english": "Do you take vitamins, teas, or home remedies?",
+                    "spanish": "¿Toma vitaminas, tés o remedios caseros?",
+                    "pronunciation": "TOH-mah · bee-tah-MEE-nahs · tehs · oh · rreh-MEH-dyohs · kah-SEH-rohs",
+                    "tip": "Remedio casero = home remedy. Té takes an accent to tell it apart from te (you).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_066",
+                    "type": "provider",
+                    "english": "Does your mouth feel dry?",
+                    "spanish": "¿Siente la boca seca?",
+                    "pronunciation": "SYEN-teh · lah · BOH-kah · SEH-kah",
+                    "tip": "Builds on boca seca from the Intraoral Exam.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_answers",
+                "number": 12,
+                "title": "Hearing the Answers",
+                "type": "patient",
+                "free": false,
+                "description": "How patients name their conditions and medications, and how they hedge about habits.",
+                "cards": [
+                  {
+                    "id": "mph_067",
+                    "type": "patient_response",
+                    "english": "I have diabetes",
+                    "spanish": "Tengo azúcar",
+                    "pronunciation": "TEN-goh · ah-SOO-kar",
+                    "tip": "Literally \"I have sugar.\" Also heard: soy diabético/a, tengo el azúcar alta.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_068",
+                    "type": "patient_response",
+                    "english": "I suffer from ___",
+                    "spanish": "Padezco de ___",
+                    "pronunciation": "pah-DEHS-koh · deh",
+                    "tip": "Padecer de = to suffer from. \"Padezco de la presión\" = I have high blood pressure.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_069",
+                    "type": "patient_response",
+                    "english": "Some pills for my heart",
+                    "spanish": "Unas pastillas para el corazón",
+                    "pronunciation": "OO-nahs · pahs-TEE-yahs · PAH-rah · el · koh-rah-SOHN",
+                    "tip": "Patients often name medicines by what they treat, not by brand name.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_070",
+                    "type": "patient_response",
+                    "english": "Something for circulation",
+                    "spanish": "Algo para la circulación",
+                    "pronunciation": "AL-goh · PAH-rah · lah · seer-koo-lah-SYOHN",
+                    "tip": "Often refers to a blood thinner.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_071",
+                    "type": "patient_response",
+                    "english": "I don't remember what it's called",
+                    "spanish": "No me acuerdo cómo se llama",
+                    "pronunciation": "noh · meh · ah-KWER-doh · KOH-moh · seh · YAH-mah",
+                    "tip": "Acordarse = to remember. Also heard: no sé el nombre.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_072",
+                    "type": "patient_response",
+                    "english": "A little white pill",
+                    "spanish": "Una pastillita blanca",
+                    "pronunciation": "OO-nah · pahs-tee-YEE-tah · BLAN-kah",
+                    "tip": "The -ita ending makes things small and familiar.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_073",
+                    "type": "patient_response",
+                    "english": "I had surgery on ___",
+                    "spanish": "Me operaron de ___",
+                    "pronunciation": "meh · oh-peh-RAH-ron · deh",
+                    "tip": "Operaron = they operated, the impersonal plural. \"Me operaron de la rodilla\" = I had knee surgery.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_074",
+                    "type": "patient_response",
+                    "english": "Once in a while",
+                    "spanish": "De vez en cuando",
+                    "pronunciation": "deh · behs · en · KWAN-doh",
+                    "tip": "Common hedge for smoking or drinking.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_075",
+                    "type": "patient_response",
+                    "english": "Only on weekends",
+                    "spanish": "Nomás los fines de semana",
+                    "pronunciation": "noh-MAHS · lohs · FEE-nehs · deh · seh-MAH-nah",
+                    "tip": "Nomás = only. Mexican; elsewhere you'll hear nada más.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_076",
+                    "type": "patient_response",
+                    "english": "I quit",
+                    "spanish": "Ya lo dejé",
+                    "pronunciation": "yah · loh · deh-HEH",
+                    "tip": "Dejar = to quit or leave. Ya marks it as done.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_077",
+                    "type": "patient_response",
+                    "english": "Socially",
+                    "spanish": "Socialmente",
+                    "pronunciation": "soh-syal-MEN-teh",
+                    "tip": "Cognate. Usually about drinking.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_078",
+                    "type": "patient_response",
+                    "english": "Hardly at all",
+                    "spanish": "Casi no",
+                    "pronunciation": "KAH-see · noh",
+                    "tip": "Casi = almost. Casi no = almost not.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_nerves",
+                "number": 13,
+                "title": "Nerves & Mood",
+                "type": "provider",
+                "free": false,
+                "description": "Anxiety, depression, and sleep medicine.",
+                "cards": [
+                  {
+                    "id": "mph_079",
+                    "type": "provider",
+                    "english": "Do you take anything for your nerves?",
+                    "spanish": "¿Toma algo para los nervios?",
+                    "pronunciation": "TOH-mah · AL-goh · PAH-rah · lohs · NEHR-byohs",
+                    "tip": "Los nervios is the everyday umbrella for anxiety and stress, and is less stigmatized than a diagnosis.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_080",
+                    "type": "provider",
+                    "english": "Do you have anxiety?",
+                    "spanish": "¿Tiene ansiedad?",
+                    "pronunciation": "TYEH-neh · an-syeh-DAHD",
+                    "tip": "Cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_081",
+                    "type": "provider",
+                    "english": "Do you take medicine for depression?",
+                    "spanish": "¿Toma medicina para la depresión?",
+                    "pronunciation": "TOH-mah · meh-dee-SEE-nah · PAH-rah · lah · deh-preh-SYOHN",
+                    "tip": "Cognate. Uses the para + condition frame from Lesson 1.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_082",
+                    "type": "provider",
+                    "english": "Do you take pills to sleep?",
+                    "spanish": "¿Toma pastillas para dormir?",
+                    "pronunciation": "TOH-mah · pahs-TEE-yahs · PAH-rah · dor-MEER",
+                    "tip": "Para + verb works too: para dormir = in order to sleep.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_premed",
+                "number": 14,
+                "title": "Antibiotics Before Treatment",
+                "type": "provider",
+                "free": false,
+                "description": "Heart valves, joint replacements, and antibiotics before treatment.",
+                "cards": [
+                  {
+                    "id": "mph_083",
+                    "type": "provider",
+                    "english": "Do you have an artificial heart valve?",
+                    "spanish": "¿Tiene una válvula artificial en el corazón?",
+                    "pronunciation": "TYEH-neh · OO-nah · BAL-boo-lah · ar-tee-fee-SYAL · en · el · koh-rah-SOHN",
+                    "tip": "Válvula is a cognate. Initial v sounds like b: BAL-boo-lah.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_084",
+                    "type": "provider",
+                    "english": "Have you had an infection in your heart?",
+                    "spanish": "¿Ha tenido una infección en el corazón?",
+                    "pronunciation": "ah · teh-NEE-doh · OO-nah · een-fek-SYOHN · en · el · koh-rah-SOHN",
+                    "tip": "Endocarditis is the formal cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_085",
+                    "type": "provider",
+                    "english": "Were you born with a heart problem?",
+                    "spanish": "¿Nació con algún problema del corazón?",
+                    "pronunciation": "nah-SYOH · kohn · al-GOON · proh-BLEH-mah · del · koh-rah-SOHN",
+                    "tip": "Nació = you were born (from nacer).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_086",
+                    "type": "provider",
+                    "english": "Do you have a knee or hip replacement?",
+                    "spanish": "¿Tiene prótesis de rodilla o de cadera?",
+                    "pronunciation": "TYEH-neh · PROH-teh-sees · deh · rroh-DEE-yah · oh · deh · kah-DEH-rah",
+                    "tip": "Prótesis = replacement or prosthesis. Same word singular and plural.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_087",
+                    "type": "provider",
+                    "english": "Has your doctor told you to take antibiotics before going to the dentist?",
+                    "spanish": "¿Su médico le dijo que tome antibiótico antes de ir al dentista?",
+                    "pronunciation": "soo · MEH-dee-koh · leh · DEE-hoh · keh · TOH-meh · an-tee-BYOH-tee-koh · AN-tehs · deh · eer · al · den-TEES-tah",
+                    "tip": "Decir que + subjunctive (tome) = told you to. Compare dijo que toma = said that you take.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, siempre",
+                        "english": "Yes, always"
+                      },
+                      {
+                        "spanish": "No, nunca",
+                        "english": "No, never"
+                      },
+                      {
+                        "spanish": "Ya me lo tomé",
+                        "english": "I already took it"
+                      },
+                      {
+                        "spanish": "No me dijo nada",
+                        "english": "He didn't say anything"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mph_heart_more",
+                "number": 15,
+                "title": "More About the Heart",
+                "type": "provider",
+                "free": false,
+                "description": "Pacemakers, irregular heartbeat, and a weak heart.",
+                "cards": [
+                  {
+                    "id": "mph_088",
+                    "type": "provider",
+                    "english": "Do you have a pacemaker?",
+                    "spanish": "¿Tiene marcapasos?",
+                    "pronunciation": "TYEH-neh · mar-kah-PAH-sohs",
+                    "tip": "Marcapasos = \"marks the steps.\" Same form singular and plural.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_089",
+                    "type": "provider",
+                    "english": "Do you have an irregular heartbeat?",
+                    "spanish": "¿Tiene latidos irregulares?",
+                    "pronunciation": "TYEH-neh · lah-TEE-dohs · ee-rreh-goo-LAH-rehs",
+                    "tip": "Latido = heartbeat. Arritmia is the formal cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_090",
+                    "type": "provider",
+                    "english": "Have you been told your heart is weak?",
+                    "spanish": "¿Le han dicho que tiene el corazón débil?",
+                    "pronunciation": "leh · an · DEE-choh · keh · TYEH-neh · el · koh-rah-SOHN · DEH-beel",
+                    "tip": "The lay way to ask about heart failure. Insuficiencia cardíaca is the formal term.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_091",
+                    "type": "provider",
+                    "english": "Do you get short of breath?",
+                    "spanish": "¿Le falta el aire?",
+                    "pronunciation": "leh · FAL-tah · el · AY-reh",
+                    "tip": "Faltar = to be lacking. Literally \"is air lacking to you?\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_092",
+                    "type": "provider",
+                    "english": "Can you lie down flat?",
+                    "spanish": "¿Puede estar acostado/a?",
+                    "pronunciation": "PWEH-deh · ehs-TAR · ah-kohs-TAH-doh / dah",
+                    "tip": "Acostado/a = lying down. Match -o/-a to the patient.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_kidneys",
+                "number": 16,
+                "title": "Kidneys & Dialysis",
+                "type": "provider",
+                "free": false,
+                "description": "Kidney problems and dialysis.",
+                "cards": [
+                  {
+                    "id": "mph_093",
+                    "type": "provider",
+                    "english": "Do you have kidney problems?",
+                    "spanish": "¿Tiene problemas de los riñones?",
+                    "pronunciation": "TYEH-neh · proh-BLEH-mahs · deh · lohs · rree-NYOH-nehs",
+                    "tip": "Riñón = kidney. Plural riñones.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_094",
+                    "type": "provider",
+                    "english": "Do you get dialysis?",
+                    "spanish": "¿Se hace diálisis?",
+                    "pronunciation": "seh · AH-seh · DYAH-lee-sees",
+                    "tip": "Hacerse = to get done to yourself. Same form for tests: se hace análisis.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_095",
+                    "type": "provider",
+                    "english": "Which days?",
+                    "spanish": "¿Qué días?",
+                    "pronunciation": "keh · DEE-ahs",
+                    "tip": "Short follow-up. Patients will name days of the week.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Lunes, miércoles y viernes",
+                        "english": "Monday, Wednesday, and Friday"
+                      },
+                      {
+                        "spanish": "Martes, jueves y sábado",
+                        "english": "Tuesday, Thursday, and Saturday"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_096",
+                    "type": "provider",
+                    "english": "Which arm is your fistula in?",
+                    "spanish": "¿En qué brazo tiene la fístula?",
+                    "pronunciation": "en · keh · BRAH-soh · TYEH-neh · lah · FEES-too-lah",
+                    "tip": "Fístula is a cognate. Brazo = arm.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_seizures_stroke",
+                "number": 17,
+                "title": "Seizures & Stroke",
+                "type": "provider",
+                "free": false,
+                "description": "Seizures, epilepsy, and stroke.",
+                "cards": [
+                  {
+                    "id": "mph_097",
+                    "type": "provider",
+                    "english": "Do you have seizures?",
+                    "spanish": "¿Le dan convulsiones?",
+                    "pronunciation": "leh · dan · kon-bool-SYOH-nehs",
+                    "tip": "Dar again: le dan = you get. Many patients call seizures ataques.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_098",
+                    "type": "provider",
+                    "english": "Do you have epilepsy?",
+                    "spanish": "¿Tiene epilepsia?",
+                    "pronunciation": "TYEH-neh · eh-pee-LEP-syah",
+                    "tip": "Cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_099",
+                    "type": "provider",
+                    "english": "When was the last one?",
+                    "spanish": "¿Cuándo fue la última?",
+                    "pronunciation": "KWAN-doh · fweh · lah · OOL-tee-mah",
+                    "tip": "Última is feminine to match convulsión.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_100",
+                    "type": "provider",
+                    "english": "Do you take medicine for seizures?",
+                    "spanish": "¿Toma medicina para las convulsiones?",
+                    "pronunciation": "TOH-mah · meh-dee-SEE-nah · PAH-rah · lahs · kon-bool-SYOH-nehs",
+                    "tip": "The para + condition frame from Lesson 1.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_101",
+                    "type": "provider",
+                    "english": "Have you had a stroke?",
+                    "spanish": "¿Ha tenido un derrame cerebral?",
+                    "pronunciation": "ah · teh-NEE-doh · oon · deh-RRAH-meh · seh-reh-BRAL",
+                    "tip": "Many Mexican patients say embolia instead. Treat the two as the same question.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_cancer",
+                "number": 18,
+                "title": "Cancer & Radiation",
+                "type": "provider",
+                "free": false,
+                "description": "Cancer, chemotherapy, and head and neck radiation.",
+                "cards": [
+                  {
+                    "id": "mph_102",
+                    "type": "provider",
+                    "english": "Have you had cancer?",
+                    "spanish": "¿Ha tenido cáncer?",
+                    "pronunciation": "ah · teh-NEE-doh · KAN-ser",
+                    "tip": "Cognate. Stress on the first syllable: KAN-ser.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_103",
+                    "type": "provider",
+                    "english": "Are you getting chemotherapy?",
+                    "spanish": "¿Está recibiendo quimioterapia?",
+                    "pronunciation": "ehs-TAH · rreh-see-BYEN-doh · kee-myoh-teh-RAH-pyah",
+                    "tip": "Patients usually shorten it to quimio.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_104",
+                    "type": "provider",
+                    "english": "When is your next chemo?",
+                    "spanish": "¿Cuándo es su próxima quimio?",
+                    "pronunciation": "KWAN-doh · ehs · soo · PROHK-see-mah · KEE-myoh",
+                    "tip": "Próxima = next. Same word as próxima cita in Scheduling.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_105",
+                    "type": "provider",
+                    "english": "Did you get radiation to your head or neck?",
+                    "spanish": "¿Recibió radiación en la cabeza o el cuello?",
+                    "pronunciation": "rreh-see-BYOH · rrah-dyah-SYOHN · en · lah · kah-BEH-sah · oh · el · KWEH-yoh",
+                    "tip": "Patients may also say rayos (rays).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_106",
+                    "type": "provider",
+                    "english": "When did you finish treatment?",
+                    "spanish": "¿Cuándo terminó el tratamiento?",
+                    "pronunciation": "KWAN-doh · tehr-mee-NOH · el · trah-tah-MYEN-toh",
+                    "tip": "Terminar = to finish.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_thyroid_stomach",
+                "number": 19,
+                "title": "Thyroid & Stomach",
+                "type": "provider",
+                "free": false,
+                "description": "Thyroid problems, reflux, and frequent vomiting.",
+                "cards": [
+                  {
+                    "id": "mph_107",
+                    "type": "provider",
+                    "english": "Do you have thyroid problems?",
+                    "spanish": "¿Tiene problemas de la tiroides?",
+                    "pronunciation": "TYEH-neh · proh-BLEH-mahs · deh · lah · tee-ROY-dehs",
+                    "tip": "La tiroides is feminine and ends in -s even when singular.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_108",
+                    "type": "provider",
+                    "english": "Do you take thyroid medicine?",
+                    "spanish": "¿Toma medicina para la tiroides?",
+                    "pronunciation": "TOH-mah · meh-dee-SEE-nah · PAH-rah · lah · tee-ROY-dehs",
+                    "tip": "The para + condition frame from Lesson 1.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_109",
+                    "type": "provider",
+                    "english": "Do you have acid reflux or heartburn?",
+                    "spanish": "¿Tiene reflujo o agruras?",
+                    "pronunciation": "TYEH-neh · rreh-FLOO-hoh · oh · ah-GROO-rahs",
+                    "tip": "Agruras is the everyday Mexican word for heartburn. Acidez is heard elsewhere.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_110",
+                    "type": "provider",
+                    "english": "Do you vomit often?",
+                    "spanish": "¿Vomita seguido?",
+                    "pronunciation": "boh-MEE-tah · seh-GHEE-doh",
+                    "tip": "Seguido = often (Mexican). Elsewhere: con frecuencia.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_liver_immunity",
+                "number": 20,
+                "title": "Liver, Immunity & Infections",
+                "type": "provider",
+                "free": false,
+                "description": "Liver problems, transplants, steroids, HIV, and tuberculosis.",
+                "cards": [
+                  {
+                    "id": "mph_111",
+                    "type": "provider",
+                    "english": "Do you have liver problems?",
+                    "spanish": "¿Tiene problemas del hígado?",
+                    "pronunciation": "TYEH-neh · proh-BLEH-mahs · del · EE-gah-doh",
+                    "tip": "The h is silent: EE-gah-doh.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_112",
+                    "type": "provider",
+                    "english": "Have you had hepatitis?",
+                    "spanish": "¿Ha tenido hepatitis?",
+                    "pronunciation": "ah · teh-NEE-doh · eh-pah-TEE-tees",
+                    "tip": "Cognate with a silent h.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_113",
+                    "type": "provider",
+                    "english": "Have you had an organ transplant?",
+                    "spanish": "¿Ha tenido un trasplante?",
+                    "pronunciation": "ah · teh-NEE-doh · oon · trahs-PLAN-teh",
+                    "tip": "Spanish drops the n: trasplante, not \"transplante.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_114",
+                    "type": "provider",
+                    "english": "Do you take cortisone or steroids?",
+                    "spanish": "¿Toma cortisona o esteroides?",
+                    "pronunciation": "TOH-mah · kor-tee-SOH-nah · oh · ehs-teh-ROY-dehs",
+                    "tip": "Another added vowel before s + consonant: esteroides.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_115",
+                    "type": "provider",
+                    "english": "Do you have HIV?",
+                    "spanish": "¿Tiene VIH?",
+                    "pronunciation": "TYEH-neh · beh · ee · AH-cheh",
+                    "tip": "Letters spelled out: ve-i-hache. Some patients say SIDA (AIDS) for both.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_116",
+                    "type": "provider",
+                    "english": "Have you had tuberculosis?",
+                    "spanish": "¿Ha tenido tuberculosis?",
+                    "pronunciation": "ah · teh-NEE-doh · too-behr-koo-LOH-sees",
+                    "tip": "Cognate.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_breathing_sleep",
+                "number": 21,
+                "title": "Breathing & Sleep",
+                "type": "provider",
+                "free": false,
+                "description": "Emphysema, COPD, oxygen, and sleep machines.",
+                "cards": [
+                  {
+                    "id": "mph_117",
+                    "type": "provider",
+                    "english": "Do you have emphysema or COPD?",
+                    "spanish": "¿Tiene enfisema o EPOC?",
+                    "pronunciation": "TYEH-neh · en-fee-SEH-mah · oh · eh-POHK",
+                    "tip": "EPOC is said as one word. It's the Spanish acronym for COPD.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_118",
+                    "type": "provider",
+                    "english": "Do you use oxygen?",
+                    "spanish": "¿Usa oxígeno?",
+                    "pronunciation": "OO-sah · ohk-SEE-heh-noh",
+                    "tip": "The g is a soft h sound.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_119",
+                    "type": "provider",
+                    "english": "Do you use a machine to sleep?",
+                    "spanish": "¿Usa una máquina para dormir?",
+                    "pronunciation": "OO-sah · OO-nah · MAH-kee-nah · PAH-rah · dor-MEER",
+                    "tip": "Patients rarely say CPAP. They call it la máquina.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_blood_longterm",
+                "number": 22,
+                "title": "Blood & Long-Term Conditions",
+                "type": "provider",
+                "free": false,
+                "description": "Bleeding problems, anemia, lupus, arthritis, and memory.",
+                "cards": [
+                  {
+                    "id": "mph_120",
+                    "type": "provider",
+                    "english": "Do you have hemophilia or a bleeding problem?",
+                    "spanish": "¿Tiene hemofilia o algún problema de sangrado?",
+                    "pronunciation": "TYEH-neh · eh-moh-FEE-lyah · oh · al-GOON · proh-BLEH-mah · deh · san-GRAH-doh",
+                    "tip": "Sangrado = bleeding (noun), from sangrar in Lesson 4.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_121",
+                    "type": "provider",
+                    "english": "Do you have anemia?",
+                    "spanish": "¿Tiene anemia?",
+                    "pronunciation": "TYEH-neh · ah-NEH-myah",
+                    "tip": "Cognate.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_122",
+                    "type": "provider",
+                    "english": "Do you have sickle cell anemia?",
+                    "spanish": "¿Tiene anemia falciforme?",
+                    "pronunciation": "TYEH-neh · ah-NEH-myah · fal-see-FOR-meh",
+                    "tip": "Falciforme = sickle-shaped.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_123",
+                    "type": "provider",
+                    "english": "Do you have lupus or arthritis?",
+                    "spanish": "¿Tiene lupus o artritis?",
+                    "pronunciation": "TYEH-neh · LOO-poos · oh · ar-TREE-tees",
+                    "tip": "Older patients may say reumas for joint pain.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_124",
+                    "type": "provider",
+                    "english": "Do you have memory problems?",
+                    "spanish": "¿Tiene problemas de memoria?",
+                    "pronunciation": "TYEH-neh · proh-BLEH-mahs · deh · meh-MOH-ryah",
+                    "tip": "Memoria is a cognate.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "mph_closing",
+                "number": 23,
+                "title": "Closing the History",
+                "type": "provider",
+                "free": false,
+                "description": "Wrapping up before treatment begins.",
+                "cards": [
+                  {
+                    "id": "mph_125",
+                    "type": "provider",
+                    "english": "Is there anything else I should know?",
+                    "spanish": "¿Hay algo más que deba saber?",
+                    "pronunciation": "ay · AL-goh · mahs · keh · DEH-bah · sah-BEHR",
+                    "tip": "Deba is the subjunctive of deber, used after \"algo que\" when the thing is unknown.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "No, eso es todo",
+                        "english": "No, that's everything"
+                      },
+                      {
+                        "spanish": "Creo que no",
+                        "english": "I don't think so"
+                      },
+                      {
+                        "spanish": "Ah, también tengo ___",
+                        "english": "Oh, I also have ___"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mph_126",
+                    "type": "provider",
+                    "english": "I need to talk to your doctor before treatment",
+                    "spanish": "Necesito hablar con su médico antes del tratamiento",
+                    "pronunciation": "neh-seh-SEE-toh · ah-BLAR · kohn · soo · MEH-dee-koh · AN-tehs · del · trah-tah-MYEN-toh",
+                    "tip": "Antes de + el = antes del.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_127",
+                    "type": "provider",
+                    "english": "Please bring your medication list next time",
+                    "spanish": "Por favor, traiga su lista de medicamentos la próxima vez",
+                    "pronunciation": "por · fah-VOR · TRAY-gah · soo · LEES-tah · deh · meh-dee-kah-MEN-tohs · lah · PROHK-see-mah · behs",
+                    "tip": "Traiga is the usted command of traer. Same verb as ¿Trajo…?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "mph_128",
+                    "type": "provider",
+                    "english": "Please sign your health form",
+                    "spanish": "Por favor, firme su historia clínica",
+                    "pronunciation": "por · fah-VOR · FEER-meh · soo · ees-TOH-ryah · KLEE-nee-kah",
+                    "tip": "Historia clínica = medical record or health form. The h in historia is silent.",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "sec_hpi",
