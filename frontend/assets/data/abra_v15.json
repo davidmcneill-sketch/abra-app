@@ -3080,6 +3080,568 @@
             ]
           },
           {
+            "id": "sec_diagnostic_tests",
+            "coming_soon": false,
+            "description": "The chairside back-and-forth of cold, tapping, pressing, and bite tests: what you say, and what you hear back.",
+            "free": false,
+            "lessons": [
+              {
+                "id": "dt_setup_q",
+                "number": 1,
+                "title": "Before the Tests",
+                "type": "provider",
+                "free": false,
+                "description": "The setup lines you use for every test: what you're doing, the comparison tooth, and how the patient should answer.",
+                "cards": [
+                  {
+                    "id": "dt_001",
+                    "type": "provider",
+                    "english": "I'm going to do a few tests",
+                    "spanish": "Le voy a hacer unas pruebas",
+                    "pronunciation": "leh · boy · ah · ah-SER · OO-nahs · PRWEH-bahs",
+                    "tip": "Le voy a ___ is the softening frame from Softening & Warmth. Prueba = test; the same word means a try or a fitting.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_002",
+                    "type": "provider",
+                    "english": "First on a healthy tooth, so we can compare",
+                    "spanish": "Primero en un diente sano, para comparar",
+                    "pronunciation": "pree-MEH-roh · en · oon · DYEN-teh · SAH-noh · PAH-rah · kom-pah-RAR",
+                    "tip": "Sano = healthy (same root as sanar, to heal). Para + infinitive = in order to ___.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_003",
+                    "type": "provider",
+                    "english": "Let me know when you feel it",
+                    "spanish": "Avíseme cuando lo sienta",
+                    "pronunciation": "ah-BEE-seh-meh · KWAN-doh · loh · SYEN-tah",
+                    "tip": "Builds on Avíseme si… from Softening & Warmth. After cuando, a moment that hasn't happened yet takes the subjunctive: sienta, not siente.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Ya",
+                        "english": "Now"
+                      },
+                      {
+                        "spanish": "Ya lo siento",
+                        "english": "I feel it now"
+                      },
+                      {
+                        "spanish": "No siento nada",
+                        "english": "I don't feel anything"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_004",
+                    "type": "provider",
+                    "english": "Let me know when it goes away",
+                    "spanish": "Avíseme cuando se le quite",
+                    "pronunciation": "ah-BEE-seh-meh · KWAN-doh · seh · leh · KEE-teh",
+                    "tip": "Quitarse = to go away; se le quite = it goes away on you. Same subjunctive after cuando as lo sienta.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Ya se me quitó",
+                        "english": "It's gone now"
+                      },
+                      {
+                        "spanish": "Todavía no",
+                        "english": "Not yet"
+                      },
+                      {
+                        "spanish": "Todavía lo siento",
+                        "english": "I still feel it"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_005",
+                    "type": "provider",
+                    "english": "Does it feel the same as the other one?",
+                    "spanish": "¿Se siente igual que el otro?",
+                    "pronunciation": "seh · SYEN-teh · ee-GWAL · keh · el · OH-troh",
+                    "tip": "Igual que = the same as. El otro = the other one (el diente); la otra for la muela.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, igual",
+                        "english": "Yes, the same"
+                      },
+                      {
+                        "spanish": "No, este me duele más",
+                        "english": "No, this one hurts more"
+                      },
+                      {
+                        "spanish": "Este casi no lo siento",
+                        "english": "I can barely feel this one"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_006",
+                    "type": "provider",
+                    "english": "Now this one",
+                    "spanish": "Ahora este",
+                    "pronunciation": "ah-OH-rah · EHS-teh",
+                    "tip": "Ahora from Connectors & Flow. Esta for a feminine noun: ahora esta (muela).",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_007",
+                    "type": "provider",
+                    "english": "Tell me yes or no",
+                    "spanish": "Dígame sí o no",
+                    "pronunciation": "DEE-gah-meh · see · oh · noh",
+                    "tip": "Decir → diga → dígame, with the -me attached as in sígame and permítame. Sí carries an accent; si without one means if.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "dt_feel_a",
+                "number": 2,
+                "title": "Feeling It, or Not",
+                "type": "patient",
+                "free": false,
+                "description": "The answers you hear during every test: felt, not felt, still there, gone, the same, or more.",
+                "cards": [
+                  {
+                    "id": "dt_008",
+                    "type": "patient_response",
+                    "english": "I feel it now",
+                    "spanish": "Ya lo siento",
+                    "pronunciation": "yah · loh · SYEN-toh",
+                    "tip": "Lo siento here = I feel it (sentir), not \"I'm sorry.\" Ya = now / already.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_009",
+                    "type": "patient_response",
+                    "english": "I don't feel anything",
+                    "spanish": "No siento nada",
+                    "pronunciation": "noh · SYEN-toh · NAH-dah",
+                    "tip": "No … nada = nothing. The double negative is standard Spanish.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_010",
+                    "type": "patient_response",
+                    "english": "I still feel it",
+                    "spanish": "Todavía lo siento",
+                    "pronunciation": "toh-dah-VEE-ah · loh · SYEN-toh",
+                    "tip": "Todavía = still; todavía no = not yet.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_011",
+                    "type": "patient_response",
+                    "english": "It's gone now",
+                    "spanish": "Ya se me quitó",
+                    "pronunciation": "yah · seh · meh · kee-TOH",
+                    "tip": "The se me + past verb frame from Chief Complaint: quitó = it went away.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_012",
+                    "type": "patient_response",
+                    "english": "It feels the same",
+                    "spanish": "Se siente igual",
+                    "pronunciation": "seh · SYEN-teh · ee-GWAL",
+                    "tip": "The answer form of ¿Se siente igual que el otro?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_013",
+                    "type": "patient_response",
+                    "english": "This one hurts more",
+                    "spanish": "Este me duele más",
+                    "pronunciation": "EHS-teh · meh · DWEH-leh · mahs",
+                    "tip": "Este = this one, the tooth being tested now. Más from Precision & Modifiers.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_014",
+                    "type": "patient_response",
+                    "english": "I can barely feel it",
+                    "spanish": "Casi no lo siento",
+                    "pronunciation": "KAH-see · noh · loh · SYEN-toh",
+                    "tip": "Casi no = barely, literally \"almost not.\"",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_015",
+                    "type": "patient_response",
+                    "english": "I'm not sure",
+                    "spanish": "No estoy seguro / segura",
+                    "pronunciation": "noh · ehs-TOY · seh-GOO-roh / seh-GOO-rah",
+                    "tip": "Seguro for a man, segura for a woman. Seguro also means insurance, as in Scheduling.",
+                    "what_you_hear": null
+                  }
+                ]
+              },
+              {
+                "id": "dt_cold_q",
+                "number": 3,
+                "title": "The Cold Test",
+                "type": "provider",
+                "free": false,
+                "description": "Drying the tooth, applying cold, and the follow-up questions that tell you what the cold did.",
+                "cards": [
+                  {
+                    "id": "dt_016",
+                    "type": "provider",
+                    "english": "First I'm going to dry your tooth",
+                    "spanish": "Primero le voy a secar el diente",
+                    "pronunciation": "pree-MEH-roh · leh · boy · ah · seh-KAR · el · DYEN-teh",
+                    "tip": "Secar = to dry; seco = dry, as in boca seca. Spanish says el diente, not \"your tooth\": the le already points it at the patient.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_017",
+                    "type": "provider",
+                    "english": "You're going to feel something very cold",
+                    "spanish": "Va a sentir algo muy frío",
+                    "pronunciation": "bah · ah · sen-TEER · AL-goh · mwee · FREE-oh",
+                    "tip": "The same Va a sentir ___ frame as the intro's Va a sentir agua fría. Algo takes the masculine: algo frío.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_018",
+                    "type": "provider",
+                    "english": "Did it hurt, or did it just feel cold?",
+                    "spanish": "¿Le dolió o solo lo sintió frío?",
+                    "pronunciation": "leh · doh-LYOH · oh · SOH-loh · loh · seen-TYOH · FREE-oh",
+                    "tip": "Dolió = it hurt (doler, past). Sintió = you felt: sentir changes e→i in the past.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Solo frío",
+                        "english": "Just cold"
+                      },
+                      {
+                        "spanish": "Me dolió",
+                        "english": "It hurt"
+                      },
+                      {
+                        "spanish": "Me dolió mucho",
+                        "english": "It hurt a lot"
+                      },
+                      {
+                        "spanish": "No sentí nada",
+                        "english": "I didn't feel anything"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_019",
+                    "type": "provider",
+                    "english": "Does it still hurt?",
+                    "spanish": "¿Todavía le duele?",
+                    "pronunciation": "toh-dah-VEE-ah · leh · DWEH-leh",
+                    "tip": "Todavía + verb = still ___: todavía le duele, todavía lo siente.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, todavía",
+                        "english": "Yes, still"
+                      },
+                      {
+                        "spanish": "Ya se me está quitando",
+                        "english": "It's going away now"
+                      },
+                      {
+                        "spanish": "Ya no",
+                        "english": "Not anymore"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_020",
+                    "type": "provider",
+                    "english": "Is it like the pain you've been having?",
+                    "spanish": "¿Es como el dolor que ha tenido?",
+                    "pronunciation": "ehs · KOH-moh · el · doh-LOR · keh · ah · teh-NEE-doh",
+                    "tip": "Como = like, from Precision & Modifiers. Ha tenido = have had.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, es ese dolor",
+                        "english": "Yes, that's the pain"
+                      },
+                      {
+                        "spanish": "Parecido",
+                        "english": "Similar"
+                      },
+                      {
+                        "spanish": "No, es diferente",
+                        "english": "No, it's different"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "dt_tap_q",
+                "number": 4,
+                "title": "Tapping and Pressing",
+                "type": "provider",
+                "free": false,
+                "description": "Percussion and palpation: tapping on the tooth and pressing on the gum around it.",
+                "cards": [
+                  {
+                    "id": "dt_021",
+                    "type": "provider",
+                    "english": "I'm going to tap on your tooth",
+                    "spanish": "Le voy a dar unos golpecitos en el diente",
+                    "pronunciation": "leh · boy · ah · dar · OO-nohs · gol-peh-SEE-tohs · en · el · DYEN-teh",
+                    "tip": "Golpe (hit) + -ito = golpecito, a little tap. The diminutive keeps it gentle, like un piquetito.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_022",
+                    "type": "provider",
+                    "english": "Does it hurt when I tap it?",
+                    "spanish": "¿Le duele cuando lo toco?",
+                    "pronunciation": "leh · DWEH-leh · KWAN-doh · loh · TOH-koh",
+                    "tip": "Tocar = to touch, and also to tap or knock (tocar la puerta). Lo = it, the tooth.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, ese",
+                        "english": "Yes, that one"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_023",
+                    "type": "provider",
+                    "english": "Which one hurts more, this one or this one?",
+                    "spanish": "¿Cuál le duele más, este o este?",
+                    "pronunciation": "kwal · leh · DWEH-leh · mahs · EHS-teh · oh · EHS-teh",
+                    "tip": "Cuál = which one, used when choosing between things you can point to.",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Este",
+                        "english": "This one"
+                      },
+                      {
+                        "spanish": "El primero",
+                        "english": "The first one"
+                      },
+                      {
+                        "spanish": "Los dos igual",
+                        "english": "Both the same"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_024",
+                    "type": "provider",
+                    "english": "I'm going to press on your gum",
+                    "spanish": "Voy a presionarle la encía",
+                    "pronunciation": "boy · ah · preh-syoh-NAR-leh · lah · en-SEE-ah",
+                    "tip": "Presionar is a cognate of press. The -le attached to the verb works like examinarle: presionarle la encía = press on your gum.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "ie_01_007",
+                    "type": "provider",
+                    "english": "Does it hurt here?",
+                    "spanish": "¿Le duele aquí?",
+                    "pronunciation": "leh · DWEH-leh · ah-KEE",
+                    "tip": "Pair with pointing or pressing",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí",
+                        "english": "Yes"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "Más arriba / abajo",
+                        "english": "Higher / lower"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "dt_bite_q",
+                "number": 5,
+                "title": "Biting and Movement",
+                "type": "provider",
+                "free": false,
+                "description": "The bite test, the release, and checking whether the tooth moves.",
+                "cards": [
+                  {
+                    "id": "rad_004",
+                    "type": "provider",
+                    "english": "Bite on this",
+                    "spanish": "Muerda esto",
+                    "pronunciation": "MWER-dah · EHS-toh",
+                    "tip": "",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_025",
+                    "type": "provider",
+                    "english": "Bite down hard",
+                    "spanish": "Muerda fuerte",
+                    "pronunciation": "MWER-dah · FWER-teh",
+                    "tip": "Fuerte = hard / strong, the same word as in ¿qué tan fuerte es?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_026",
+                    "type": "provider",
+                    "english": "Now let go",
+                    "spanish": "Ahora suelte",
+                    "pronunciation": "ah-OH-rah · SWEL-teh",
+                    "tip": "Soltar (o→ue) = to let go → suelte. Same stem change as morder → muerda.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_027",
+                    "type": "provider",
+                    "english": "Does it hurt when you bite, or when you let go?",
+                    "spanish": "¿Le duele al morder o al soltar?",
+                    "pronunciation": "leh · DWEH-leh · al · mor-DER · oh · al · sol-TAR",
+                    "tip": "Al + infinitive = when ___ing, the frame from ¿le duele al morder o al masticar?",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Al morder",
+                        "english": "When I bite"
+                      },
+                      {
+                        "spanish": "Al soltar",
+                        "english": "When I let go"
+                      },
+                      {
+                        "spanish": "Las dos cosas",
+                        "english": "Both"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dt_028",
+                    "type": "provider",
+                    "english": "I'm going to check if the tooth moves",
+                    "spanish": "Voy a ver si se mueve el diente",
+                    "pronunciation": "boy · ah · behr · see · seh · MWEH-beh · el · DYEN-teh",
+                    "tip": "Moverse (o→ue): se mueve = it moves. Si = if / whether, no accent.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_033",
+                    "type": "provider",
+                    "english": "Does it feel loose?",
+                    "spanish": "¿Lo siente flojo?",
+                    "pronunciation": "loh · SYEN-teh · FLOH-hoh",
+                    "tip": "Sentir (e→ie) + adjective = to feel ___. Lo = it (el diente); for a feminine noun, ¿la siente floja? (la corona, la dentadura).",
+                    "what_you_hear": [
+                      {
+                        "spanish": "Sí, se mueve",
+                        "english": "Yes, it moves"
+                      },
+                      {
+                        "spanish": "Un poco",
+                        "english": "A little"
+                      },
+                      {
+                        "spanish": "No",
+                        "english": "No"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "dt_tests_a",
+                "number": 6,
+                "title": "What the Tests Turn Up",
+                "type": "patient",
+                "free": false,
+                "description": "Answers specific to cold, tapping, pressing, and biting.",
+                "cards": [
+                  {
+                    "id": "dt_029",
+                    "type": "patient_response",
+                    "english": "It just feels cold",
+                    "spanish": "Solo lo siento frío",
+                    "pronunciation": "SOH-loh · loh · SYEN-toh · FREE-oh",
+                    "tip": "Solo = just / only. Sentir + adjective = to feel ___: lo siento frío.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_030",
+                    "type": "patient_response",
+                    "english": "It hurt",
+                    "spanish": "Me dolió",
+                    "pronunciation": "meh · doh-LYOH",
+                    "tip": "Past of me duele. Me duele = it hurts; me dolió = it hurt, just now.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_031",
+                    "type": "patient_response",
+                    "english": "It's still hurting",
+                    "spanish": "Me sigue doliendo",
+                    "pronunciation": "meh · SEE-geh · doh-LYEN-doh",
+                    "tip": "Seguir + -iendo = to keep ___ing, the answer form of ¿le sigue doliendo?",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_032",
+                    "type": "patient_response",
+                    "english": "That's the one that hurts",
+                    "spanish": "Ese es el que me duele",
+                    "pronunciation": "EH-seh · ehs · el · keh · meh · DWEH-leh",
+                    "tip": "El que = the one that; la que for a feminine noun (la muela). Ese = that one, near you.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_033",
+                    "type": "patient_response",
+                    "english": "It hurts when I let go",
+                    "spanish": "Me duele cuando suelto",
+                    "pronunciation": "meh · DWEH-leh · KWAN-doh · SWEL-toh",
+                    "tip": "Suelto = I let go: -o = I, next to your command suelte.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "dt_034",
+                    "type": "patient_response",
+                    "english": "It's sore there",
+                    "spanish": "Ahí me molesta",
+                    "pronunciation": "ah-EE · meh · moh-LEHS-tah",
+                    "tip": "Ahí = there, near you. Molestar is softer than doler.",
+                    "what_you_hear": null
+                  },
+                  {
+                    "id": "hpi_051",
+                    "type": "patient_response",
+                    "english": "When I bite / When I chew",
+                    "spanish": "Cuando muerdo / Cuando mastico",
+                    "pronunciation": "KWAN-doh · MWER-doh / KWAN-doh · mahs-TEE-koh",
+                    "tip": "-o = I: muerdo (I bite) vs. your command muerda (bite).",
+                    "what_you_hear": null
+                  }
+                ]
+              }
+            ],
+            "title": "Diagnostic Tests"
+          },
+          {
             "id": "sec_radiographs",
             "title": "Radiographs",
             "description": "The X-ray workflow, high yield only — panoramic series and intraoral series.",
