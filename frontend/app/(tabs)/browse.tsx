@@ -295,6 +295,18 @@ function CardDetailModal({
             <Text style={styles.detailPron}>{entry.card.pronunciation}</Text>
           )}
           {!!entry.card.tip && <Text style={styles.detailTip}>{entry.card.tip}</Text>}
+          {entry.card.examples && entry.card.examples.length > 0 && (
+            <View style={{ marginTop: spacing.md }}>
+              <Text style={styles.detailSectionLabel}>{"Use it with"}</Text>
+              {entry.card.examples.map((it, i) => (
+                <View key={i} style={styles.wyhRow}>
+                  <Text style={styles.wyhSp}>{it.spanish}</Text>
+                  <Text style={{ color: colors.inkFaint }}> · </Text>
+                  <Text style={styles.wyhEn}>{it.english}</Text>
+                </View>
+              ))}
+            </View>
+          )}
           {entry.card.what_you_hear && entry.card.what_you_hear.length > 0 && (
             <View style={{ marginTop: spacing.md }}>
               <Text style={styles.detailSectionLabel}>{"What you'll hear"}</Text>

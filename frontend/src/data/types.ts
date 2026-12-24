@@ -13,6 +13,7 @@ export interface RawCard {
   pronunciation: string;
   tip: string;
   what_you_hear: WhatYouHearItem[] | null;
+  examples?: WhatYouHearItem[] | null;
 }
 
 export interface Lesson {

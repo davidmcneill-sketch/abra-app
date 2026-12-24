@@ -132,6 +132,18 @@ export default function Flashcard({
                   <Text style={styles.pronunciation}>{card.pronunciation}</Text>
                 )}
                 {!!card.tip && <Text style={styles.tip}>{card.tip}</Text>}
+                {card.examples && card.examples.length > 0 && (
+                  <View style={styles.whatYouHear}>
+                    <Text style={styles.whatYouHearLabel}>Use it with</Text>
+                    {card.examples.map((it, i) => (
+                      <View key={i} style={styles.whatYouHearRow}>
+                        <Text style={styles.whatYouHearSp}>{it.spanish}</Text>
+                        <Text style={styles.whatYouHearDot}> · </Text>
+                        <Text style={styles.whatYouHearEn}>{it.english}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
                 {card.what_you_hear && card.what_you_hear.length > 0 && (
                   <View style={styles.whatYouHear}>
                     <Text style={styles.whatYouHearLabel}>What you'll hear</Text>
